@@ -123,7 +123,7 @@ Top-level `"okfReservedPages": true` exempts OKF `index.md`/`log.md` at any dept
   - every history file is indexed in `wiki/README.md`;
   - every nested `AGENTS.md` is loaded by some topic.
 
-  A deliberate exception goes under `"unrouted"` in the JSON, with a reason, including scoped instructions agents already load by cwd. Keys accept exact paths or case-sensitive fnmatch globs; backslashes normalize to `/`. For example, `"projects/*/AGENTS.md": "Loaded by cwd."` matches both `projects/api/AGENTS.md` and `projects/team/api/AGENTS.md`: `*` crosses `/`, and `**` has no special recursive meaning. `?` and bracket classes also work. Keys match themselves and also act as patterns, regardless of file existence: `wiki/file[1].md` exempts both itself and `wiki/file1.md`. Use `wiki/file[[]1].md` to exempt the literal bracketed filename without also exempting `wiki/file1.md`. Unmatched orphans still fail.
+  A deliberate exception goes under `"unrouted"` in the JSON, with a reason, including scoped instructions agents already load by cwd. Keys accept exact paths or case-sensitive fnmatch globs; backslashes normalize to `/`. For example, `"projects/*/AGENTS.md"` also matches `projects/team/api/AGENTS.md`: `*` crosses `/`; `**` is not recursive. `?` and bracket classes also work. Keys match literally and as patterns, existing or not: `wiki/file[1].md` exempts both itself and `wiki/file1.md`. Use `wiki/file[[]1].md` to exempt the literal bracketed filename without also exempting `wiki/file1.md`. Unmatched orphans still fail.
 
 Optional `"indexed"` patterns (a list of strings, default `[]`) check discovery of `.md` pages across repo directories, including hidden, dependency, and build directories but excluding `.git` metadata, for example `"indexed": ["projects/*/*-runbook.md"]`. Directory symlinks are not followed; patterns and references use real repo-relative paths, and files in real directories are inspected once without alias traversal. Use forward-slash repo-relative patterns. Python `fnmatch` lets `*` cross `/`; matching is case-sensitive on POSIX and follows platform normalization on Windows.
 
@@ -131,7 +131,7 @@ An indexed page must be a topic source, including a heading-selected source, or 
 
 Optional `"skipDirs"` (a list of strings, default `[]`) keeps `check` out of bulky trees that hold no instructions, such as generated output or evidence dumps: exact repo-relative directory paths or case-sensitive fnmatch globs, matched like `"unrouted"` keys. Pages inside a skipped directory are checked only when a topic routes them or the path is the explicit router file. The owner's wiki is always walked except for mounted trees, which get their own checks as described above.
 
-`check` runs in CI to catch structural drift. Passing does not establish factual accuracy, policy compliance, freshness or complete task coverage; the targeted review above is still needed.
+`check` runs in CI to catch structural drift. `list --json` and `check --json` give tools the same results and status as JSON; the script header lists the fields. Passing does not establish factual accuracy, policy compliance, freshness or complete task coverage; the targeted review above is still needed.
 
 ## Combining topics
 

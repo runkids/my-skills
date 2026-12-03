@@ -187,7 +187,7 @@ class CheckTests(unittest.TestCase):
         with patch.dict(os.environ, {'AI_CONTEXT_ROOT': str(self.root)}):
             router = runpy.run_path(str(self.script))
             with patch('os.walk', walk), redirect_stdout(io.StringIO()) as output:
-                status = router['check'](router['load_cfg']())
+                status = router['show_check'](router['collect_check'](router['load_cfg']()))
         self.assertEqual(status, 1, output.getvalue())
         for page in [PAGE, hidden]:
             self.assertIn('FAIL ' + page + ': indexed page not named', output.getvalue())
@@ -218,7 +218,7 @@ class CheckTests(unittest.TestCase):
         with patch.dict(os.environ, {'AI_CONTEXT_ROOT': str(self.root)}):
             router = runpy.run_path(str(self.script))
             with patch('os.walk', walk), redirect_stdout(io.StringIO()):
-                router['check'](router['load_cfg']())
+                router['show_check'](router['collect_check'](router['load_cfg']()))
         self.assertIn('projects/api', visited)
         self.assertEqual([d for d in visited if 'artifacts' in d], [])
 
@@ -1479,7 +1479,7 @@ class RouterTests(unittest.TestCase):
             router = runpy.run_path(str(SCRIPT))
             # Only traversal is mocked: never walk the filesystem anchor.
             with patch('os.walk', return_value=[]), redirect_stdout(io.StringIO()) as output:
-                status = router['check'](router['load_cfg']())
+                status = router['show_check'](router['collect_check'](router['load_cfg']()))
             self.assertEqual(status, 0, output.getvalue())
             self.assertIn('\nok\n', output.getvalue())
 
