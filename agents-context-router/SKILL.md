@@ -1,7 +1,7 @@
 ---
 name: agents-context-router
 metadata:
-  version: "0.6.0" # x-release-please-version
+  version: "0.7.0" # x-release-please-version
 description: Split a bloated AGENTS.md / CLAUDE.md / README into a small always-loaded kernel plus task-routed wiki topics, loaded on demand by a zero-dependency script (`scripts/ai-context.py list|topic|check`) with byte budgets, so agents stop burning their context window on docs unrelated to the task. Use this skill whenever the user says AGENTS.md or CLAUDE.md is too long, too big or loads too much context; asks to split, slim, reorganize, route or "wiki-fy" repo docs or agent instructions; wants a docs router, progressive disclosure or context budget for coding agents; mentions milestone logs piling up in the README; wants to attach an already-present project-contained router tree as namespaced topics; or wants multiple agents (Claude Code, Codex, Cursor, Gemini) to share one instruction file, even if they never say "router".
 ---
 
@@ -97,6 +97,8 @@ Some text changes buckets. A lesson belongs in its task topic unless an agent wo
    python3 scripts/ai-context.py list
    python3 scripts/ai-context.py build-deploy kb/guide
    python3 scripts/ai-context.py check
+   python3 scripts/ai-context.py list --json
+   python3 scripts/ai-context.py check --json
    ```
 
    Mount names reserve `name/` against local topic collisions and allow no slash, backslash, whitespace, controls, `.` or `..`. Roots must be strict physical descendants; config/content/checked relative links stay inside their owner after symlinks. Relative roots use the outer root; relative config/docs use the inner root. Contained absolute paths work, without tilde/variable expansion. Inner mounts must be absent or empty. The router reads existing data and neither fetches a module nor executes it.

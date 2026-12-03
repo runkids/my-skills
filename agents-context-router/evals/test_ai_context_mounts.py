@@ -1277,16 +1277,8 @@ class MountCheckTests(MountFixture):
             problems = router.orphans(cfg, root=str(owner), excluded_roots=excluded)
             self.assertEqual([item.split(':', 1)[0] for item in problems], expected)
             self.assertEqual(router.link_problems(cfg, root=str(owner), excluded_roots=excluded), [])
-            output = io.BytesIO()
-            stream = io.TextIOWrapper(output, encoding='utf-8')
-            try:
-                with patch.object(sys, 'stdout', stream):
-                    code = router.check(cfg, root=str(owner), excluded_roots=excluded)
-                stream.flush()
-                text = output.getvalue().decode('utf-8')
-            finally:
-                stream.close()
-            self.assertEqual(code, int(bool(expected)), text)
+            problems = router.collect_check(cfg, root=str(owner), excluded_roots=excluded)['problems']
+            self.assertEqual([item['file'] for item in problems], expected)
             self.assertEqual((router.ROOT, router.CFG_PATH), original)
         self.write('modules/kb-core/AGENTS.md', '`guide`\ndocs/runbook.md\n')
         self.checked()
