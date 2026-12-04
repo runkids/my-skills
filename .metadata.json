@@ -175,21 +175,6 @@
         "SKILL.md": "sha256:4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585"
       }
     },
-    "frontend/animate-expo": {
-      "source": "github.com/emilkowalski/skill/skills/animate-expo",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:15:56.835235+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animate-expo",
-      "version": "64eb3de",
-      "tree_hash": "d8aad567cb34790db6f32b47f0862797c58574b6",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "RECIPES.md": "sha256:31373774c7eef1d3d9f366b638fa2b722f9c730a98e292cda1aa7df2c2b39a56",
-        "SKILL.md": "sha256:67e5d2ebe23b3edf52ce9d399532f2ead2bd7eff127919dd1c3bbe489b04dd4d"
-      }
-    },
     "frontend/animation-performance": {
       "source": "github.com/emilkowalski/skill/skills/animation-performance",
       "type": "github-subdir",
@@ -202,20 +187,6 @@
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "file_hashes": {
         "SKILL.md": "sha256:6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80"
-      }
-    },
-    "frontend/animation-vocabulary": {
-      "source": "github.com/emilkowalski/skill/skills/animation-vocabulary",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:15:59.565184+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animation-vocabulary",
-      "version": "64eb3de",
-      "tree_hash": "5b8f08921a61e64893d5d4572752b3362cb8a24d",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "SKILL.md": "sha256:42df33f1583483cc441fcd76693b3399148602705d2e9b8a26665d6b1951cd0b"
       }
     },
     "frontend/apple-design": {
@@ -245,36 +216,6 @@
       "file_hashes": {
         "API.md": "sha256:0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
         "SKILL.md": "sha256:4350ebfef0437875de80cc989059900b21ad621ea09f4709cc2917e7dee82d46"
-      }
-    },
-    "frontend/break-ui": {
-      "source": "github.com/emilkowalski/skill/skills/break-ui",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:16:03.964897+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/break-ui",
-      "version": "64eb3de",
-      "tree_hash": "3366af548a363c2012e53503cbcf718dc07f047f",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "CATALOG.md": "sha256:80522dcc81039bf317bce5adcb7b499e9d9da3c98952abb4dfb34ba6c1c32360",
-        "SKILL.md": "sha256:fb126d176f3b6bf7dfe71f2ae6620ab3dd81e6282c672a1801720055addfce18"
-      }
-    },
-    "frontend/choreograph": {
-      "source": "github.com/emilkowalski/skill/skills/choreograph",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:16:05.391033+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/choreograph",
-      "version": "64eb3de",
-      "tree_hash": "d95a9d2f4f47c56c05c04522eab52c6d997215c3",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "RECIPES.md": "sha256:c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
-        "SKILL.md": "sha256:0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478"
       }
     },
     "frontend/find-animation-opportunities": {
@@ -349,35 +290,6 @@
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "file_hashes": {
         "SKILL.md": "sha256:705e267bc47ea61e4c6f94d121efeebdb994055f482673b8a72f4a0dd62f1968"
-      }
-    },
-    "frontend/pick-ui-library": {
-      "source": "github.com/emilkowalski/skill/skills/pick-ui-library",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-01T16:33:41.663239+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/pick-ui-library",
-      "version": "cdc447a",
-      "tree_hash": "334d4ea8c0e85462389925d88ffd513b8de7ae62",
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-      "file_hashes": {
-        "SKILL.md": "sha256:23dbdc242132eda133f2fc960267010b326de32351f2b571b8d7de98e396a60d"
-      }
-    },
-    "frontend/prototype": {
-      "source": "github.com/emilkowalski/skill/skills/prototype",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:16:25.82825+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/prototype",
-      "version": "64eb3de",
-      "tree_hash": "4ea5b3b58efecc83751b275fb58b516bbf42010b",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "PICKER.md": "sha256:6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
-        "SKILL.md": "sha256:30def86c5a5a0794a954b2a046d24c847c7129f316d79892abff73d54d79adc0"
       }
     },
     "frontend/react-best-practices": {
@@ -496,21 +408,6 @@
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "file_hashes": {
         "SKILL.md": "sha256:228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408"
-      }
-    },
-    "frontend/review-animations": {
-      "source": "github.com/emilkowalski/skill/skills/review-animations",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:16:32.297662+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/review-animations",
-      "version": "64eb3de",
-      "tree_hash": "5b83aaadbcae77e09b07b5057c342b8074f7225b",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "SKILL.md": "sha256:9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
-        "STANDARDS.md": "sha256:2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
       }
     },
     "modern-web-guidance": {
@@ -805,12 +702,6 @@
     }
   },
   "audit_accepted": {
-    "frontend/break-ui": [
-      "a600c2aa3747f515d7a0d1dfb284b6b98fe674ce6f3f6b7c310b399e49386bbf"
-    ],
-    "frontend/choreograph": [
-      "a600c2aa3747f515d7a0d1dfb284b6b98fe674ce6f3f6b7c310b399e49386bbf"
-    ],
     "frontend/find-animation-opportunities": [
       "c0f1636a9604eacec758fee8c54f834731bb3a72151a26134a9adb162ba3c685"
     ],
