@@ -1539,5 +1539,108 @@
       "d5213181e528e5300f27e7e5d634c2ad809e482e142b75f9cb90629f0d32d525",
       "e29ce297b34c2b1f659fdc891c9d20c41fb7bcb5ceec19588d49112ec246c30a"
     ]
-  }
+  },
+  "source_baselines": [
+    {
+      "repo_url": "https://github.com/vercel-labs/agent-browser.git",
+      "skills": [
+        "skill-data/agentcore",
+        "skill-data/core",
+        "skill-data/derive-client",
+        "skill-data/dogfood",
+        "skill-data/electron",
+        "skill-data/modern-web-guidance",
+        "skill-data/slack",
+        "skill-data/vercel",
+        "skill-data/vercel-sandbox",
+        "skill-data/webmcp-gen",
+        "skills/agent-browser"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/runkids/agents-context-router.git",
+      "skills": [
+        "skills/agents-context-router"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "skills": [
+        "skills/animate",
+        "skills/animate-expo",
+        "skills/animation-performance",
+        "skills/animation-vocabulary",
+        "skills/apple-design",
+        "skills/ask-emil",
+        "skills/ask-sonner",
+        "skills/break-ui",
+        "skills/choreograph",
+        "skills/emil-design-eng",
+        "skills/find-animation-opportunities",
+        "skills/fix-layout-shift",
+        "skills/gestures",
+        "skills/improve-animations",
+        "skills/learn-taste",
+        "skills/mobile-native",
+        "skills/pick-ui-library",
+        "skills/prototype",
+        "skills/remove-animations",
+        "skills/review-animations",
+        "skills/write-swift"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/runkids/feature-radar.git",
+      "skills": [
+        "skills/feature-radar",
+        "skills/feature-radar-archive",
+        "skills/feature-radar-learn",
+        "skills/feature-radar-ref",
+        "skills/feature-radar-scan",
+        "skills/feature-radar-validate"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/millionco/react-doctor.git",
+      "skills": [
+        "skills/improve-react",
+        "skills/improve-threejs",
+        "skills/performance",
+        "skills/react-doctor"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "skills": [
+        "skills/chrome-extensions",
+        "skills/modern-web-guidance"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/vercel-labs/agent-skills.git",
+      "skills": [
+        "skills/composition-patterns",
+        "skills/deploy-to-vercel",
+        "skills/react-best-practices",
+        "skills/react-native-skills",
+        "skills/react-view-transitions",
+        "skills/vercel-cli-with-tokens",
+        "skills/vercel-optimize",
+        "skills/web-design-guidelines",
+        "skills/writing-guidelines"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/cloudflare/security-audit-skill.git",
+      "skills": [
+        "skills/security-audit"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/runkids/skillshare.git",
+      "skills": [
+        "skills/skillshare"
+      ]
+    }
+  ]
 }
