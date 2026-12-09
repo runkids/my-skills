@@ -35,7 +35,7 @@ When adding a new package, omit `--source-ref` to follow the remote's default br
 or the ref named in a GitHub folder or Herdr mod link. Updates reuse the selected ref;
 omitting the flag on update does not unpin an existing package.
 Adding a plugin does not schedule automatic updates; run `check` and `update` later.
-`sync --all` does not update or sync plugins; use `plugin update --all` (`-a`) to update all managed plugins.
+`sync --all` does not sync plugins unless `--plugins` is added (`sync --all --plugins` runs plugin sync last; it never updates); use `plugin update --all` (`-a`) to update all managed plugins.
 To follow a branch again after a pin, run `plugin update NAME --source-ref BRANCH`: the stored
 ref becomes that branch, and later updates fetch its latest commit. Pin a tag or commit only
 when the user asks for that version.
@@ -101,6 +101,40 @@ or changing native enabled state. Pass `--revision ID` when applying a specific
 preview. A stale preview is rejected. Review native trust/authentication problems
 in the native client; never add native auto-accept flags to bypass them.
 
+## Unpack into skills and MCP servers
+
+`plugin unpack` is the exception to "keep components together": it takes the skills and
+portable MCP servers out of an Agent Plugin (root `plugin.json`) as standalone resources
+that ordinary `skillshare sync` delivers to every Agent. Hooks, commands, agents and
+non-portable servers are skipped. Without a selection flag it only lists the plugin's
+contents under `--dry-run`, and fails otherwise without a terminal.
+
+```bash
+skillshare plugin unpack owner/repo --dry-run --json -g
+skillshare plugin unpack owner/repo --skills review,lint --mcp docs --target claude -g --no-tui
+skillshare plugin unpack owner/repo --all-skills --no-mcp --into review-kit --name review-kit -g --no-tui
+skillshare plugin check review-kit -g --json
+skillshare plugin update review-kit --dry-run -g --json
+skillshare plugin remove review-kit -g --no-tui
+skillshare sync --all
+```
+
+Select each kind with one of `--skills`/`--mcp` (include list; new upstream items are not
+added), `--exclude-skills`/`--exclude-mcp`, `--all-skills`/`--all-mcp` (later additions
+arrive on update) or `--no-skills`/`--no-mcp`. `--target` limits where the servers go
+(`none` for no Agent); `--into DIR` namespaces the skills; `--name` and `--plugin` name
+the record and pick one plugin from a multi-plugin source. The record lives under
+`bundles:` in config.yaml; ownership is kept per skill and per server.
+
+A same-named skill or server the plugin does not own stops `unpack` unless `--force`,
+which trashes a replaced skill. `update` skips skills and servers edited since the plugin
+wrote them (`--force` overwrites; the edited skill goes to the trash) and stops when a
+server's command, args or URL changes until `--yes`. A skill audit finding at or above
+the threshold blocks the whole run: `--accept-audit` records it as accepted,
+`--skip-audit` skips the scan, `--audit-threshold` sets the level. `plugin remove`
+trashes the skills and removes the servers; edited ones are kept. `plugin sync` does not
+cover unpacked plugins, and `skillshare update`/`check` skip them.
+
 ## Sync selection
 
 ```bash
@@ -112,7 +146,10 @@ skillshare plugin enable demo --target codex --no-tui -g
 
 Enable/disable only select targets for synchronization. Deselecting a managed
 binding removes its installation on the next sync, but keeps the definition.
-This is not native enable/disable. `sync --all` does not include plugins.
+A target the package has no binding for fails; add it with `plugin add SOURCE --name NAME --target TARGET`.
+This is not native enable/disable. `sync --all` includes plugins only with `--plugins`.
+`--machine-local` saves enable/disable for this machine only, in local state instead
+of config.yaml; choosing the shared value, or a plain enable/disable, drops it.
 
 ## Update and remove
 
@@ -199,7 +236,14 @@ OMP and OpenCode, never falling back to global scope. An update reports failed t
   native ACLs, and interrupted removal can be retried. Do not run native plugin
   mutations concurrently; their writer does not share the adapter lock.
   Updates never run OMP's native upgrade: they remove the scope's registration with the
-  same adapter and install the reviewed commit under a fresh cache identity. An update whose
+  same adapter and install the reviewed commit under a fresh cache identity. The commit is
+  downloaded and checked before the removal, so an unreadable source leaves the old install
+  and fails the update; an install that fails after the removal stays `pending: install` until
+  the next `update` finishes it. Old identities pile up until `skillshare plugin prune
+  --target omp [--dry-run] [--json]` removes the marketplaces, cache folders and snapshots
+  this config created that nothing uses: not named by its plugin state, not installed, and
+  not registered or linked by the user registry, OMP's `project_registries.json` index or a
+  project any Skillshare config installed into. An unreadable registry removes nothing. An update whose
   removal cannot be verified is blocked (`update --all` reports a failed outcome and continues other targets); imported code is not
   upgraded without a reviewed source. Native `.omp-plugin/marketplace.json` catalogs take precedence; Claude catalogs
   are a fallback only when no OMP catalog exists, not when an entry is missing or invalid.
@@ -245,13 +289,20 @@ OMP and OpenCode, never falling back to global scope. An update reports failed t
   against the account's config directory, through `CLAUDE_CONFIG_DIR`, `CODEX_HOME`,
   `OPENCODE_CONFIG_DIR` or `PI_CODING_AGENT_DIR`, and the account keeps its own bindings. Global scope only. With
   `cli:` it runs that compatible CLI instead (such as `omo` for Pi); a Pi account also sets
-  `SENPI_CODING_AGENT_DIR` and `OMO_CODING_AGENT_DIR`. A missing CLI fails, with no fallback.
+  `SENPI_CODING_AGENT_DIR` and `OMO_CODING_AGENT_DIR`. A missing CLI never falls back to the default one; `plugin sync` skips that account like any Agent whose CLI is missing here.
+- `plugin sync` skips an Agent whose CLI is not installed on this machine (one `skipped: omp (not installed here)`
+  line per Agent, exit 0, `skippedTargets` in `--json`) and applies the rest; the skipped binding keeps its receipt and
+  pending removal for a later sync, and its source is not fetched. Naming that Agent with `--target`, a failing CLI, and other actions still block.
 - Codex without `cli:`: `codex` on PATH, then Homebrew (`/opt/homebrew/bin`, `/usr/local/bin`) or the
   Windows installer (`%LOCALAPPDATA%\Programs\OpenAI\Codex\bin`)
   and the CLI shipped in the Codex desktop app (macOS `ChatGPT.app`, or `Codex.app` from an older install, Windows
   `%LOCALAPPDATA%\OpenAI\Codex\bin\<version>`). The machine-local env var
   `SKILLSHARE_CODEX_CLI` overrides the search; prefer it over a path in a shared config.
   The missing-CLI error lists every place searched.
+- OpenCode without `cli:`: `opencode` on PATH, then the `opencode-cli` that OpenCode Desktop
+  bundles (stable, then Beta and Dev; macOS app `Contents/Resources`, Windows
+  `%LOCALAPPDATA%\Programs\ai.opencode.desktop*\resources`, Linux `/opt/OpenCode*/resources`, plus
+  earlier Electron/Tauri folders). `SKILLSHARE_OPENCODE_CLI` overrides the search; hooks use the same one.
 - Local directory plugins cannot import unowned folders or marketplace installs.
   Pi 0.99.2 or later can import supported filtered entries without changing
   native settings. Preview shows retained keys; raw entries stay in private state
@@ -314,7 +365,17 @@ State is keyed by the absolute config path: moving a config/project starts a new
 namespace and does not track or clean up the previous installations.
 A local source path must exist on every host. Native-only targets on another host
 require native installation and `plugin import LOCAL-ID --from TARGET --name NAME`;
-identical repeated import intent does not rewrite YAML. Importing into an existing
+identical repeated import intent does not rewrite YAML.
+A Claude or Codex binding can instead declare `native: NAME@MARKETPLACE` with an
+optional `marketplace:` (GitHub `owner/repo` or Git URL to add it from). Sync then
+installs that ID from the Agent's own marketplace, which Skillshare does not review:
+the terminal wizard and dashboard approve it with the plan they show; without them,
+sync skips it until `plugin sync --accept-native`. Ask the user before adding
+`--accept-native`. `plugin import ID --from claude --name NAME --share` writes that
+declaration from an installed plugin, replacing the binding's source; a marketplace
+added from a local folder or pinned ref is refused. Machines that installed from the
+old source, or imported another ID under that package name, switch to the native ID
+on their next approved sync, which removes the old install first. Importing into an existing
 source declaration preserves its recipe and other machines' installations.
 A local import remains installed when the shared recipe changes. To use that recipe
 on this machine, run `plugin unimport NAME --target TARGET --no-tui`, then
@@ -341,6 +402,7 @@ When a shared source-managed target changes source, `plugin sync NAME` (or
 `plugin update NAME`) reviews cleanup and replacement together. For OMP, a runtime
 link is treated as about to be freed only when the same plan verifies its old
 installation owns that exact link. Cleanup runs before the replacement installs;
-shared cache and plugin settings are retained. Foreign links, real directories,
+for OMP, the new source is downloaded and checked first, so when it can't be read
+the old installation stays as it was. Shared cache and plugin settings are retained. Foreign links, real directories,
 and competing owners still block replacement. If cleanup or installation fails,
 run sync again to retry the remaining local work.
