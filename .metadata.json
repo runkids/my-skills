@@ -189,20 +189,6 @@
         "SKILL.md": "sha256:6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80"
       }
     },
-    "frontend/apple-design": {
-      "source": "github.com/emilkowalski/skill/skills/apple-design",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-11-17T01:16:01.073465+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/apple-design",
-      "version": "64eb3de",
-      "tree_hash": "9bfcd2e17dbac4b390ab231bbf9bd3f3734b21ff",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "file_hashes": {
-        "SKILL.md": "sha256:7fbacf928637e136da6d475358d0639667a3637ba772f03f8e815bb4c0b86946"
-      }
-    },
     "frontend/ask-sonner": {
       "source": "github.com/emilkowalski/skill/skills/ask-sonner",
       "type": "github-subdir",
