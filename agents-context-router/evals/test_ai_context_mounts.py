@@ -68,9 +68,11 @@ class MountFixture(unittest.TestCase):
         stdout = io.TextIOWrapper(output, encoding='utf-8', newline='\n')
         stderr = io.TextIOWrapper(errors, encoding='utf-8', newline='\n')
         try:
-            with patch.object(router, 'ROOT', str(self.root)), \
+            with patch.dict(os.environ), \
+                    patch.object(router, 'ROOT', str(self.root)), \
                     patch.object(router, 'CFG_PATH', str(self.root / 'wiki/ai-context.json')), \
                     patch.object(sys, 'stdout', stdout), patch.object(sys, 'stderr', stderr):
+                os.environ.pop('AI_CONTEXT_LOG', None)
                 try:
                     code = router.main(['ai-context.py', *args])
                 except SystemExit as error:

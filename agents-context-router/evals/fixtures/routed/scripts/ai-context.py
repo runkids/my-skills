@@ -49,9 +49,12 @@ For a shared installation, set AI_CONTEXT_ROOT and optionally AI_CONTEXT_CONFIG
 (default: <root>/wiki/ai-context.json). Explicit relative overrides resolve from
 the invocation cwd independently; relative paths inside the config resolve from ROOT.
 Empty or unset overrides use the defaults.
+AI_CONTEXT_LOG=<file> appends one JSON line per requested topic (time, root, topic, bytes).
+The file's directory must already exist; a relative path resolves from the invocation cwd.
+A failed write can leave a partial line that also swallows the next run's first record; readers should skip lines that do not parse.
 No dependencies beyond the Python 3.8+ standard library.
 """
-import fnmatch, json, os, posixpath, re, stat, sys, unicodedata
+import fnmatch, json, os, posixpath, re, stat, sys, time, unicodedata
 from collections import namedtuple
 from urllib.parse import unquote
 from html import unescape
@@ -1463,6 +1466,20 @@ def list_items(cfg, entries, namespaces):
                              'mount': entry.name, 'root': origin}
 
 
+def log_loads(rendered):
+    path = os.environ.get('AI_CONTEXT_LOG')
+    if not path:
+        return
+    now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    lines = ''.join(json.dumps({'time': now, 'root': ROOT, 'topic': topic, 'bytes': len(body.encode())}) + '\n'
+                    for topic, body in rendered)
+    try:
+        with open(path, 'a', encoding='utf-8', newline='') as log:
+            log.write(lines)
+    except (OSError, ValueError) as error:
+        print(f'cannot write AI_CONTEXT_LOG: {diagnostic(error)}', file=sys.stderr)
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding='utf-8')  # section markers and CJK pages break cp1252/cp950 consoles on Windows
     sys.stderr.reconfigure(encoding='utf-8')  # error messages can carry non-ASCII paths
@@ -1541,17 +1558,17 @@ def main(argv):
         except (OSError, ValueError) as error:
             print(f'{diagnostic(requested)}: {diagnostic(error)}', file=sys.stderr)
             return 1
-    bodies, seen = [], set() if dedupe else None
+    rendered, seen = [], set() if dedupe else None
     for requested, owner_cfg, topic, owner_root in selected:
         try:
             body = render(owner_cfg, topic, root=owner_root,
                           display_root=ROOT if owner_root is not None else None, seen=seen)
-            if body or not dedupe:
-                bodies.append(body)
+            rendered.append((requested, body))
         except (OSError, ValueError) as error:
             print(f'{diagnostic(requested)}: {diagnostic(error)}', file=sys.stderr)
             return 1
-    print('\n\n'.join(bodies))
+    log_loads(rendered)
+    print('\n\n'.join(body for _, body in rendered if body or not dedupe))
     return 0
 
 

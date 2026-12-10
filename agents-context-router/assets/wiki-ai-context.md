@@ -2,7 +2,7 @@
 
 This page is the in-repo manual for keeping the agent docs routed and true. It works without any skill installed. Load it with `python3 scripts/ai-context.py ai-context`.
 
-Run `python3 scripts/ai-context.py --version` to identify the copied router's source release; no config is required. Updating the skill does not update this copy. Compare local customizations before replacing the script, and retain the repo's config and docs.
+Run `python3 scripts/ai-context.py --version` to identify the copied router's source release; no config is required. Updating the skill does not update this copy. Compare local customizations before replacing the script; keep the repo's config and docs.
 
 ## Layers
 
@@ -15,14 +15,14 @@ The active config owns this root's local topics. The tables in `AGENTS.md` and `
 
 ## Shared installation (optional)
 
-By default, copy the script to `scripts/ai-context.py`: the root is its parent's parent, and the config is `<root>/wiki/ai-context.json`. A symlink to that copy outside a `scripts/` directory, for example on PATH, uses the target's parent's parent when its own has no `wiki/ai-context.json` and `AI_CONTEXT_CONFIG` is unset. A shared script needs no local `scripts/` directory:
+By default, copy the script to `scripts/ai-context.py`: the root is its parent's parent, and the config is `<root>/wiki/ai-context.json`. A symlink to that copy outside a `scripts/` directory, e.g. on PATH, uses the target's parent's parent when its own has no `wiki/ai-context.json` and `AI_CONTEXT_CONFIG` is unset. A shared script needs no local `scripts/` directory:
 
 ```sh
 AI_CONTEXT_ROOT=/work/repo AI_CONTEXT_CONFIG=/work/settings/router.json \
   python3 /opt/tools/ai-context.py check
 ```
 
-Use the same environment and script path for `list`, topic commands and CI/hooks; update commands in the kernel, this manual and the wiki index accordingly. When using an external config, replace their default config references with the selected path, including source-of-truth statements and topic-edit steps. `AI_CONTEXT_ROOT` alone uses that root's default config. `AI_CONTEXT_CONFIG` alone keeps the script-derived root. Empty or unset overrides use the defaults. Both selections are canonicalized; relative overrides resolve independently from invocation cwd, without tilde or shell-variable expansion by the script. Relative paths inside the config resolve from the selected root, even with an external config.
+Use the same environment and script path for `list`, topic commands and CI/hooks; update commands in the kernel, this manual and the wiki index accordingly. When using an external config, replace their default config references with the selected path, including source-of-truth statements and topic-edit steps. `AI_CONTEXT_ROOT` alone uses that root's default config. `AI_CONTEXT_CONFIG` alone keeps the script-derived root. Empty or unset overrides use the defaults. Both selections are canonicalized; relative overrides resolve independently from invocation cwd, without tilde or shell-variable expansion. Relative paths inside the config resolve from the selected root, even with an external config. `AI_CONTEXT_LOG=<file>` logs topic loads; see the script header.
 
 ## Mount an existing contained router
 
@@ -88,7 +88,7 @@ Update docs **in the same change** that makes them stale:
 | Added a new kind of recurring task | Add a new topic: page, JSON entry, and both tables |
 | Added a nested `AGENTS.md` | Map it in some topic, or record a reason-bearing exception if loaded by cwd |
 
-Leave volatile state out of the docs: progress counts, who is doing what this week, today's blocker. Those belong in the tracker.
+Leave volatile state (progress counts, this week's owners, today's blocker) in the tracker, not the docs.
 
 ## Evidence and review
 
@@ -116,7 +116,7 @@ Top-level `"okfReservedPages": true` exempts OKF `index.md`/`log.md` at any dept
 - Every configured content path stays inside its owning root and exists, and every heading matches exactly once.
 - Relative Markdown links and images resolve from their containing page to files inside the repo, including after symlink resolution. This is always checked in complete routed sources, every wiki Markdown page (the router index, history and `"unrouted"` exceptions included), and `.md` pages matched by optional `indexed` patterns.
 - Nested and multiline inline destinations and used reference definitions are checked; reference errors point to the definition line. Unused definitions, fenced/indented/inline code, HTML comments/raw HTML, escaped markup, external URLs, absolute paths and fragment-only links are skipped. Markdown escapes and HTML entities are decoded before removing queries/fragments and percent-decoding filenames. Heading fragments are not validated.
-- `AGENTS.md` and every topic stay under their byte budgets. Over budget means split the topic. Do not raise the cap.
+- `AGENTS.md` and every topic stay under their byte budgets. Split an over-budget topic; do not raise the cap.
 - Every topic is listed in its own root instructions (`AGENTS.md` by default).
 - **No orphans:**
   - every `wiki/` page (history excluded) is loaded by some topic;
