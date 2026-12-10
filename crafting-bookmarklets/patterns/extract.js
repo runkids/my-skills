@@ -13,7 +13,7 @@ const csv = rows
   .map((cells) => cells.map((v) => (/[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v)).join(','))
   .join('\n');
 // BOM so spreadsheet apps read UTF-8
-const blob = new Blob(['﻿', csv], { type: 'text/csv' });
+const blob = new Blob(['\uFEFF', csv], { type: 'text/csv' });
 const a = Object.assign(document.createElement('a'), {
   href: URL.createObjectURL(blob),
   download: `${document.title || 'table'}.csv`,

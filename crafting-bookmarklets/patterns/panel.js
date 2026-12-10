@@ -9,10 +9,10 @@ if (existing) {
   return;
 }
 
-const host = document.createElement('div');
-host.id = HOST_ID;
-host.style.cssText = 'position:fixed;top:12px;right:12px;width:300px;max-height:calc(100vh - 24px);z-index:2147483647';
-const root = host.attachShadow({ mode: 'open' });
+const shadowHost = document.createElement('div');
+shadowHost.id = HOST_ID;
+shadowHost.style.cssText = 'position:fixed;top:12px;right:12px;width:300px;max-height:calc(100vh - 24px);z-index:2147483647';
+const root = shadowHost.attachShadow({ mode: 'open' });
 
 const style = document.createElement('style');
 style.textContent = `
@@ -70,7 +70,7 @@ let last = '';
 function update() {
   const selection = getSelection();
   // Selecting inside the panel itself changes nothing
-  if (selection.anchorNode && host.contains(selection.anchorNode)) return;
+  if (selection.anchorNode && shadowHost.contains(selection.anchorNode)) return;
   const text = selection.toString();
   if (!text.trim()) return;
   last = text;
@@ -83,7 +83,7 @@ document.addEventListener('selectionchange', update);
 // Removing the panel also stops listening
 const close = () => {
   document.removeEventListener('selectionchange', update);
-  host.remove();
+  shadowHost.remove();
 };
 
 root.append(
@@ -113,5 +113,5 @@ root.append(
     ),
   ),
 );
-host.close = close;
-document.body.append(host);
+shadowHost.close = close;
+document.body.append(shadowHost);

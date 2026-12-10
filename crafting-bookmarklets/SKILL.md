@@ -46,7 +46,7 @@ Done when: every action the user asked for is in the source, and running it twic
 
 ```bash
 node scripts/build.mjs my-tool.js \
-  --asset chime=./chime.mp3 --asset fixtures=./fixtures.json \
+  --asset icon=./icon.png --asset glossary=./glossary.json \
   --title "My tool" --about "What it does, in one line" \
   --lang en --out my-tool.html --emit-js my-tool.run.js
 ```

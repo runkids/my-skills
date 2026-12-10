@@ -9,11 +9,11 @@ if (existing) {
   return;
 }
 
-const host = document.createElement('div');
-host.id = HOST_ID;
+const shadowHost = document.createElement('div');
+shadowHost.id = HOST_ID;
 // The overlay never takes a click from the page
-host.style.cssText = 'position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:2147483647';
-const root = host.attachShadow({ mode: 'open' });
+shadowHost.style.cssText = 'position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:2147483647';
+const root = shadowHost.attachShadow({ mode: 'open' });
 const style = document.createElement('style');
 style.textContent = `
   .box { position: absolute; outline: 2px solid #d97706; background: rgb(217 119 6 / .08); }
@@ -21,7 +21,7 @@ style.textContent = `
     font: 11px/16px system-ui, sans-serif; white-space: nowrap; }
 `;
 root.append(style);
-document.body.append(host);
+document.body.append(shadowHost);
 
 // Links that leave this site, labelled with the site they lead to
 const targets = [...document.querySelectorAll('a[href]')].filter(
@@ -56,10 +56,10 @@ const schedule = () => {
 };
 addEventListener('resize', schedule);
 addEventListener('scroll', schedule, true);
-host.cleanup = () => {
+shadowHost.cleanup = () => {
   removeEventListener('resize', schedule);
   removeEventListener('scroll', schedule, true);
-  host.remove();
+  shadowHost.remove();
 };
 place();
 toast(targets.length ? `${targets.length} links lead to other sites` : 'No links to other sites');

@@ -53,7 +53,6 @@ input.dispatchEvent(new Event('change', { bubbles: true }));
 
 When there is no UI for an action, call the page's API from the page: `fetch` to the same origin carries its cookies, and CORS treats it as the page. Read what the page itself uses (a non-HttpOnly token cookie, a config file it fetches, `localStorage`), read it inside the call, and send it only to that page's own backend. Return results to the user without the secret in them.
 
-## Opening and leaving
+## Dialogs
 
-- `location.reload()` and clearing the page's own cookie (`document.cookie = 'name=; path=/; max-age=0'`) are fine for "start as a new user". HttpOnly cookies cannot be cleared from script.
-- Dialogs (`alert`, `confirm`, `prompt`) freeze the page and any automation driving it. Ask for input in a panel field instead, and report in a toast or the panel's log.
+Dialogs (`alert`, `confirm`, `prompt`) freeze the page and any automation driving it. Ask for input in a panel field instead, and report in a toast or the panel's log.
