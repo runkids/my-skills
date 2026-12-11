@@ -188,29 +188,29 @@
       "source": "github.com/emilkowalski/skill/skills/animate",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.104001+08:00",
+      "installed_at": "2026-12-11T09:39:52.144691+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/animate",
-      "version": "5feb474",
-      "tree_hash": "3c7e727cd8158cfc2c31fc20c57c8b8ffbcff491",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "version": "8191efe",
+      "tree_hash": "58123d1f1f28c9afbab5c8351ac9fd9468a8da1e",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
         "RECIPES.md": "sha256:129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
-        "SKILL.md": "sha256:4e1ef5600f21a1f03401cadf316183f1ce01622884b866819eef977d8c5de3bf"
+        "SKILL.md": "sha256:ed1e7bf7433aa59516eeca9bd76f55fd2feb8ff9c40fcb04ee679a135ba571a6"
       }
     },
     "frontend/animation-performance": {
       "source": "github.com/emilkowalski/skill/skills/animation-performance",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.150735+08:00",
+      "installed_at": "2026-12-11T09:39:52.192465+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/animation-performance",
-      "version": "5feb474",
-      "tree_hash": "8d43285d607ddfc4273e62256a93b899c52a4887",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "version": "8191efe",
+      "tree_hash": "6de5b0ce04e04734d936c24e83359e2679f6ca36",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
-        "SKILL.md": "sha256:5acd8022b8c7fa2e88e1e47030a775032f43963a8fc072c450d4ab6d5e66f8e1"
+        "SKILL.md": "sha256:fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099"
       }
     },
     "frontend/ask-sonner": {
@@ -232,14 +232,14 @@
       "source": "github.com/emilkowalski/skill/skills/find-animation-opportunities",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.239385+08:00",
+      "installed_at": "2026-12-11T09:39:52.237109+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/find-animation-opportunities",
-      "version": "5feb474",
-      "tree_hash": "c86fb06efcd39babe822703ce79f43ab2a06d20e",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "version": "8191efe",
+      "tree_hash": "33bd807a9a2ff72b588a4137de401d6742ee218f",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
-        "SKILL.md": "sha256:0d1d8584d0d5670aaed0716ca5a50745094ba1c368e79031eb5543406144ee99"
+        "SKILL.md": "sha256:57ddad0d9e50785571717619d3f1757219bdd70c972492f400e84c9736c869e4"
       }
     },
     "frontend/gestures": {
@@ -260,16 +260,16 @@
       "source": "github.com/emilkowalski/skill/skills/improve-animations",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.293154+08:00",
+      "installed_at": "2026-12-11T09:39:52.288999+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/improve-animations",
-      "version": "5feb474",
-      "tree_hash": "b832e9417ca6ed6e1eaef4d1a4a2503d23e0a5dd",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "version": "8191efe",
+      "tree_hash": "33e4b4ba96cffa7c647fd040235d08648fb1587b",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
         "AUDIT.md": "sha256:90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
         "PLAN-TEMPLATE.md": "sha256:e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
-        "SKILL.md": "sha256:711100587cd5afcc84104cd449f95e36773fd9a678df03f0295c109c27ec5b75"
+        "SKILL.md": "sha256:08167a984f84fcadc798ae4e140f1042dafd3bd93669288292643582ea4af948"
       }
     },
     "frontend/improve-react": {
@@ -306,14 +306,14 @@
       "source": "github.com/emilkowalski/skill/skills/mobile-native",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-12-10T14:16:44.999606+08:00",
+      "installed_at": "2026-12-11T09:39:52.341239+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/mobile-native",
-      "version": "5feb474",
-      "tree_hash": "00b2ef3a99d4048af1a14c844c8d170297e94469",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "version": "8191efe",
+      "tree_hash": "c22de5b87baa7782568a30551bb6ef3601e92f67",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
-        "SKILL.md": "sha256:e3820bdc51695d5cc26c872901107769de81980b70c7f09b7d3bceaa11add668"
+        "SKILL.md": "sha256:a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860"
       }
     },
     "frontend/react-best-practices": {
@@ -424,14 +424,14 @@
       "source": "github.com/emilkowalski/skill/skills/remove-animations",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.05174+08:00",
+      "installed_at": "2026-12-11T09:39:52.386062+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/remove-animations",
-      "version": "5feb474",
-      "tree_hash": "ec26559614676e78c41031f29580c72902e6107b",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "version": "8191efe",
+      "tree_hash": "55ebb040cfc6667880167450fd907503657472ec",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
-        "SKILL.md": "sha256:72a553ab7902d4fcbc3daf935a2021aa6be6cd8e21da5cf1679ea2b6a299580e"
+        "SKILL.md": "sha256:31a729f8956b9823457ac88cd4d9e0a347858c26a5a67ca9a2aad6615c500894"
       }
     },
     "lean": {
@@ -768,30 +768,30 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-11T00:05:40.701723+08:00",
+      "installed_at": "2026-12-11T13:05:58.607144+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "fdbfc61",
-      "tree_hash": "f44770d615f532cc50abf493b6b7b0a6ba555895",
-      "commit": "fdbfc61df35dd20c07fa9103494563bb70881777",
+      "version": "32be149",
+      "tree_hash": "216f5a67904524132e7289c886e39d90c9a94e7d",
+      "commit": "32be14970bdad13b8a54b5a36f964b388a83fd78",
       "file_hashes": {
-        "SKILL.md": "sha256:37208a6d4f74a7eb148fea3013bb2c808e72d9ee75432307fb93dae2618f82b2",
+        "SKILL.md": "sha256:fc4f029a111363ed91c11cbdc0c96922751211cc258424ad8826c31999d7dd65",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
         "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
         "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
-        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
+        "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
         "references/install.md": "sha256:639943cdf118d7d17713e48f2e8f81a8185727ab7cf27187d19e5e02319ae760",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:2797a07f52c769bc3f69aa98fa3498b8dfd284dce7142b5d86093a8ed40e0b94",
+        "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
         "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:c021cd252cb534078cc655387282ef371e350ed4a8a2f8e4ac823eb89a118113",
+        "references/plugins.md": "sha256:ed8efab2a0cd6912bdd3fa36498cffff6dbe6c64b71a7c86b44b63c0e43954fc",
         "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
         "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
-        "references/targets.md": "sha256:375f8d9ab58279c3895ec82e5378b54d46a469c73d8c5f5e61f04bee9b8f8346",
+        "references/targets.md": "sha256:6a6dd6055da0e0873f37a55ac452d3f57d91623fee746fb04d487222c54a8d45",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
