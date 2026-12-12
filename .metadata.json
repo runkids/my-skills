@@ -72,6 +72,128 @@
         "scripts/ai-context.py": "sha256:0d66bb4296c740f44cae832ecaa2eae24f589397a8341dc49df3cb3b4ff3f53e"
       }
     },
+    "animate": {
+      "source": "github.com/emilkowalski/skill/skills/animate",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:52.687619+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/animate",
+      "version": "8191efe",
+      "tree_hash": "58123d1f1f28c9afbab5c8351ac9fd9468a8da1e",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "RECIPES.md": "sha256:129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
+        "SKILL.md": "sha256:ed1e7bf7433aa59516eeca9bd76f55fd2feb8ff9c40fcb04ee679a135ba571a6"
+      }
+    },
+    "animate-expo": {
+      "source": "github.com/emilkowalski/skill/skills/animate-expo",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:52.826125+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/animate-expo",
+      "version": "8191efe",
+      "tree_hash": "9ac900bd0b7229c34558994680e812e25b8858f6",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "RECIPES.md": "sha256:31373774c7eef1d3d9f366b638fa2b722f9c730a98e292cda1aa7df2c2b39a56",
+        "SKILL.md": "sha256:d60af4563c7d1dcc82c905bf1d6e00f70729401576ed6aee284be059de3c9060"
+      }
+    },
+    "animation-performance": {
+      "source": "github.com/emilkowalski/skill/skills/animation-performance",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:52.944523+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/animation-performance",
+      "version": "8191efe",
+      "tree_hash": "6de5b0ce04e04734d936c24e83359e2679f6ca36",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099"
+      }
+    },
+    "animation-vocabulary": {
+      "source": "github.com/emilkowalski/skill/skills/animation-vocabulary",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.05914+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/animation-vocabulary",
+      "version": "8191efe",
+      "tree_hash": "44c992d3da80abcdf0c268995d40ac71d8bc2e19",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:7e0593f58ad717324713112311d0460db336965c1ce063986586e3db3df2d837"
+      }
+    },
+    "apple-design": {
+      "source": "github.com/emilkowalski/skill/skills/apple-design",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.157085+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/apple-design",
+      "version": "8191efe",
+      "tree_hash": "3faad6abfb3d0d30da1390651bd102f74318de86",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8"
+      }
+    },
+    "ask-emil": {
+      "source": "github.com/emilkowalski/skill/skills/ask-emil",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.248422+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/ask-emil",
+      "version": "8191efe",
+      "tree_hash": "925efa85fdaea5a1f09de5b877e4ea7b1c294f9c",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:f661009bf1deee8fecaba258acf5cd4d5532722ee7c40a01e1b4bb24016d4123"
+      }
+    },
+    "ask-sonner": {
+      "source": "github.com/emilkowalski/skill/skills/ask-sonner",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.359464+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/ask-sonner",
+      "version": "8191efe",
+      "tree_hash": "535c30a4cf3805c0b037e99532c36db81da375cb",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "API.md": "sha256:0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
+        "SKILL.md": "sha256:ee2e471b2a3ac342dacf31405fa11598a14077584faeba279b6411a8599b8df5"
+      }
+    },
+    "break-ui": {
+      "source": "github.com/emilkowalski/skill/skills/break-ui",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:55.927712+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/break-ui",
+      "version": "8191efe",
+      "tree_hash": "d9037f65e48abaac18d29c804be6114b85470fd6",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "CATALOG.md": "sha256:80522dcc81039bf317bce5adcb7b499e9d9da3c98952abb4dfb34ba6c1c32360",
+        "SKILL.md": "sha256:31f8e9444a89707380edb4969a476bfc55801cd18f72c5b0870912a68f8d2387"
+      }
+    },
+    "choreograph": {
+      "source": "github.com/emilkowalski/skill/skills/choreograph",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:56.047132+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/choreograph",
+      "version": "8191efe",
+      "tree_hash": "5a02a48a294c094ac1439561b7bc3dda58dfd15a",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "RECIPES.md": "sha256:c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+        "SKILL.md": "sha256:1f8de7bc468529709fee8ff8be25c0228012b4780f332cb04071b44262c7d2f6"
+      }
+    },
     "crafting-bookmarklets": {
       "source": "https://github.com/runkids/crafting-bookmarklets/skills/crafting-bookmarklets",
       "type": "github-subdir",
@@ -93,6 +215,19 @@
         "references/limits.md": "sha256:88597e85e68cfcb734c5492ccb53ede7cc3ea484cfb2b954d596da9d09b46f17",
         "references/page-interop.md": "sha256:4da27c7fc829fe2530eb130c1e32fba0d9459a40de266d66ad1684640e28103b",
         "scripts/build.mjs": "sha256:9892c274b58a78ebbc2efc9cd7c41890df24ef87ccd7189e9b2096fadcd43712"
+      }
+    },
+    "emil-design-eng": {
+      "source": "github.com/emilkowalski/skill/skills/emil-design-eng",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.522932+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/emil-design-eng",
+      "version": "8191efe",
+      "tree_hash": "d8c8b5f9fba115622ba2d1b840621c3fd6f8cb86",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:890c640904144ceb5ebc6cd6ba82453fb2f35f9df2b3dec14930c42a2f11e4d7"
       }
     },
     "feature-radar/feature-radar": {
@@ -184,55 +319,10 @@
         "scripts/validate.sh": "sha256:f579219221c81570195a7715e65bd3e9c739201d97b27ec959bade4ecf143d75"
       }
     },
-    "frontend/animate": {
-      "source": "github.com/emilkowalski/skill/skills/animate",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-11T09:39:52.144691+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animate",
-      "version": "8191efe",
-      "tree_hash": "58123d1f1f28c9afbab5c8351ac9fd9468a8da1e",
-      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
-      "file_hashes": {
-        "RECIPES.md": "sha256:129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
-        "SKILL.md": "sha256:ed1e7bf7433aa59516eeca9bd76f55fd2feb8ff9c40fcb04ee679a135ba571a6"
-      }
-    },
-    "frontend/animation-performance": {
-      "source": "github.com/emilkowalski/skill/skills/animation-performance",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-11T09:39:52.192465+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animation-performance",
-      "version": "8191efe",
-      "tree_hash": "6de5b0ce04e04734d936c24e83359e2679f6ca36",
-      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
-      "file_hashes": {
-        "SKILL.md": "sha256:fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099"
-      }
-    },
-    "frontend/ask-sonner": {
-      "source": "github.com/emilkowalski/skill/skills/ask-sonner",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.196584+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/ask-sonner",
-      "version": "5feb474",
-      "tree_hash": "535c30a4cf3805c0b037e99532c36db81da375cb",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
-      "file_hashes": {
-        "API.md": "sha256:0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
-        "SKILL.md": "sha256:ee2e471b2a3ac342dacf31405fa11598a14077584faeba279b6411a8599b8df5"
-      }
-    },
-    "frontend/find-animation-opportunities": {
+    "find-animation-opportunities": {
       "source": "github.com/emilkowalski/skill/skills/find-animation-opportunities",
       "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-11T09:39:52.237109+08:00",
+      "installed_at": "2026-12-12T23:14:56.153991+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/find-animation-opportunities",
       "version": "8191efe",
@@ -242,34 +332,18 @@
         "SKILL.md": "sha256:57ddad0d9e50785571717619d3f1757219bdd70c972492f400e84c9736c869e4"
       }
     },
-    "frontend/gestures": {
-      "source": "github.com/emilkowalski/skill/skills/gestures",
+    "fix-layout-shift": {
+      "source": "github.com/emilkowalski/skill/skills/fix-layout-shift",
       "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-01T16:33:41.618627+08:00",
+      "installed_at": "2026-12-12T23:14:56.253876+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/gestures",
-      "version": "cdc447a",
-      "tree_hash": "5ba4049881b07f9781e2156ef311637f4b4b6daf",
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-      "file_hashes": {
-        "SKILL.md": "sha256:a5eed4d371a44e9e1f530dd266d8ba047dafb6f1a5a4b17b1e4bd842a6c5ed9f"
-      }
-    },
-    "frontend/improve-animations": {
-      "source": "github.com/emilkowalski/skill/skills/improve-animations",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-11T09:39:52.288999+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/improve-animations",
+      "subdir": "skills/fix-layout-shift",
       "version": "8191efe",
-      "tree_hash": "33e4b4ba96cffa7c647fd040235d08648fb1587b",
+      "tree_hash": "49078da6d591ef22d53bf1c73030608b63964878",
       "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
-        "AUDIT.md": "sha256:90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
-        "PLAN-TEMPLATE.md": "sha256:e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
-        "SKILL.md": "sha256:08167a984f84fcadc798ae4e140f1042dafd3bd93669288292643582ea4af948"
+        "CATALOG.md": "sha256:f283431a0660940023155c79b1d09257567083a3ad64cc8be68e98d2972ffd05",
+        "SKILL.md": "sha256:c21a7b2edf1628baf16bdb55daee5f170d4d7aae77c82244aa3f04f58fae366c"
       }
     },
     "frontend/improve-react": {
@@ -286,34 +360,6 @@
         "AUDIT.md": "sha256:86ad71563719082952561461453ebeb93dbe41560650d69df6bc65da6f3e1859",
         "PLAN-TEMPLATE.md": "sha256:2ddbf58a4ece9c1b4da5f65dfb92354f20ff79d2663e3e458dc5e124414a4cc5",
         "SKILL.md": "sha256:c50776c79e15f53dd7769b4a4d33c3d9f1723d7f23064201e37086d15910d9ac"
-      }
-    },
-    "frontend/interrupt-ui": {
-      "source": "https://github.com/emilkowalski/skill.git/skills/interrupt-ui",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-10T14:16:45.337875+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/interrupt-ui",
-      "version": "5feb474",
-      "tree_hash": "5362263408090c57cc4a148405ab3217c82eba50",
-      "commit": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
-      "file_hashes": {
-        "SKILL.md": "sha256:4a6b1d898a91b5a2c55ebfc048f6841aff02d391ed10c0012b4fa9936eab344a"
-      }
-    },
-    "frontend/mobile-native": {
-      "source": "github.com/emilkowalski/skill/skills/mobile-native",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-11T09:39:52.341239+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/mobile-native",
-      "version": "8191efe",
-      "tree_hash": "c22de5b87baa7782568a30551bb6ef3601e92f67",
-      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
-      "file_hashes": {
-        "SKILL.md": "sha256:a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860"
       }
     },
     "frontend/react-best-practices": {
@@ -420,18 +466,45 @@
         "references/explain.md": "sha256:2dfdcf3d7e7a96ad363ac1bf79eed9dd505cc3049c5631c58be67b6d0bc375bf"
       }
     },
-    "frontend/remove-animations": {
-      "source": "github.com/emilkowalski/skill/skills/remove-animations",
+    "gestures": {
+      "source": "github.com/emilkowalski/skill/skills/gestures",
       "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-11T09:39:52.386062+08:00",
+      "installed_at": "2026-12-12T23:14:53.653088+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/remove-animations",
+      "subdir": "skills/gestures",
       "version": "8191efe",
-      "tree_hash": "55ebb040cfc6667880167450fd907503657472ec",
+      "tree_hash": "5ba4049881b07f9781e2156ef311637f4b4b6daf",
       "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "file_hashes": {
-        "SKILL.md": "sha256:31a729f8956b9823457ac88cd4d9e0a347858c26a5a67ca9a2aad6615c500894"
+        "SKILL.md": "sha256:a5eed4d371a44e9e1f530dd266d8ba047dafb6f1a5a4b17b1e4bd842a6c5ed9f"
+      }
+    },
+    "improve-animations": {
+      "source": "github.com/emilkowalski/skill/skills/improve-animations",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:56.348026+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/improve-animations",
+      "version": "8191efe",
+      "tree_hash": "33e4b4ba96cffa7c647fd040235d08648fb1587b",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "AUDIT.md": "sha256:90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
+        "PLAN-TEMPLATE.md": "sha256:e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
+        "SKILL.md": "sha256:08167a984f84fcadc798ae4e140f1042dafd3bd93669288292643582ea4af948"
+      }
+    },
+    "interrupt-ui": {
+      "source": "github.com/emilkowalski/skill/skills/interrupt-ui",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.747864+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/interrupt-ui",
+      "version": "8191efe",
+      "tree_hash": "5362263408090c57cc4a148405ab3217c82eba50",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:4a6b1d898a91b5a2c55ebfc048f6841aff02d391ed10c0012b4fa9936eab344a"
       }
     },
     "lean": {
@@ -448,6 +521,32 @@
         "RECONNAISSANCE.md": "sha256:46045eabbe54b8bf26ba7c14017405e433d1b1a8d8fd331d391f7c56668844f3",
         "SKILL.md": "sha256:bb41dc0303314845635fed7cc7386b78bda99a16c6b0ea929be2adb1552adbdc",
         "VALIDATION-AND-REPORTING.md": "sha256:9932fe40277ba7648adaba4c5a072bc1ca42dddde363da09c902c00db8c95099"
+      }
+    },
+    "learn-taste": {
+      "source": "github.com/emilkowalski/skill/skills/learn-taste",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.817458+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/learn-taste",
+      "version": "8191efe",
+      "tree_hash": "b8cc07f6693f9010c735dccbb3ad7d1f691d3b71",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:d031e268cca3a20aa6386244e0c241869ded4f87b467b470ddc373733041b7d5"
+      }
+    },
+    "mobile-native": {
+      "source": "github.com/emilkowalski/skill/skills/mobile-native",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.892088+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/mobile-native",
+      "version": "8191efe",
+      "tree_hash": "c22de5b87baa7782568a30551bb6ef3601e92f67",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860"
       }
     },
     "modern-web-guidance": {
@@ -678,6 +777,60 @@
         "guides/webmcp/webmcp.md": "sha256:ed20a7cb5bb400b186e234ec0f4ffa0d923ded078447777ff42499cce902afa9"
       }
     },
+    "pick-ui-library": {
+      "source": "github.com/emilkowalski/skill/skills/pick-ui-library",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:53.947026+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/pick-ui-library",
+      "version": "8191efe",
+      "tree_hash": "e67cf4670765cceafdb30ba0c392a7eb8ffbe37f",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:fc593ba5f77132c48866fe6c715795934f553286ded19553306d41a9aa1a41b2"
+      }
+    },
+    "prototype": {
+      "source": "github.com/emilkowalski/skill/skills/prototype",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:54.031529+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/prototype",
+      "version": "8191efe",
+      "tree_hash": "442b0183f30c8cf32a686eabefd2d4535d290cca",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "PICKER.md": "sha256:6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+        "SKILL.md": "sha256:41921710d169e7b25d75afe62a8b7a6d5f74e5715ced165da040e53f778ab4ec"
+      }
+    },
+    "remove-animations": {
+      "source": "github.com/emilkowalski/skill/skills/remove-animations",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:56.431605+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/remove-animations",
+      "version": "8191efe",
+      "tree_hash": "55ebb040cfc6667880167450fd907503657472ec",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:31a729f8956b9823457ac88cd4d9e0a347858c26a5a67ca9a2aad6615c500894"
+      }
+    },
+    "review-animations": {
+      "source": "github.com/emilkowalski/skill/skills/review-animations",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:54.124188+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/review-animations",
+      "version": "8191efe",
+      "tree_hash": "d7b6343f70a033d81be9293adff868a65a99d4ce",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:2528efb498ee4740a33039c2101b5aa2b800deeb969bf87c28fb20daac062b1a",
+        "STANDARDS.md": "sha256:2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
+      }
+    },
     "security-audit": {
       "source": "https://github.com/cloudflare/security-audit-skill/skills/security-audit",
       "type": "github-subdir",
@@ -795,14 +948,33 @@
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
+    },
+    "write-swift": {
+      "source": "github.com/emilkowalski/skill/skills/write-swift",
+      "type": "github-subdir",
+      "installed_at": "2026-12-12T23:14:54.236008+08:00",
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "subdir": "skills/write-swift",
+      "version": "8191efe",
+      "tree_hash": "b982960b85a97e324ad4ed905c687f4d21a933a8",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "file_hashes": {
+        "SKILL.md": "sha256:92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf"
+      }
     }
   },
   "audit_accepted": {
-    "frontend/find-animation-opportunities": [
+    "break-ui": [
+      "a600c2aa3747f515d7a0d1dfb284b6b98fe674ce6f3f6b7c310b399e49386bbf"
+    ],
+    "choreograph": [
+      "a600c2aa3747f515d7a0d1dfb284b6b98fe674ce6f3f6b7c310b399e49386bbf"
+    ],
+    "find-animation-opportunities": [
       "c0f1636a9604eacec758fee8c54f834731bb3a72151a26134a9adb162ba3c685"
     ],
-    "frontend/improve-animations": [
-      "8ed50e328728156391274dc109d97c109bb56da0ddbd2eb5b60784e4bee98576"
+    "fix-layout-shift": [
+      "e7ef8beaf4bfab7c481d0f5b5098516f505849cd8cf85dca68319c6cfce0939d"
     ],
     "frontend/improve-react": [
       "8ed50e328728156391274dc109d97c109bb56da0ddbd2eb5b60784e4bee98576"
@@ -810,14 +982,17 @@
     "frontend/react-doctor": [
       "08fe6550b7391a0663dd7b17041170c6e3828f2668d570189329957c2ff07c36"
     ],
-    "frontend/remove-animations": [
-      "380b64702330302c8574c7c4b799ab5b41ef4d858bf1532aac7798cbe621094d"
+    "improve-animations": [
+      "8ed50e328728156391274dc109d97c109bb56da0ddbd2eb5b60784e4bee98576"
     ],
     "modern-web-guidance": [
       "3845baf351dc9fb9c864ffaaf1d70d4191be11f2cab1acb86e23814c076548ab",
       "7009005a13aa01195bc2b39c5a0d0e4c4e195e3ea89db2932b918216cc1b00e8",
       "d5213181e528e5300f27e7e5d634c2ad809e482e142b75f9cb90629f0d32d525",
       "e29ce297b34c2b1f659fdc891c9d20c41fb7bcb5ceec19588d49112ec246c30a"
+    ],
+    "remove-animations": [
+      "380b64702330302c8574c7c4b799ab5b41ef4d858bf1532aac7798cbe621094d"
     ]
   },
   "source_baselines": [
@@ -841,33 +1016,6 @@
       "repo_url": "https://github.com/runkids/agents-context-router.git",
       "skills": [
         "skills/agents-context-router"
-      ]
-    },
-    {
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "skills": [
-        "skills/animate",
-        "skills/animate-expo",
-        "skills/animation-performance",
-        "skills/animation-vocabulary",
-        "skills/apple-design",
-        "skills/ask-emil",
-        "skills/ask-sonner",
-        "skills/break-ui",
-        "skills/choreograph",
-        "skills/emil-design-eng",
-        "skills/find-animation-opportunities",
-        "skills/fix-layout-shift",
-        "skills/gestures",
-        "skills/improve-animations",
-        "skills/interrupt-ui",
-        "skills/learn-taste",
-        "skills/mobile-native",
-        "skills/pick-ui-library",
-        "skills/prototype",
-        "skills/remove-animations",
-        "skills/review-animations",
-        "skills/write-swift"
       ]
     },
     {
@@ -928,6 +1076,33 @@
       "repo_url": "https://github.com/runkids/crafting-bookmarklets.git",
       "skills": [
         "skills/crafting-bookmarklets"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/emilkowalski/skill.git",
+      "skills": [
+        "skills/animate",
+        "skills/animate-expo",
+        "skills/animation-performance",
+        "skills/animation-vocabulary",
+        "skills/apple-design",
+        "skills/ask-emil",
+        "skills/ask-sonner",
+        "skills/break-ui",
+        "skills/choreograph",
+        "skills/emil-design-eng",
+        "skills/find-animation-opportunities",
+        "skills/fix-layout-shift",
+        "skills/gestures",
+        "skills/improve-animations",
+        "skills/interrupt-ui",
+        "skills/learn-taste",
+        "skills/mobile-native",
+        "skills/pick-ui-library",
+        "skills/prototype",
+        "skills/remove-animations",
+        "skills/review-animations",
+        "skills/write-swift"
       ]
     }
   ]
