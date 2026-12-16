@@ -99,8 +99,12 @@ For a repository where work lands directly on the shared branch. With pull reque
   path, commit, report the sha, leave the index empty. Name who is next in the same message.
 - If the tree is dirty with other work, prove your change alone in a clean worktree, then remove that worktree.
 - Commit or push only within what the owner authorised. Pushing, releasing and deploying are separate permissions.
-- Push from a clean clone: merge the remote, run the full checks once on that exact result, fetch again, push without force.
+- Push from a clean clone: merge the remote, check that exact result, fetch again, push without force.
   Then bring the shared tree forward with workers paused and their edits backed up.
+- Follow the repository's own test rules, which may skip heavy checks for some kinds of change. Workers run only the
+  narrow checks for their part; you run any heavy check the rules call for once, on the integrated result.
+- When that run fails, find the commit that broke it and send it back to the worker who reported that sha, with the
+  failing case and its output. Rerun only what the fix can affect. If nobody owns the commit, fix it yourself.
 
 ## 6b. Pull requests
 
