@@ -97,8 +97,9 @@ skillshare target add gemini ~/.gemini/skills --no-skills   # Add with skills of
 
 Merge mode removes the links; symlink mode removes the folder link; copy mode keeps the
 copies and lists them apart (the tool still loads them; delete them to avoid duplicates);
-a folder an enabled target also writes to is left alone. `sync`/`diff`/`status`/`doctor`
-skip the target's skills. `--skills` cannot be combined with include/exclude flags in one
+a folder an enabled target also writes to, directly or through a symlink, is left alone; a folder that is the user's own
+symlink to another directory stays, and only the links into the source go from that directory.
+`sync`/`diff`/`status`/`doctor` skip the target's skills. `--skills` cannot be combined with include/exclude flags in one
 command. Works with `-p`.
 
 When `sync` warns that two targets "sync skills to <folder> with different settings, so each
@@ -127,6 +128,8 @@ targets:
 
 The universal target gets Codex's limit and setting, since Codex reads `~/.agents/skills`.
 Claude Code and VS Code (the copilot target) do not list skills with `disable-model-invocation: true`, so they do not count there.
+Claude Code's share is compared in characters at a 1M window (30,000 by default); a session on a 200K window
+gets a fifth of that and can hide descriptions without a warning. Codex's default is compared at 272K (5,440 tokens).
 Copilot (VS Code's limit; Copilot CLI documents none) and Qwen Code count characters, and
 Antigravity tokens it shares with MCP tools, whose counted definitions the comparison adds; for them
 `listing_budget` only changes the comparison. `sync --dry-run` previews the write. A value set or changed outside skillshare is
