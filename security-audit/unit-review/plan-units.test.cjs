@@ -182,6 +182,12 @@ test("a large data file is not reviewed and a large code file is a unit that the
   const big = p.units.find((u) => u.files.includes("src/big.c"));
   assert.deepEqual(big.files, ["src/big.c"]);
   assert.match(packet(big.id), /--- file: src\/big\.c \(8000 lines, not shown\) ---\nThis file is too large/);
+  // Naming the file with --scope reviews it, as advise.cjs recommends; scoping its directory does not.
+  const named = plan(repo, { scope: ["conf/big.json"] }).plan;
+  assert.deepEqual(Object.keys(named.files), ["conf/big.json"]);
+  assert.equal(named.skipped["large data file"], undefined);
+  const byDirectory = plan(repo, { scope: ["conf"] }).plan;
+  assert.equal(byDirectory.skipped["large data file"].count, 1);
 });
 
 test("a baseline marks the units whose files did not change", () => {
@@ -407,7 +413,7 @@ test("the planner warns when the skill is reached through a symlink or has uncom
 
 // Issue #177: the code that the checkout does not hold is skipped with its reason, and plan.json `checkout` names it.
 const LFS_POINTER = "version https://git-lfs.github.com/spec/v1\noid sha256:4d7a214614ab2935c943f9e0ff69d22eadbb8f32b1258daaa5e2ca24d17e2393\nsize 12345\n";
-const SPARSE_FIXTURE = path.join(__dirname, "..", "..", "..", "examples", "sparse-checkout", "create-fixture.sh");
+const SPARSE_FIXTURE = path.join(__dirname, "..", "examples", "sparse-checkout", "create-fixture.sh");
 
 test("a Git LFS pointer file is not reviewed as code: it is skipped and plan.json `checkout` counts it; a file above 1024 bytes is not a pointer", () => {
   const repo = repoWith({ "src/app.py": "def a():\n    return 1\n", "src/rules.py": LFS_POINTER, "src/long.py": `${LFS_POINTER}${"# x\n".repeat(300)}`, ".gitattributes": "src/rules.py filter=lfs diff=lfs merge=lfs -text\n" });
