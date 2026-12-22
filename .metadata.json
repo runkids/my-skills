@@ -131,7 +131,7 @@
     "animate": {
       "source": "github.com/emilkowalski/skill/skills/animate",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.574218+08:00",
+      "installed_at": "2026-12-21T09:56:53.107525+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/animate",
       "version": "82d613b",
@@ -145,7 +145,7 @@
     "animate-expo": {
       "source": "github.com/emilkowalski/skill/skills/animate-expo",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.642632+08:00",
+      "installed_at": "2026-12-21T09:56:53.170608+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/animate-expo",
       "version": "82d613b",
@@ -159,7 +159,7 @@
     "animation-performance": {
       "source": "github.com/emilkowalski/skill/skills/animation-performance",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.285528+08:00",
+      "installed_at": "2026-12-21T09:56:53.214355+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/animation-performance",
       "version": "82d613b",
@@ -172,7 +172,7 @@
     "animation-vocabulary": {
       "source": "github.com/emilkowalski/skill/skills/animation-vocabulary",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.351698+08:00",
+      "installed_at": "2026-12-21T09:56:52.958588+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/animation-vocabulary",
       "version": "82d613b",
@@ -185,7 +185,7 @@
     "apple-design": {
       "source": "github.com/emilkowalski/skill/skills/apple-design",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.411449+08:00",
+      "installed_at": "2026-12-21T09:56:53.501773+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/apple-design",
       "version": "82d613b",
@@ -198,7 +198,7 @@
     "ask-emil": {
       "source": "github.com/emilkowalski/skill/skills/ask-emil",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.854288+08:00",
+      "installed_at": "2026-12-21T09:56:53.250936+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/ask-emil",
       "version": "82d613b",
@@ -211,7 +211,7 @@
     "ask-sonner": {
       "source": "github.com/emilkowalski/skill/skills/ask-sonner",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.916616+08:00",
+      "installed_at": "2026-12-21T09:56:53.80451+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/ask-sonner",
       "version": "82d613b",
@@ -225,7 +225,7 @@
     "break-ui": {
       "source": "github.com/emilkowalski/skill/skills/break-ui",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.978076+08:00",
+      "installed_at": "2026-12-21T09:56:52.755171+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/break-ui",
       "version": "82d613b",
@@ -256,7 +256,7 @@
     "choreograph": {
       "source": "github.com/emilkowalski/skill/skills/choreograph",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.703358+08:00",
+      "installed_at": "2026-12-21T09:56:53.558265+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/choreograph",
       "version": "82d613b",
@@ -291,7 +291,7 @@
     "crafting-bookmarklets": {
       "source": "https://github.com/runkids/crafting-bookmarklets/skills/crafting-bookmarklets",
       "type": "github-subdir",
-      "installed_at": "2026-12-11T00:06:53.072728+08:00",
+      "installed_at": "2026-12-21T09:56:54.79634+08:00",
       "repo_url": "https://github.com/runkids/crafting-bookmarklets.git",
       "subdir": "skills/crafting-bookmarklets",
       "version": "f5ac583",
@@ -337,7 +337,7 @@
     "emil-design-eng": {
       "source": "github.com/emilkowalski/skill/skills/emil-design-eng",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.764215+08:00",
+      "installed_at": "2026-12-21T09:56:53.01688+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/emil-design-eng",
       "version": "82d613b",
@@ -351,14 +351,14 @@
       "source": "github.com/runkids/feature-radar/skills/feature-radar",
       "type": "github-subdir",
       "group": "feature-radar",
-      "installed_at": "2026-11-17T01:16:08.464102+08:00",
+      "installed_at": "2026-12-21T09:56:55.718634+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar",
       "version": "5093cff",
       "tree_hash": "16a5e421e6090a6fc845693ed0e0cbdb9231e339",
       "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
       "file_hashes": {
-        "SKILL.md": "sha256:dc046aea7e20616c9e748fe9b463659a94284304d1bf61039d4f3e095e0b405d",
+        "SKILL.md": "sha256:ff0188bbe697caa4de40986e4d749035f07d2dba5496bf6d43fb1c982c9999c2",
         "references/DEEP-READ.md": "sha256:92b8914fbd501d553ea8ed8c8f384431cb53fd7f188a9cce413004de753d0820",
         "references/DIRECTIVES.md": "sha256:20a65d31a9f14c7e634a643fde539307927f56835523d73b3ee61dded96ae8cb",
         "references/SPEC.md": "sha256:e5e72729eddbcec6e22feb1fc3a5ac1282b2f932283d1763c1369f0d0ec6a6f4",
@@ -369,70 +369,70 @@
       "source": "github.com/runkids/feature-radar/skills/feature-radar-archive",
       "type": "github-subdir",
       "group": "feature-radar",
-      "installed_at": "2026-11-17T01:16:09.842792+08:00",
+      "installed_at": "2026-12-21T09:56:55.75491+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar-archive",
       "version": "5093cff",
       "tree_hash": "4e341b5f2831950738b09639369a646a12aa0a80",
       "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
       "file_hashes": {
-        "SKILL.md": "sha256:312e21019d9e41bff53cb866d415cc4425a7ff5933eca8fa433959bd77d74c8c"
+        "SKILL.md": "sha256:dc449f41ee51e0fad6e5c57f36c0073b637b4e5d6ba03ad45df0074548aee51f"
       }
     },
     "feature-radar/feature-radar-learn": {
       "source": "github.com/runkids/feature-radar/skills/feature-radar-learn",
       "type": "github-subdir",
       "group": "feature-radar",
-      "installed_at": "2026-11-17T01:16:11.203949+08:00",
+      "installed_at": "2026-12-21T09:56:55.791479+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar-learn",
       "version": "5093cff",
       "tree_hash": "a73ae4e2af37a2238fd455202d7cccfb23338b8e",
       "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
       "file_hashes": {
-        "SKILL.md": "sha256:8002721cffbb112265a64f89a7f67d0878292c907e4f8003ad1f718bd5bf5b1c"
+        "SKILL.md": "sha256:8ffd0cca3345bae5379f153175b3cb1b11ed4b6c66ca949ba09e3c60e738b4a0"
       }
     },
     "feature-radar/feature-radar-ref": {
       "source": "github.com/runkids/feature-radar/skills/feature-radar-ref",
       "type": "github-subdir",
       "group": "feature-radar",
-      "installed_at": "2026-11-17T01:16:12.645371+08:00",
+      "installed_at": "2026-12-21T09:56:55.826614+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar-ref",
       "version": "5093cff",
       "tree_hash": "ebda6a87023232f26f98c8eb63ccdd7f4d63c5d3",
       "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
       "file_hashes": {
-        "SKILL.md": "sha256:4a9a08cfc8227ef7a7cec717104da05b8f189c7ee00f89303219a6abb31c40d4"
+        "SKILL.md": "sha256:17def4f136023541538bf0c3081a3518c945231b146bdcacc34b772c0695212b"
       }
     },
     "feature-radar/feature-radar-scan": {
       "source": "github.com/runkids/feature-radar/skills/feature-radar-scan",
       "type": "github-subdir",
       "group": "feature-radar",
-      "installed_at": "2026-11-17T01:16:14.102874+08:00",
+      "installed_at": "2026-12-21T09:56:55.868436+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar-scan",
       "version": "5093cff",
       "tree_hash": "2595effe6038f55a01ef58f716317c417e01c4a7",
       "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
       "file_hashes": {
-        "SKILL.md": "sha256:a804fc1e203a1108c751f9b55efa56eddae43def4a3e992dbbdd1d38b2113350"
+        "SKILL.md": "sha256:071567935eee60d9bc2b97d963c6a309902093c4a92476819a40e691ada8204e"
       }
     },
     "feature-radar/feature-radar-validate": {
       "source": "github.com/runkids/feature-radar/skills/feature-radar-validate",
       "type": "github-subdir",
       "group": "feature-radar",
-      "installed_at": "2026-11-17T01:16:15.524483+08:00",
+      "installed_at": "2026-12-21T09:56:55.914133+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar-validate",
       "version": "5093cff",
       "tree_hash": "08ef768a593dacb24870601be1de688bfadc71e0",
       "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
       "file_hashes": {
-        "SKILL.md": "sha256:90d3a5fe936313f0cd51f518df9d9bff3f9e83e339aac08c4df294e498e56d6b",
+        "SKILL.md": "sha256:537ea97e5be9612e79c8dbf43f66e266bd01a395df39e43b5b503ea13b546c98",
         "scripts/validate.sh": "sha256:f579219221c81570195a7715e65bd3e9c739201d97b27ec959bade4ecf143d75"
       }
     },
@@ -455,7 +455,7 @@
     "find-animation-opportunities": {
       "source": "github.com/emilkowalski/skill/skills/find-animation-opportunities",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.030052+08:00",
+      "installed_at": "2026-12-21T09:56:53.290127+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/find-animation-opportunities",
       "version": "82d613b",
@@ -468,7 +468,7 @@
     "fix-layout-shift": {
       "source": "github.com/emilkowalski/skill/skills/fix-layout-shift",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.099689+08:00",
+      "installed_at": "2026-12-21T09:56:53.618814+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/fix-layout-shift",
       "version": "82d613b",
@@ -571,12 +571,12 @@
       "source": "https://github.com/millionco/react-doctor/tree/main/skills/improve-react",
       "type": "github-subdir",
       "group": "frontend",
-      "installed_at": "2026-11-17T01:16:21.455377+08:00",
+      "installed_at": "2026-12-21T09:57:02.006436+08:00",
       "repo_url": "https://github.com/millionco/react-doctor.git",
       "subdir": "skills/improve-react",
-      "version": "b6ba66e",
+      "version": "6477745",
       "tree_hash": "0ee95f8644a7a263db14d2a7530134578f7ccf11",
-      "commit": "661cb187fbfe4e992acc89f76933e4f51244639f",
+      "commit": "6477745de287cea9bae6aecf6d8847d280ba5ee3",
       "file_hashes": {
         "AUDIT.md": "sha256:86ad71563719082952561461453ebeb93dbe41560650d69df6bc65da6f3e1859",
         "PLAN-TEMPLATE.md": "sha256:2ddbf58a4ece9c1b4da5f65dfb92354f20ff79d2663e3e458dc5e124414a4cc5",
@@ -827,7 +827,7 @@
     "gestures": {
       "source": "github.com/emilkowalski/skill/skills/gestures",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.269275+08:00",
+      "installed_at": "2026-12-21T09:56:52.798802+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/gestures",
       "version": "82d613b",
@@ -1016,7 +1016,7 @@
     "improve-animations": {
       "source": "github.com/emilkowalski/skill/skills/improve-animations",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.231742+08:00",
+      "installed_at": "2026-12-21T09:56:53.339864+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/improve-animations",
       "version": "82d613b",
@@ -1031,7 +1031,7 @@
     "interrupt-ui": {
       "source": "github.com/emilkowalski/skill/skills/interrupt-ui",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.312832+08:00",
+      "installed_at": "2026-12-21T09:56:53.659417+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/interrupt-ui",
       "version": "82d613b",
@@ -1060,7 +1060,7 @@
     "learn-taste": {
       "source": "github.com/emilkowalski/skill/skills/learn-taste",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.462249+08:00",
+      "installed_at": "2026-12-21T09:56:52.84003+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/learn-taste",
       "version": "82d613b",
@@ -1225,7 +1225,7 @@
     "mobile-native": {
       "source": "github.com/emilkowalski/skill/skills/mobile-native",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.51686+08:00",
+      "installed_at": "2026-12-21T09:56:53.385091+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/mobile-native",
       "version": "82d613b",
@@ -1238,7 +1238,7 @@
     "modern-web-guidance": {
       "source": "github.com/GoogleChrome/modern-web-guidance/skills/modern-web-guidance",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:17:05.399658+08:00",
+      "installed_at": "2026-12-21T09:57:11.725644+08:00",
       "repo_url": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "subdir": "skills/modern-web-guidance",
       "version": "f86bda7",
@@ -1493,7 +1493,7 @@
     "pick-ui-library": {
       "source": "github.com/emilkowalski/skill/skills/pick-ui-library",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:49.807836+08:00",
+      "installed_at": "2026-12-21T09:56:53.057881+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/pick-ui-library",
       "version": "82d613b",
@@ -1506,7 +1506,7 @@
     "prototype": {
       "source": "github.com/emilkowalski/skill/skills/prototype",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.154393+08:00",
+      "installed_at": "2026-12-21T09:56:53.709787+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/prototype",
       "version": "82d613b",
@@ -1622,7 +1622,7 @@
     "remove-animations": {
       "source": "github.com/emilkowalski/skill/skills/remove-animations",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.359818+08:00",
+      "installed_at": "2026-12-21T09:56:53.440809+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/remove-animations",
       "version": "82d613b",
@@ -1652,7 +1652,7 @@
     "review-animations": {
       "source": "github.com/emilkowalski/skill/skills/review-animations",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:16:50.209855+08:00",
+      "installed_at": "2026-12-21T09:56:53.761341+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/review-animations",
       "version": "82d613b",
@@ -1666,7 +1666,7 @@
     "security-audit": {
       "source": "https://github.com/cloudflare/security-audit-skill/skills/security-audit",
       "type": "github-subdir",
-      "installed_at": "2026-12-18T04:17:00.236267+08:00",
+      "installed_at": "2026-12-21T09:57:06.066749+08:00",
       "repo_url": "https://github.com/cloudflare/security-audit-skill.git",
       "subdir": "skills/security-audit",
       "version": "ff8913c",
@@ -1841,12 +1841,12 @@
     "write-swift": {
       "source": "github.com/emilkowalski/skill/skills/write-swift",
       "type": "github-subdir",
-      "installed_at": "2026-12-12T23:14:54.236008+08:00",
+      "installed_at": "2026-12-21T09:56:52.910968+08:00",
       "repo_url": "https://github.com/emilkowalski/skill.git",
       "subdir": "skills/write-swift",
-      "version": "8191efe",
+      "version": "82d613b",
       "tree_hash": "b982960b85a97e324ad4ed905c687f4d21a933a8",
-      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "file_hashes": {
         "SKILL.md": "sha256:92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf"
       }
