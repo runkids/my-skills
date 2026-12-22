@@ -1,11 +1,6 @@
 {
   "version": 1,
   "entries": {
-    "_mattpocock-skills": {
-      "source": "https://github.com/mattpocock/skills.git",
-      "tracked": true,
-      "branch": "main"
-    },
     "agent-browser/agent-browser": {
       "source": "https://github.com/vercel-labs/agent-browser.git/skills/agent-browser",
       "type": "github-subdir",
@@ -142,20 +137,6 @@
         "SKILL.md": "sha256:939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
       }
     },
-    "animate-expo": {
-      "source": "github.com/emilkowalski/skill/skills/animate-expo",
-      "type": "github-subdir",
-      "installed_at": "2026-12-21T09:56:53.170608+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animate-expo",
-      "version": "82d613b",
-      "tree_hash": "963c18dd3c5fda2ade9b053d2517acdb41f0bf41",
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-      "file_hashes": {
-        "RECIPES.md": "sha256:31373774c7eef1d3d9f366b638fa2b722f9c730a98e292cda1aa7df2c2b39a56",
-        "SKILL.md": "sha256:3abfc71f1594215e65bee5affae5838869e2bd466c9ecf605e06771ba308c1d7"
-      }
-    },
     "animation-performance": {
       "source": "github.com/emilkowalski/skill/skills/animation-performance",
       "type": "github-subdir",
@@ -193,19 +174,6 @@
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "file_hashes": {
         "SKILL.md": "sha256:9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1"
-      }
-    },
-    "ask-emil": {
-      "source": "github.com/emilkowalski/skill/skills/ask-emil",
-      "type": "github-subdir",
-      "installed_at": "2026-12-21T09:56:53.250936+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/ask-emil",
-      "version": "82d613b",
-      "tree_hash": "224607f8abc3c5e44c844e71fa2f36112895ec65",
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-      "file_hashes": {
-        "SKILL.md": "sha256:ebdf5e00f2b9f2c22fab4838918479ccda16168f3974c0cf39e1e6f24fb7e062"
       }
     },
     "ask-sonner": {
@@ -267,6 +235,20 @@
         "SKILL.md": "sha256:3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072"
       }
     },
+    "code-review": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/code-review",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:29.722521+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/code-review",
+      "version": "9603c1c",
+      "tree_hash": "474a27d46efb1eff9724a29ae1edc9cd8a75d911",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "SKILL.md": "sha256:6a65cc61114f96db07ec41e3920e67c9c5bf70dd6e0901eb9460ebcb2bdc209f",
+        "agents/openai.yaml": "sha256:8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+      }
+    },
     "code-slice-hero": {
       "source": "github.com/heygen-com/hyperframes/registry/blocks/code-slice-hero",
       "type": "github-subdir",
@@ -286,6 +268,22 @@
         "registry-item.json": "sha256:6875a0b17f8172a20095ea7191f1df9cf770f9548b474b728933e222640077b5",
         "shadows.js": "sha256:53ac019d3327be2c5e90915e21d60b9701a62357ac28f2dd389cd41dbfa0a006",
         "surface.js": "sha256:69e50a34780ab2b42bbfb5ac3a0b0c13efdfb0e430cac7b35a6c89cdc4f02cc9"
+      }
+    },
+    "codebase-design": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/codebase-design",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:29.808226+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/codebase-design",
+      "version": "9603c1c",
+      "tree_hash": "7347168e8de2de105e2e55f07ecb33d25fd56f44",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "DEEPENING.md": "sha256:125e6b77413ad2bc7cf7a772bc74336d580a50f9e797db2178ed133d62333d06",
+        "DESIGN-IT-TWICE.md": "sha256:21c3264953bd30ee87b181a3ccaf0e70649f461e5ffd7dc654acee4ba1788b31",
+        "SKILL.md": "sha256:a8d50abac5a4018f60e1d911d4b6f4e36454ca14d6c390c0695a578c7de65dad",
+        "agents/openai.yaml": "sha256:edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
       }
     },
     "crafting-bookmarklets": {
@@ -332,6 +330,51 @@
         "assets/three.module.min.js": "sha256:1897d797c460a9c2d53468f5ccc92473182d81de7d186ac22ed24d36a9b3f3c7",
         "cuboid-carousel.html": "sha256:2d992fc1cb5a8640f9139c5789be53ffa6c4393fc44e17792dfc9bf24bb19a5c",
         "registry-item.json": "sha256:92b2dd21e3276b43716f210455d4101a49f30bf5c5745f7b883dc0d3b24f8080"
+      }
+    },
+    "design-an-interface": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/deprecated/design-an-interface",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:29.550891+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/deprecated/design-an-interface",
+      "version": "9603c1c",
+      "tree_hash": "080dd14b88424aea0c6aca72357c617d6ab42625",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "SKILL.md": "sha256:a2596e9fa2d50e23ba014f64a5b8f9df4eb56b846a52cad152899ef5eb97b085",
+        "agents/openai.yaml": "sha256:79e1638baaf914eb53b3485f893bdc0a5e9bee6788a05b182621b260ad2da2ba"
+      }
+    },
+    "diagnosing-bugs": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/diagnosing-bugs",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:29.902203+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/diagnosing-bugs",
+      "version": "9603c1c",
+      "tree_hash": "27bf00e3ccc53491e938e8b5602be39238ce68f3",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "SKILL.md": "sha256:7a0779480f323a66d109404646bcc1a14bf0232b45b3e3ea93b652a035718acb",
+        "agents/openai.yaml": "sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+        "scripts/hitl-loop.template.sh": "sha256:b2932630950e5210075bcd6f850e5accf30c101c5367b29eac3a29b4dd8084c8"
+      }
+    },
+    "domain-modeling": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/domain-modeling",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:29.991808+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/domain-modeling",
+      "version": "9603c1c",
+      "tree_hash": "959e63161ff78b4b1cd553b2c0e09e0c68418e5f",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "ADR-FORMAT.md": "sha256:f1f36cd3f8d3b6474ddd5855da4e233bfc4ae1a1c5024909ccf11871819a41b2",
+        "CONTEXT-FORMAT.md": "sha256:b8cc318f2a4285b530e908b6bc43901c3c5cd11100362636bbc4216639bef597",
+        "SKILL.md": "sha256:152e2c97239affb12a60c5f4a7e74ab546a49ae169688c81f4e2ccc42dafa579",
+        "agents/openai.yaml": "sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
       }
     },
     "emil-design-eng": {
@@ -479,94 +522,6 @@
         "SKILL.md": "sha256:b94972d62d55869c9ca6c69bcc24f5f00f5d8bd21051f6f76fab54cf46c39d87"
       }
     },
-    "frontend/animate": {
-      "source": "github.com/emilkowalski/skill/skills/animate",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.5471+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animate",
-      "version": "8660ace",
-      "tree_hash": "95f3a4329a661e151509400c3ea2e81c36fa7bb6",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "RECIPES.md": "sha256:129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
-        "SKILL.md": "sha256:939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
-      }
-    },
-    "frontend/animation-performance": {
-      "source": "github.com/emilkowalski/skill/skills/animation-performance",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.603228+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/animation-performance",
-      "version": "8660ace",
-      "tree_hash": "343ea193088e0c981a79a5d81a249d219fbe74f9",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "SKILL.md": "sha256:dbe7b3e2291ca5aeab851f846d5de8a10792e8f191f77c64e9b2c957c529fea0"
-      }
-    },
-    "frontend/ask-sonner": {
-      "source": "github.com/emilkowalski/skill/skills/ask-sonner",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.658569+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/ask-sonner",
-      "version": "8660ace",
-      "tree_hash": "5a235a043b374bb454584ad1f54847158cd1259d",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "API.md": "sha256:0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
-        "SKILL.md": "sha256:3663d2c7c47eb51c324cc95e5e842a26d954b8cf646f373afabb6f87cb3abcfb"
-      }
-    },
-    "frontend/find-animation-opportunities": {
-      "source": "github.com/emilkowalski/skill/skills/find-animation-opportunities",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.888882+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/find-animation-opportunities",
-      "version": "8660ace",
-      "tree_hash": "eca6807468a5dfb6f2ced2c14b51181f9c2827f1",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "SKILL.md": "sha256:ad03701cf21e0400f6f207ba30e4deed5258a77fb5f649e41bded6efdcdad3d4"
-      }
-    },
-    "frontend/gestures": {
-      "source": "github.com/emilkowalski/skill/skills/gestures",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.943594+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/gestures",
-      "version": "8660ace",
-      "tree_hash": "73061288ba2ff4006f35f4a972f44f863c2d3172",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "SKILL.md": "sha256:7fc38441b4ee9b1cb23c19f57ea879c26c043a247d289979ac91368b1787a6ea"
-      }
-    },
-    "frontend/improve-animations": {
-      "source": "github.com/emilkowalski/skill/skills/improve-animations",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.719935+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/improve-animations",
-      "version": "8660ace",
-      "tree_hash": "f85410c8642b64e3d4d805c845e006a89f21eb9c",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "AUDIT.md": "sha256:90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
-        "PLAN-TEMPLATE.md": "sha256:e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
-        "SKILL.md": "sha256:d85710d9046371d32fe11f7694ddea7f28d3af92bccf50dd0bb13f11626befb4"
-      }
-    },
     "frontend/improve-react": {
       "source": "https://github.com/millionco/react-doctor/tree/main/skills/improve-react",
       "type": "github-subdir",
@@ -581,34 +536,6 @@
         "AUDIT.md": "sha256:86ad71563719082952561461453ebeb93dbe41560650d69df6bc65da6f3e1859",
         "PLAN-TEMPLATE.md": "sha256:2ddbf58a4ece9c1b4da5f65dfb92354f20ff79d2663e3e458dc5e124414a4cc5",
         "SKILL.md": "sha256:c50776c79e15f53dd7769b4a4d33c3d9f1723d7f23064201e37086d15910d9ac"
-      }
-    },
-    "frontend/interrupt-ui": {
-      "source": "https://github.com/emilkowalski/skill.git/skills/interrupt-ui",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.99368+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/interrupt-ui",
-      "version": "8660ace",
-      "tree_hash": "fe5192f8d05a79c023f7734fa3395c9f6dda47be",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "SKILL.md": "sha256:b59edeb59f36e892500a279f3cc51f5b5ef4ed227ebfc3e63b223ac97eecc906"
-      }
-    },
-    "frontend/mobile-native": {
-      "source": "github.com/emilkowalski/skill/skills/mobile-native",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.778741+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/mobile-native",
-      "version": "8660ace",
-      "tree_hash": "7f4ca9c7e6bef6b99a3cec1c566407fd749f905b",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "SKILL.md": "sha256:153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
       }
     },
     "frontend/react-best-practices": {
@@ -713,20 +640,6 @@
       "file_hashes": {
         "SKILL.md": "sha256:ded3d7d7b77626e5308e028733fddab0b586ea513e2e73eafc94ba56afb4160b",
         "references/explain.md": "sha256:2dfdcf3d7e7a96ad363ac1bf79eed9dd505cc3049c5631c58be67b6d0bc375bf"
-      }
-    },
-    "frontend/remove-animations": {
-      "source": "github.com/emilkowalski/skill/skills/remove-animations",
-      "type": "github-subdir",
-      "group": "frontend",
-      "installed_at": "2026-12-15T16:21:08.83273+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/remove-animations",
-      "version": "8660ace",
-      "tree_hash": "2ec8cdc11029224cd45b9238d33dba63876425dd",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "file_hashes": {
-        "SKILL.md": "sha256:92604ae1de1f390253b9ddf8287e761df2408d66b458cae3d7a1ecf7a6816792"
       }
     },
     "frost-sequence-camera-orbit": {
@@ -1013,6 +926,20 @@
         "references/wiring-components.md": "sha256:6c8341c29fdae6de4f9fd1560a668d11cf34731b81fe5a06c9aeb4a000047b2a"
       }
     },
+    "implement": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/implement",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:30.063403+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/implement",
+      "version": "9603c1c",
+      "tree_hash": "f07d230f645fc9ac390cf13a450bbff12ad791a3",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "SKILL.md": "sha256:6d3fd9e83b8f36e5213854779db49b256a457a7ebb4a503e53fa7dcff696adc3",
+        "agents/openai.yaml": "sha256:8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+      }
+    },
     "improve-animations": {
       "source": "github.com/emilkowalski/skill/skills/improve-animations",
       "type": "github-subdir",
@@ -1026,6 +953,21 @@
         "AUDIT.md": "sha256:90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
         "PLAN-TEMPLATE.md": "sha256:971f98370af32932e93fac489e0b7a504dc7a95b82280c70c8327d7108485fbf",
         "SKILL.md": "sha256:d85710d9046371d32fe11f7694ddea7f28d3af92bccf50dd0bb13f11626befb4"
+      }
+    },
+    "improve-codebase-architecture": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/improve-codebase-architecture",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:30.154987+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/improve-codebase-architecture",
+      "version": "9603c1c",
+      "tree_hash": "bce229692e60dff3462e49bc5e774e83bef348e6",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "HTML-REPORT.md": "sha256:0b0936104158abeef7246ff6cbabefa4dc055f17589f2833f2d93001421910a1",
+        "SKILL.md": "sha256:4b4cb798c3863d5b6f5c0b4604af1ecb5beb6df82553c972898a91ba38bcf289",
+        "agents/openai.yaml": "sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
       }
     },
     "interrupt-ui": {
@@ -1632,6 +1574,34 @@
         "SKILL.md": "sha256:92604ae1de1f390253b9ddf8287e761df2408d66b458cae3d7a1ecf7a6816792"
       }
     },
+    "request-refactor-plan": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/deprecated/request-refactor-plan",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:29.644929+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/deprecated/request-refactor-plan",
+      "version": "9603c1c",
+      "tree_hash": "603d197e4306ad8f1d8c4595d5aab4296b2d1f82",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "SKILL.md": "sha256:d59de4ba6cc1fe2dd267e8b9b5a1fd88e3e739e2130bc9dd78061d2a072830b8",
+        "agents/openai.yaml": "sha256:4b0367eb64622161e37fd7ba320a38f332dc8060b8f03cb93f2537ad122a19a8"
+      }
+    },
+    "research": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/research",
+      "type": "github-subdir",
+      "installed_at": "2026-12-23T00:59:30.227993+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/engineering/research",
+      "version": "9603c1c",
+      "tree_hash": "972a34cd8128b7952b7eb279b06715862db906a7",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+      "file_hashes": {
+        "SKILL.md": "sha256:af378829f015775a3bcd65ff466826722e99359017ae6bae227ca4c9bd14049c",
+        "agents/openai.yaml": "sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+      }
+    },
     "reverse-any-video": {
       "source": "github.com/heygen-com/hyperframes/skills/reverse-any-video",
       "type": "github-subdir",
@@ -1838,17 +1808,19 @@
         "wireframe-portal-title.html": "sha256:75a830c267bf298c5bb8a6695c462e45238f58e774ea33e797b4c7bd43c86866"
       }
     },
-    "write-swift": {
-      "source": "github.com/emilkowalski/skill/skills/write-swift",
+    "writing-great-skills": {
+      "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/productivity/writing-great-skills",
       "type": "github-subdir",
-      "installed_at": "2026-12-21T09:56:52.910968+08:00",
-      "repo_url": "https://github.com/emilkowalski/skill.git",
-      "subdir": "skills/write-swift",
-      "version": "82d613b",
-      "tree_hash": "b982960b85a97e324ad4ed905c687f4d21a933a8",
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "installed_at": "2026-12-23T01:00:05.877977+08:00",
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "subdir": "skills/productivity/writing-great-skills",
+      "version": "9603c1c",
+      "tree_hash": "81d36946d48842f90358d8af54e3cdcc141f8e01",
+      "commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
       "file_hashes": {
-        "SKILL.md": "sha256:92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf"
+        "GLOSSARY.md": "sha256:cccd684c73fb7a06f523497b0121765f92d2b33d6ef9c51602294849233451d6",
+        "SKILL.md": "sha256:4d6ccbc3760b1bd4107c495a79872286ea69494003f3b0a719fc95b147457061",
+        "agents/openai.yaml": "sha256:b3c555d2654ec61aed78f8435f583c6a0cd6bf980d71317724682ad20075c33d"
       }
     }
   },
@@ -2017,6 +1989,52 @@
         "skills/reverse-any-video",
         "skills/slideshow",
         "skills/style-sampling"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/AIGeniusInstitute/mattpocock-skills.git",
+      "skills": [
+        "skills/deprecated/design-an-interface",
+        "skills/deprecated/qa",
+        "skills/deprecated/request-refactor-plan",
+        "skills/deprecated/ubiquitous-language",
+        "skills/engineering/ask-matt",
+        "skills/engineering/code-review",
+        "skills/engineering/codebase-design",
+        "skills/engineering/diagnosing-bugs",
+        "skills/engineering/domain-modeling",
+        "skills/engineering/grill-with-docs",
+        "skills/engineering/implement",
+        "skills/engineering/improve-codebase-architecture",
+        "skills/engineering/prototype",
+        "skills/engineering/research",
+        "skills/engineering/resolving-merge-conflicts",
+        "skills/engineering/setup-matt-pocock-skills",
+        "skills/engineering/tdd",
+        "skills/engineering/to-spec",
+        "skills/engineering/to-tickets",
+        "skills/engineering/triage",
+        "skills/engineering/wayfinder",
+        "skills/in-progress/batch-grill-me",
+        "skills/in-progress/claude-handoff",
+        "skills/in-progress/loop-me",
+        "skills/in-progress/setup-ts-deep-modules",
+        "skills/in-progress/to-questionnaire",
+        "skills/in-progress/wizard",
+        "skills/in-progress/writing-beats",
+        "skills/in-progress/writing-fragments",
+        "skills/in-progress/writing-shape",
+        "skills/misc/git-guardrails-claude-code",
+        "skills/misc/migrate-to-shoehorn",
+        "skills/misc/scaffold-exercises",
+        "skills/misc/setup-pre-commit",
+        "skills/personal/edit-article",
+        "skills/personal/obsidian-vault",
+        "skills/productivity/grill-me",
+        "skills/productivity/grilling",
+        "skills/productivity/handoff",
+        "skills/productivity/teach",
+        "skills/productivity/writing-great-skills"
       ]
     }
   ]
