@@ -1,8 +1,6 @@
 {
   "rootInstructions": "AGENTS.md",
-  "indexed": [],
   "skipDirs": [],
-  "mounts": {},
   "budgets": {
     "rootInstructionsMaxBytes": 8192,
     "defaultTopicMaxBytes": 16384
@@ -36,8 +34,5 @@
         }
       ]
     }
-  },
-  "unrouted": {
-    "wiki/example-human-only.md": "Replace with real exceptions, each with a reason; delete this line if none."
   }
 }

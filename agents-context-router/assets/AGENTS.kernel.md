@@ -21,8 +21,11 @@
 
 ## Load Context Per Task
 
+Run these commands from the project root. From a subdirectory, use the path to the same script (e.g. `python3 ../scripts/ai-context.py list` from `wiki/`).
+
 ```sh
 python3 scripts/ai-context.py list      # topics and when to pick them
+python3 scripts/ai-context.py --find <text>  # locate an error code or symbol in routed sections
 python3 scripts/ai-context.py <topic>   # print only that topic's sections
 python3 scripts/ai-context.py check     # validate paths, headings and byte budgets
 ```
@@ -32,15 +35,11 @@ python3 scripts/ai-context.py check     # validate paths, headings and byte budg
 | `<topic>` | <one line> |
 | `ai-context` | Adding, moving or splitting docs and topics; `check` failures |
 
-Pick the single closest topic. Load a second one only for a task that really crosses two seams.
+Load a clear table match directly. Use `list` to discover topics. Load a second topic only when the task spans both.
 
-This table lists local topics. Use `list` for mounted topics such as `kb/guide`; each mounted root keeps its own config, instructions and index.
+If the shared rules suffice, skip topic loading. For missing or conflicting details, inspect the relevant source, code or tests. Use `wiki/README.md` for history.
 
-When no topic fits, read `wiki/README.md`. If routed context is incomplete or contradictory, inspect the relevant raw source, code or tests before acting; do not load the whole wiki by default. To add a topic:
-1. Put the content in `wiki/`.
-2. Map it in `wiki/ai-context.json`.
-3. List it in this root's two local tables.
-4. Run `check`.
+Before moving sections or changing routes, load `ai-context` and save the affected topic outputs for comparison. For a new topic, map its page in `wiki/ai-context.json`, add a row above and run `check`.
 
 If a topic goes over budget, split it rather than raising the cap. Skills are workflow adapters that load topics. They are not the source of truth.
 
