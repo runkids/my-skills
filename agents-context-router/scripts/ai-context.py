@@ -10,7 +10,7 @@ import stat
 import sys
 import unicodedata
 
-VERSION = '0.8.0'  # x-release-please-version
+VERSION = '1.0.0'  # x-release-please-version
 
 
 def script_root():

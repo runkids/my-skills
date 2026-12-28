@@ -1,7 +1,7 @@
 ---
 name: agents-context-router
 metadata:
-  version: "0.8.0" # x-release-please-version
+  version: "1.0.0" # x-release-please-version
 description: Split large AGENTS.md, CLAUDE.md or README files into shared rules and task-specific wiki topics. Use for reducing agent context, reconciling conflicting instructions, routing logs and runbooks, fixing topic budgets or migrating an older router.
 ---
 
