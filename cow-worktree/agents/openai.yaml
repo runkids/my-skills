@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoW Worktrees"
+  short_description: "Isolate parallel agents and reuse compatible caches safely"
+  default_prompt: "Use $cow-worktree to prepare a separate branch and verify safe dependency reuse for this task."
