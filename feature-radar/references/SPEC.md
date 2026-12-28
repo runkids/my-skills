@@ -38,6 +38,8 @@ The root document. Describes the project and defines classification rules.
 | Project Context | Language, Architecture, Key Feature Areas, Core Philosophy, Inspiration Sources |
 | Feature Inventory | Implemented Features table + Value & Innovation Landscape table |
 | Tracking Summary | Counts per category (see table format below) |
+| Ranking | Optional. Generated table of all open opportunities (see below) |
+| Waiting for You | Optional. Questions from a run where nobody could answer (see below) |
 | Directory Layout | Visual tree of `.feature-radar/` |
 | Classification Rules | Definitions for archive/, opportunities/, specs/, references/ |
 | Maintenance Workflow | How features flow between directories |
@@ -55,6 +57,39 @@ The root document. Describes the project and defines classification rules.
 ```
 
 Counts MUST reflect the actual number of files in each directory.
+
+**Tracking Summary metadata** (optional, below the table):
+
+```markdown
+**Last Reconciled**: {full commit hash} ({YYYY-MM-DD})
+**Development Handoff**: {file containing the handoff note, or `declined`}
+```
+
+`Last Reconciled` is the commit up to which `opportunities/` has been checked against the code (see section 5). Omit it outside a git repository.
+
+**Ranking section** (optional):
+
+```markdown
+## Ranking
+
+<!-- ranking:start -->
+| Tier | # | Opportunity | Status | Impact | Effort | Evaluated |
+|------|---|-------------|--------|--------|--------|-----------|
+| {tier or `Not evaluated`} | {nn} | [{title}](opportunities/{nn}-{slug}.md) | {status} | {impact} | {effort} | {date or `—`} |
+<!-- ranking:end -->
+```
+
+The lines between the markers are generated from `opportunities/` by `scripts/ranking.sh`. Never edit them by hand: change the opportunity file and run the script. Rows are ordered by tier, then number. Status reads `Awaiting confirmation` when the item has an `**Implemented**` line.
+
+**Waiting for You section** (optional):
+
+```markdown
+## Waiting for You
+
+- {YYYY-MM-DD}: {question}. Proposal: {what will happen if the user agrees}. Evidence: {commit, code path, or file}
+```
+
+Remove an entry once the user has answered it, and remove the section when it is empty.
 
 **Feature Inventory — Implemented Features table:**
 
@@ -86,12 +121,18 @@ A feature in terminal state.
 **Status**: {status}
 **Ref**: {upstream issue/PR links, if any}
 **Implemented**: {code paths / commits, if Done}
+**Created**: {YYYY-MM-DD}
+**Archived**: {YYYY-MM-DD}
+**Revisit when**: {condition or date, if Deferred}
 
 ## Description
 {What the feature does and why it was requested}
 
 ## Implementation Notes
 {Key decisions, trade-offs, and anything future maintainers should know}
+
+## Evaluations
+{Moved unchanged from the opportunity, if it had any — see section 3.6}
 ```
 
 **Fields:**
@@ -101,6 +142,9 @@ A feature in terminal state.
 | Status | YES | `Done` \| `Covered` \| `Rejected` \| `N/A` \| `Deferred` |
 | Ref | NO | URL(s) to issues, PRs, or external references |
 | Implemented | NO | Code paths or commit references (expected when Status is `Done`) |
+| Created | NO | Date the item was first recorded, kept from the opportunity |
+| Archived | NO | Date it reached this status |
+| Revisit when | If `Deferred` | Condition or date that should reopen the question |
 
 **Status enum definitions:**
 
@@ -124,7 +168,11 @@ An open feature not yet implemented.
 **Status**: {status}
 **Impact**: {impact}
 **Effort**: {effort}
+**Implemented**: {code paths / commits, only when finished and awaiting archival}
 **Ref**: {upstream issue/PR links, if any}
+**Created**: {YYYY-MM-DD}
+**Tier**: {tier from the latest evaluation}
+**Evaluated**: {YYYY-MM-DD of the latest evaluation}
 
 ## Description
 {What the feature does and the problem it solves}
@@ -134,6 +182,9 @@ An open feature not yet implemented.
 
 ## Our Position
 {Honest assessment — do we actually want this? Why or why not?}
+
+## Evaluations
+{See section 3.6}
 ```
 
 **Fields:**
@@ -143,7 +194,13 @@ An open feature not yet implemented.
 | Status | YES | `Open` \| `Partially Done` \| `Low Priority` |
 | Impact | YES | `High` \| `Medium` \| `Low` |
 | Effort | YES | `Low` \| `Medium` \| `High` |
+| Implemented | NO | Code paths or commit references. Marks work reported as finished but not yet confirmed and archived |
 | Ref | NO | URL(s) to issues, PRs, or external references |
+| Created | NO | Date the item was first recorded |
+| Tier | NO | `Build next` \| `Build soon` \| `Monitor` \| `Skip`. Absent until evaluated |
+| Evaluated | NO | Date of the latest evaluation, including one that changed nothing. Present whenever `Tier` is |
+
+Write `Created` on every new item. For an older file without it, use the date the file was first committed, or leave it out; never guess.
 
 **Effort guidelines:**
 
@@ -216,6 +273,29 @@ External observations, inspiration, ecosystem trends, and research findings.
 - Always include source URL and date for traceability
 - Date format: `YYYY-MM-DD`
 
+### 3.6 Evaluations
+
+The `## Evaluations` section records how an item was ranked and why, newest first, so a later session can see the reasoning and what changed since.
+
+```markdown
+## Evaluations
+
+### {YYYY-MM-DD} — {Tier}
+
+| Demand | Value | Innovation | Effort/Impact | Fit | Timing |
+|--------|-------|------------|---------------|-----|--------|
+| {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} |
+
+**Why**: {the evidence that decided the tier, and what changed since the previous entry}
+**Would change if**: {what would move it to another tier}
+```
+
+- `H` is always favorable: `H` for Effort/Impact means a lot of benefit for the cost.
+- Add an entry when the tier or any score changes. If nothing changed, only update `**Evaluated**`.
+- Never rewrite or delete an older entry. If a score or tier changes again on the same day, add another entry with the same date above the earlier one.
+- `**Tier**` MUST match the newest entry.
+- If the user overrides the ranking, add an entry with their tier and say in `**Why**` that it was their decision.
+
 ## 4. Lifecycle
 
 ### 4.1 Status Transitions
@@ -233,7 +313,8 @@ opportunities/              archive/
 
 - Features flow from `opportunities/` to `archive/` when they reach a terminal state.
 - Features may also be created directly in `archive/` if already resolved at discovery time.
-- `Deferred` items MUST be periodically re-evaluated. "Deferred" is not permanent — include rationale and conditions for re-evaluation.
+- `Deferred` items MUST be periodically re-evaluated. "Deferred" is not permanent — include rationale and conditions for re-evaluation in `**Revisit when**`.
+- A `Deferred` item can return to `opportunities/` when the user agrees. It keeps its number, `Created` date and evaluations; set Status to `Open`, assess `**Impact**` and `**Effort**` again, and remove `**Archived**` and `**Revisit when**`.
 
 ### 4.2 Numbering
 
@@ -272,6 +353,13 @@ To verify state consistency, perform:
 1. Count actual files in `archive/`, `opportunities/`, `specs/`, `references/`
 2. Compare with counts in `base.md` Tracking Summary table
 3. If mismatch: update `base.md` counts
+
+**Code verification:**
+
+1. Compare `opportunities/` with commits made since `Last Reconciled`, or with the current code if no commit is recorded
+2. Treat an `**Implemented**` line as a claim to verify, not as proof
+3. Archive an item or change its Status only after the user confirms
+4. Update `Last Reconciled` once every proposed change has been answered
 
 **Extraction audit:**
 

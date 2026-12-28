@@ -1,15 +1,3 @@
----
-name: feature-radar-archive
-description: |
-  Archive a completed, rejected, or covered feature into .feature-radar/archive/ with mandatory
-  learning extraction. MUST use this skill whenever a feature reaches a terminal state — done,
-  rejected, covered, deferred, or N/A — including casual mentions like "we shipped X".
-  The skill extracts learnings, derives new opportunities, and updates refs.
-  Use when the user reports a feature shipped or finished, decides against building one,
-  defers or postpones one, or asks to close or archive an opportunity.
-  Do NOT use for discovering new features — that's feature-radar-scan's job.
----
-
 # Archive Feature
 
 Move a feature to `.feature-radar/archive/` and run the mandatory extraction checklist.
@@ -17,26 +5,26 @@ Move a feature to `.feature-radar/archive/` and run the mandatory extraction che
 ## Deep Read
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DEEP-READ.md` — complete all 6 steps before proceeding.
+Read and follow `references/DEEP-READ.md` — complete all 6 steps before proceeding.
 </HARD-GATE>
 
 ## Behavioral Directives
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DIRECTIVES.md`.
+Read and follow `references/DIRECTIVES.md`.
 </HARD-GATE>
 
 ## Workflow
 
-1. **Identify the feature** — ask the user which feature to archive. Check `opportunities/` for an existing file to move.
+1. **Identify the feature** — use the feature the user named; ask only if it is unclear. Check `opportunities/` for an existing file to move.
 2. **Determine status**:
    - **Done** — fully implemented and working
    - **Covered** — existing functionality handles the use case
    - **Rejected** — decided against implementing
    - **N/A** — not applicable to our architecture
    - **Deferred** — valuable but postponed with rationale
-3. **Create archive file** — write `.feature-radar/archive/{nn}-{slug}.md`
-4. **Checkpoint — Review & Annotate** per `../feature-radar/references/WORKFLOW-PATTERNS.md`
+3. **Create archive file** — write `.feature-radar/archive/{nn}-{slug}.md` with today as `**Archived**`. Keep `**Created**` and `## Evaluations` from the opportunity; drop Tier, Evaluated, Impact, and Effort. For Deferred, set `**Revisit when**`; if the user gave no condition, propose one.
+4. **Checkpoint — Review & Annotate** per `references/WORKFLOW-PATTERNS.md`
 
 5. **Run extraction checklist**:
 
@@ -76,7 +64,7 @@ Archive: {nn}-{slug} ({status})
 
 ## Archive File Format
 
-Use the format defined in `../feature-radar/references/SPEC.md` § 3.2 (`archive/{nn}-{slug}.md`).
+Use the format defined in `references/SPEC.md` § 3.2 (`archive/{nn}-{slug}.md`).
 
 ## Guidelines
 
@@ -96,4 +84,4 @@ Use the format defined in `../feature-radar/references/SPEC.md` § 3.2 (`archive
 
 ## Completion Summary
 
-Follow the template in `../feature-radar/references/DIRECTIVES.md`, with skill name "Archive Complete".
+Follow the template in `references/DIRECTIVES.md`, with workflow name "Archive".
