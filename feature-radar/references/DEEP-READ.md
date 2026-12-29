@@ -3,7 +3,7 @@
 <HARD-GATE>
 Complete these steps before any other action:
 
-1. `.feature-radar/` directory exists — if not, tell user to run `feature-radar` skill first and STOP
+1. `.feature-radar/` directory exists — if not, complete Bootstrap in SKILL.md first
 2. **Read base.md thoroughly** — understand Project Context, Feature Inventory, Classification Rules, and current Tracking Summary counts
 3. **Scan existing files** — list what's already in archive/, opportunities/, specs/, references/. Read file names and headers to understand current state
 4. **Identify context** — extract:

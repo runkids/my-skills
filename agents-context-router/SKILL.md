@@ -1,7 +1,7 @@
 ---
 name: agents-context-router
 metadata:
-  version: "1.0.0" # x-release-please-version
+  version: "1.0.1" # x-release-please-version
 description: Split large AGENTS.md, CLAUDE.md or README files into shared rules and task-specific wiki topics. Use for reducing agent context, reconciling conflicting instructions, routing logs and runbooks, fixing topic budgets or migrating an older router.
 ---
 
@@ -19,6 +19,8 @@ python3 scripts/ai-context.py check
 Load a clear table match directly. Use `list` to discover topics and `--find` when all you have is a symbol or error code. It searches routed lines for exact text and returns locations. Load the matching topic separately.
 
 **Existing router?** Read the repo's `ai-context` topic and follow [maintenance](#maintaining-it-later). For a new split, follow the steps below. For a 0.x migration, read [the migration guide](references/migration.md) before replacing any files.
+
+For an existing Open Knowledge Format (OKF) bundle, see [how to route a dated page and reserve indexes and logs](references/okf.md).
 
 ## New project setup
 
@@ -59,9 +61,9 @@ Some text changes buckets. A lesson belongs in its task topic unless an agent wo
 
 1. Unless using a shared installation, copy `scripts/ai-context.py` to the same path in the project. Preserve its version marker. Choose a working Python 3.8+ command (`python3`, `python` or `py -3`) and use it consistently in docs and automation.
 2. Start `wiki/ai-context.json` from `assets/ai-context.json`. Replace sample task topics with real ones. Keep `ai-context` and copy `assets/wiki-ai-context.md` to `wiki/ai-context.md` so the repo can maintain itself without this skill.
-3. Give each topic a short description and a list of sources. Use `{"path": "wiki/build.md"}` for a whole page or `{"path": "wiki/tools.md", "heading": "Failure codes"}` for a section. A unique Markdown hash heading includes its children up to the next heading of equal or higher rank. For YAML frontmatter with heading-like comments, set `"frontmatter": true` on that source.
+3. Give each topic a short description and a list of sources. When topics start in different sections of one page, give each a distinct description so readers can choose from `list`. Use `{"path": "wiki/build.md"}` for a whole page or `{"path": "wiki/tools.md", "heading": "Failure codes"}` for a section. A unique Markdown hash heading includes its children up to the next heading of equal or higher rank. For YAML frontmatter with heading-like comments, set `"frontmatter": true` on that source.
 4. Build `wiki/README.md` from `assets/wiki-README.md`. Index each history file. Point readers to `list` for the live catalog. Keep the task table in `AGENTS.md` with topic names in backticks. Preserve any unique notes in an existing wiki index.
-5. Run `check`. Fix empty topics, missing sources, ambiguous headings and unlisted topics. Compare `list` with the kernel table in both directions to catch stale rows. Review links separately. Route orphan pages, index history or record deliberate exceptions under `"unrouted"` with reasons. Split oversized topics. Default limits are 8 KiB for root instructions and 16 KiB per topic.
+5. Run `check`. Fix empty topics, missing sources, ambiguous headings and unlisted topics. Compare `list` with the kernel table in both directions to catch stale rows. Review links separately. Route orphan pages, index history or record deliberate exceptions under `"unrouted"` with reasons. Review any reported duplicate sources before splitting oversized topics. Default limits are 8 KiB for root instructions and 16 KiB per topic.
 
 For shared installations, set `AI_CONTEXT_ROOT` and optionally `AI_CONTEXT_CONFIG`. Use the selected script, environment and config path throughout the kernel, manual, index and CI. Use absolute paths when changing directories and replace local links to an external config with its location. See `assets/wiki-ai-context.md` for shared installation, optional settings and troubleshooting.
 

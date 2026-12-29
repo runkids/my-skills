@@ -1,16 +1,3 @@
----
-name: feature-radar-scan
-description: |
-  Discover new feature opportunities from creative brainstorming, user feedback, ecosystem
-  trends, and cross-project research. Writes results to .feature-radar/opportunities/.
-  MUST use this skill when the user wants to GENERATE new ideas — not evaluate existing ones —
-  including casual or half-formed ones ("what if we...", "I have an idea").
-  Use when the user wants feature ideas or new directions, asks what the project is missing,
-  wants to mine issues, community feedback, or adjacent tools for inspiration, or wants to
-  refresh the opportunity backlog.
-  Do NOT use for evaluating/prioritizing existing features — that's feature-radar's job.
----
-
 # Scan Opportunities
 
 Discover new feature opportunities and add them to `.feature-radar/opportunities/`.
@@ -18,15 +5,15 @@ Discover new feature opportunities and add them to `.feature-radar/opportunities
 ## Deep Read
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DEEP-READ.md` — complete all 6 steps before proceeding.
+Read and follow `references/DEEP-READ.md` — complete all 6 steps before proceeding.
 </HARD-GATE>
 
 ## Behavioral Directives
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DIRECTIVES.md`.
+Read and follow `references/DIRECTIVES.md`.
 
-Additional directive for this skill:
+Additional directive for this workflow:
 - **Filter aggressively** — Create an opportunity file only when you can cite concrete demand evidence or make a clear innovation case. Skip weak signals, such as a single issue with no engagement.
 </HARD-GATE>
 
@@ -92,7 +79,7 @@ Then ask:
 - **(B) Save as opportunity draft** — write to `opportunities/{nn}-{slug}.md` with Status: Open, decide later whether to scan
 
 If (A): Pass the summary as context into ## Workflow Step 1, with a narrowed focus on the identified direction.
-If (B): Create the opportunity file following `../feature-radar/references/SPEC.md` § 3.3, populate fields from the intake summary, then run the Annotation Checkpoint per `../feature-radar/references/WORKFLOW-PATTERNS.md`. After approval, present Completion Summary and suggest "run a focused scan around this direction" as a next step.
+If (B): Create the opportunity file following `references/SPEC.md` § 3.3, populate fields from the intake summary, set `**Created**` to today, leave out Tier and Evaluated because it has not been evaluated, then run the Annotation Checkpoint per `references/WORKFLOW-PATTERNS.md`. After approval, present Completion Summary and suggest "run a focused scan around this direction" as a next step.
 
 ## Workflow
 
@@ -126,8 +113,8 @@ If (B): Create the opportunity file following `../feature-radar/references/SPEC.
 | **Architectural fit** | Does it align with our core philosophy? |
 | **Ecosystem timing** | Is the ecosystem ready? |
 
-6. **Create opportunity files** — for each viable candidate, write `.feature-radar/opportunities/{nn}-{slug}.md`
-7. **Checkpoint — Review & Annotate** per `../feature-radar/references/WORKFLOW-PATTERNS.md`
+6. **Create opportunity files** — for each viable candidate, write `.feature-radar/opportunities/{nn}-{slug}.md`. Set `**Created**` to today and record the step 5 result per `references/SPEC.md` §3.6, using the tiers from Phase 5 in SKILL.md
+7. **Checkpoint — Review & Annotate** per `references/WORKFLOW-PATTERNS.md`
 
 Present scan results using this format:
 
@@ -142,7 +129,7 @@ Scan complete: {n} new opportunities
 
 ## Opportunity File Format
 
-Use the format defined in `../feature-radar/references/SPEC.md` § 3.3 (`opportunities/{nn}-{slug}.md`).
+Use the format defined in `references/SPEC.md` § 3.3 (`opportunities/{nn}-{slug}.md`).
 
 ## Guidelines
 
@@ -190,4 +177,4 @@ User chose: (B) Save as opportunity draft
 
 ## Completion Summary
 
-Follow the template in `../feature-radar/references/DIRECTIVES.md`, with skill name "Scan Complete".
+Follow the template in `references/DIRECTIVES.md`, with workflow name "Scan".

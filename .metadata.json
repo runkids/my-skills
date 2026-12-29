@@ -74,20 +74,21 @@
     "agents-context-router": {
       "source": "https://github.com/runkids/agents-context-router.git/skills/agents-context-router",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T09:17:28.491632+08:00",
+      "installed_at": "2026-12-28T15:40:33.639481+08:00",
       "repo_url": "https://github.com/runkids/agents-context-router.git",
       "subdir": "skills/agents-context-router",
-      "version": "ae2d610",
-      "tree_hash": "b8aa13b34c0c1b3928cfa43b69912e7f1cf81da5",
-      "commit": "ae2d6109e7452919c252bc6e6ee9227c5b8d6db5",
+      "version": "588f918",
+      "tree_hash": "d825172352db63786a1156d0ca49931fe34eddd5",
+      "commit": "588f918ac4262cc009e959de8e290edd7d87c613",
       "file_hashes": {
-        "SKILL.md": "sha256:80b999c18b83475867b8c9ca9d58b31405f4f6a31215d6c5c0092aa606ff67cc",
+        "SKILL.md": "sha256:e4e156a768999128088c6517cbc9e9a696beae10c42ac3783239880e7cfd23c6",
         "assets/AGENTS.kernel.md": "sha256:82ebd5b5fc92776e6bcef9033a3e3c323c7969beb973a1910ed5580243d9317b",
         "assets/ai-context.json": "sha256:313a476b133d2f02bb68008f8b3c53b730cbf4e8f96a0c120785d4efd8723499",
         "assets/wiki-README.md": "sha256:a3d2e1aa724a5506441b96336a5e4a1cbc70fa4845174ffbb6e137160e0e3248",
-        "assets/wiki-ai-context.md": "sha256:5f666abc8da29a00e1ce8c6577d3ecaf250f4dccaf73c619323a1a7154fc9996",
+        "assets/wiki-ai-context.md": "sha256:29c0fd22e3b90134e26556d1d610453d495ef16a575c11d9d1f09f66519ff350",
         "references/migration.md": "sha256:4f889373cb67286348098603957262e71b79bdaf9de3835d67c3f6383ec90b91",
-        "scripts/ai-context.py": "sha256:ce1960dc6c74bb7ba685e0bae2910e2aaa1577537519501bc1ac9c81d751d79d"
+        "references/okf.md": "sha256:c911d08be1667169df52d381b0777a485736cc1c82ed7be11bae727e33d4d63c",
+        "scripts/ai-context.py": "sha256:da6d99f71b3424f76f2a6d03a49978d0ed8fea35568ae7191a4dc45833a93b62"
       }
     },
     "animate-expo": {
@@ -359,93 +360,29 @@
         "TECHNIQUES.md": "sha256:e2b27bcf2587b269004d37d7e1dae3751046ec7c67d530abf1add30b1c4dbdd5"
       }
     },
-    "feature-radar/feature-radar": {
+    "feature-radar": {
       "source": "github.com/runkids/feature-radar/skills/feature-radar",
       "type": "github-subdir",
-      "group": "feature-radar",
-      "installed_at": "2026-12-21T09:56:55.718634+08:00",
+      "installed_at": "2026-12-28T16:25:16.837484+08:00",
       "repo_url": "https://github.com/runkids/feature-radar.git",
       "subdir": "skills/feature-radar",
-      "version": "5093cff",
-      "tree_hash": "16a5e421e6090a6fc845693ed0e0cbdb9231e339",
-      "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
+      "version": "bc4101d",
+      "tree_hash": "8c7d4293172e031278d763df87669c3edafb7800",
+      "commit": "bc4101d8603d6f3edef07a27dbbd09d5c05e3774",
       "file_hashes": {
-        "SKILL.md": "sha256:ff0188bbe697caa4de40986e4d749035f07d2dba5496bf6d43fb1c982c9999c2",
-        "references/DEEP-READ.md": "sha256:92b8914fbd501d553ea8ed8c8f384431cb53fd7f188a9cce413004de753d0820",
-        "references/DIRECTIVES.md": "sha256:20a65d31a9f14c7e634a643fde539307927f56835523d73b3ee61dded96ae8cb",
-        "references/SPEC.md": "sha256:e5e72729eddbcec6e22feb1fc3a5ac1282b2f932283d1763c1369f0d0ec6a6f4",
-        "references/WORKFLOW-PATTERNS.md": "sha256:06f1d7f9358b1080e4c0a4ee2babd483b5719ff23f0bd283584fec3a8b7a3ad7"
-      }
-    },
-    "feature-radar/feature-radar-archive": {
-      "source": "github.com/runkids/feature-radar/skills/feature-radar-archive",
-      "type": "github-subdir",
-      "group": "feature-radar",
-      "installed_at": "2026-12-21T09:56:55.75491+08:00",
-      "repo_url": "https://github.com/runkids/feature-radar.git",
-      "subdir": "skills/feature-radar-archive",
-      "version": "5093cff",
-      "tree_hash": "4e341b5f2831950738b09639369a646a12aa0a80",
-      "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
-      "file_hashes": {
-        "SKILL.md": "sha256:dc449f41ee51e0fad6e5c57f36c0073b637b4e5d6ba03ad45df0074548aee51f"
-      }
-    },
-    "feature-radar/feature-radar-learn": {
-      "source": "github.com/runkids/feature-radar/skills/feature-radar-learn",
-      "type": "github-subdir",
-      "group": "feature-radar",
-      "installed_at": "2026-12-21T09:56:55.791479+08:00",
-      "repo_url": "https://github.com/runkids/feature-radar.git",
-      "subdir": "skills/feature-radar-learn",
-      "version": "5093cff",
-      "tree_hash": "a73ae4e2af37a2238fd455202d7cccfb23338b8e",
-      "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
-      "file_hashes": {
-        "SKILL.md": "sha256:8ffd0cca3345bae5379f153175b3cb1b11ed4b6c66ca949ba09e3c60e738b4a0"
-      }
-    },
-    "feature-radar/feature-radar-ref": {
-      "source": "github.com/runkids/feature-radar/skills/feature-radar-ref",
-      "type": "github-subdir",
-      "group": "feature-radar",
-      "installed_at": "2026-12-21T09:56:55.826614+08:00",
-      "repo_url": "https://github.com/runkids/feature-radar.git",
-      "subdir": "skills/feature-radar-ref",
-      "version": "5093cff",
-      "tree_hash": "ebda6a87023232f26f98c8eb63ccdd7f4d63c5d3",
-      "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
-      "file_hashes": {
-        "SKILL.md": "sha256:17def4f136023541538bf0c3081a3518c945231b146bdcacc34b772c0695212b"
-      }
-    },
-    "feature-radar/feature-radar-scan": {
-      "source": "github.com/runkids/feature-radar/skills/feature-radar-scan",
-      "type": "github-subdir",
-      "group": "feature-radar",
-      "installed_at": "2026-12-21T09:56:55.868436+08:00",
-      "repo_url": "https://github.com/runkids/feature-radar.git",
-      "subdir": "skills/feature-radar-scan",
-      "version": "5093cff",
-      "tree_hash": "2595effe6038f55a01ef58f716317c417e01c4a7",
-      "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
-      "file_hashes": {
-        "SKILL.md": "sha256:071567935eee60d9bc2b97d963c6a309902093c4a92476819a40e691ada8204e"
-      }
-    },
-    "feature-radar/feature-radar-validate": {
-      "source": "github.com/runkids/feature-radar/skills/feature-radar-validate",
-      "type": "github-subdir",
-      "group": "feature-radar",
-      "installed_at": "2026-12-21T09:56:55.914133+08:00",
-      "repo_url": "https://github.com/runkids/feature-radar.git",
-      "subdir": "skills/feature-radar-validate",
-      "version": "5093cff",
-      "tree_hash": "08ef768a593dacb24870601be1de688bfadc71e0",
-      "commit": "5093cff0ddb72fb20536c863a0c2c45fa643f027",
-      "file_hashes": {
-        "SKILL.md": "sha256:537ea97e5be9612e79c8dbf43f66e266bd01a395df39e43b5b503ea13b546c98",
-        "scripts/validate.sh": "sha256:f579219221c81570195a7715e65bd3e9c739201d97b27ec959bade4ecf143d75"
+        "SKILL.md": "sha256:d8eeacc951b7843292e4c4acaefbc26801f9e011f244ffc546949cca4e79c854",
+        "references/ARCHIVE.md": "sha256:13ecde0e929c0b9aab717fc995876df57769fd024625c1d0dc3ffb67f2952103",
+        "references/CATCH-UP.md": "sha256:5f67017cd0d01f278a648cf5807a79253bc7cec2154c649cb193f919d004a485",
+        "references/DEEP-READ.md": "sha256:f1a49a92195005ae7452263478920d89c68eba156d364c2f0f04a8f030c100de",
+        "references/DIRECTIVES.md": "sha256:a1975c2b8eacf92664a07d254946b74431ce622aa60d78e77462b207fefeacbd",
+        "references/LEARN.md": "sha256:e7c97aace8fbcdb6a3909b72062a835db5648568c1a188a4bc6df1913a7a8b32",
+        "references/REF.md": "sha256:2167bd2ba7b330d214e6a958bdcbaf8e403b07ccc22ccb0498460e7ab0a3bb66",
+        "references/SCAN.md": "sha256:3e031de134123f5f98f43c9513c7759780be607182f800742bd36f52324c9311",
+        "references/SPEC.md": "sha256:2516a38b4b5b8ee8260d707c7c851301b0faf1e5c6a45db49c3a311deec20038",
+        "references/VALIDATE.md": "sha256:60ec3c7558e6676bfdf5b68079bbfa333182335b1a084578412c752ec28512b6",
+        "references/WORKFLOW-PATTERNS.md": "sha256:4219b692b57489460ae3dd7dd338ef3cb4de27c7256fa4a85a4b38e0670cbeac",
+        "scripts/ranking.sh": "sha256:ea12ee884bd67bc52cca2fd28e47f5b38b7b4d724f5beb3b9b7d861ca09a7221",
+        "scripts/validate.sh": "sha256:fd722f7359f9406d82c002d017c3b13b7fca7925dd4a43e621f6f5e57b8e97f0"
       }
     },
     "figma": {
@@ -834,12 +771,12 @@
     "hyperframes-cli": {
       "source": "github.com/heygen-com/hyperframes/skills/hyperframes-cli",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:43:48.921498+08:00",
+      "installed_at": "2026-12-28T15:42:28.447537+08:00",
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "subdir": "skills/hyperframes-cli",
-      "version": "afa289a",
-      "tree_hash": "c9d2d399bb7570e12f6471c5ecd0fa576cee183d",
-      "commit": "afa289a529646452fb9b69e71abe132c6bcf5f24",
+      "version": "a509e1c",
+      "tree_hash": "101f9579e27fbbc2ab59e08b54538408c19b8263",
+      "commit": "a509e1c6c47487188515291a5e1fdf5b6f8a2d16",
       "file_hashes": {
         "SKILL.md": "sha256:881e678d8678609365544211b71a34f9d8d79d530d1a21583b4200dd41f513b7",
         "references/beats.md": "sha256:795f67b5c3fa680968a43e6482685fd55a0adb555d179643bfcb7989d251e69a",
@@ -852,7 +789,7 @@
         "references/init-and-scaffold.md": "sha256:048510d3db967334210aa49eac79b19bbc9c6d96ec7ef98ad20b06d7cedc51f8",
         "references/lambda.md": "sha256:39afd65cdc7a8e50badbf55d2b5ab091b30c24846d1e1c99b2bee598dc7e440b",
         "references/lint-validate-inspect.md": "sha256:9ac316253c55fda7f237ec9544019246d3aeb118391362882e1bbc783e841e77",
-        "references/preview-render.md": "sha256:c25b0eae6f3f48db018ed7b8f7013cc2b97c4372c7da2231779116103bed06df",
+        "references/preview-render.md": "sha256:63e98241fe75efdc137fbee8c0c24a788d6e15debddcea6aa37b785a8b5dbbe8",
         "references/unattended.md": "sha256:37d0fdda467582a3a8d8cd9d173d1f0012d6b7ce7c9d4f4ed1ea635587870217",
         "references/upgrade-info-misc.md": "sha256:e59b7ebe54e094f58b426246c5cf575fec4a93ccb1585395e4c2e27af2d7ac07"
       }
@@ -1658,29 +1595,29 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T09:17:15.826673+08:00",
+      "installed_at": "2026-12-28T15:42:42.580195+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "3bb474c",
-      "tree_hash": "3aeddadc15f32851ec72c01ad24db2c00809ac46",
-      "commit": "3bb474c3f569ef5a1318a501bca177c6e0997d07",
+      "version": "98293c1",
+      "tree_hash": "5fb247d4603a8a3b2c93fc1e07d15eebff61bdc8",
+      "commit": "98293c1bf14fdfdf1ff7a9fd237219ed8bba1779",
       "file_hashes": {
         "SKILL.md": "sha256:3db1914f40899576acecf91e77597d951d9e5fd6657e4c07bc99b1a2d6afd14f",
         "references/TROUBLESHOOTING.md": "sha256:aa56aa696797d5b1dbf4251e34408e08a74895ba7df1492dc560d9e8f8ddf67f",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:c64fd6a07b4592451fa35c71b6ce2a727ca2733365748102dfaae341620319ed",
         "references/backup.md": "sha256:8932cbe52bc117496e95e6145140a7ab00637866eb519b26c55324aa5441546b",
-        "references/extras.md": "sha256:a27ffb5ae5de991bbb30dbfd9babc344322520b080180707d8bb831e6a695503",
+        "references/extras.md": "sha256:946cc170234a04e0f286d952f5ad8ae5f3f182f601172115f6ef1a6e308d205f",
         "references/hooks.md": "sha256:b23d01da4d6f1c26b575a20fdfc0103963981120bbda072842fa51070e6aa391",
         "references/init.md": "sha256:3e233975be6aebe06cc89041c9bedf739b7ad216c33c48b04f706cf79a6149a5",
-        "references/install.md": "sha256:386210eaff6098c028bfc51a29f2608661e19e3a6a52c9db04e8baa197cd1a57",
+        "references/install.md": "sha256:41e033052681d51ac3927f989388ba211dfe09f36705cf14279ea1d907caaeda",
         "references/log.md": "sha256:b948e2aaa1e94c10dff69c5f367dafa6f25e11779635ef4282d184e39434c9da",
         "references/mcp.md": "sha256:a8f0ba4064e7bf0f838c94f224fc51810fd37e7c4f0266083ae5ea1fe63641ab",
         "references/memory-review.md": "sha256:288f9756d4bd74b6f6a11a216438dd1bc4c44afa66dc3081323ba0db89b762ad",
         "references/native-agents.md": "sha256:bb22dc52d9627d3e6406b6ef66a758f1836f3d5855214c5270de131393b26725",
         "references/plugins.md": "sha256:5cf677aa78932eb996391843c27bf44d92144d76efb9da3eb6b2ab5c19ddf9f8",
         "references/status.md": "sha256:fa55f7268774125db5370151e5e8ff5cd4d2ce6ebaf099549a7409b4b6ff20cf",
-        "references/sync.md": "sha256:f975e85e6e31e46fa1b91db9e7f09c40aafdcdbd41f03b64edc931b93dfe0fd4",
+        "references/sync.md": "sha256:ffb8f75ec6baa1f53d8a9b31c8ca293893500bb3bb35bc668c9cd8b771920a81",
         "references/targets.md": "sha256:c16cac7acdfc16b658d80c0a06a6b54e450a341f8eb7dac83e52c7c6eddf620b",
         "references/trash.md": "sha256:dd96cee37ff861afeb0d5b1f0a5c6c9131938798f22b24c3674c905efef38bf8",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
@@ -1826,17 +1763,6 @@
       ]
     },
     {
-      "repo_url": "https://github.com/runkids/feature-radar.git",
-      "skills": [
-        "skills/feature-radar",
-        "skills/feature-radar-archive",
-        "skills/feature-radar-learn",
-        "skills/feature-radar-ref",
-        "skills/feature-radar-scan",
-        "skills/feature-radar-validate"
-      ]
-    },
-    {
       "repo_url": "https://github.com/millionco/react-doctor.git",
       "skills": [
         "skills/improve-react",
@@ -1974,6 +1900,12 @@
         "skills/prototype",
         "skills/ui-research",
         "skills/write-swift"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/runkids/feature-radar.git",
+      "skills": [
+        "skills/feature-radar"
       ]
     }
   ]

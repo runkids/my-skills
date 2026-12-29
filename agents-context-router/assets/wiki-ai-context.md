@@ -64,17 +64,22 @@ For example, add this entry to the `topics` object:
 }
 ```
 
-Use exact top-level Markdown hash headings. A section includes subheadings until the next heading of the same or higher rank. Missing and duplicate headings fail. Whole files are supported too.
+Omit `heading` to load a whole file. For a section, use the exact text of a top-level Markdown hash heading. A section includes subheadings until the next heading of the same or higher rank. Missing and duplicate headings fail. For an unknown topic or missing heading, the router may suggest a spelling. It never loads a guess.
 
 A source can set `"frontmatter": true` to ignore a closed opening metadata block during heading selection. To omit metadata from whole-file output and budgets, set `"stripFrontmatter": true` on that source or as a project default. The source overrides the default. Opening and closing delimiters must start in column zero (`---` to `---` or `...`). Inspect horizontal rules before opting in. Without an explicit topic description, `list` looks for a one-line description in the first source’s frontmatter.
 
+If two topics start in different sections of one page, both can inherit “Service tasks” from that page. Give each its own `description`, such as “Start the service” and “Stop the service”. Run `list` to confirm you can tell them apart.
+
 ## Fixing check failures
 
-- Keep the kernel under 8 KiB and each topic under 16 KiB by default. Split oversized content. Kernel size counts file bytes including CRLF. Topic size counts rendered UTF-8 text with LF line endings and source comments. The final CLI newline and separators between requested topics are outside that budget.
-- Compare `list` with the kernel task table in both directions. `check` looks for each configured name in backticks anywhere in the kernel, so also look for obsolete rows. Choose a nonempty name without leading or trailing whitespace. The commands `list`, `check` and `--version` are reserved.
+- Keep the kernel under 8 KiB and each topic under 16 KiB by default. If removing one exact repeat would bring a topic within budget, `check` names both positions in `sources`, starting at zero. Review the repeat before splitting the topic. The router loads every configured source.
+- Kernel size counts file bytes including CRLF. Topic size counts rendered UTF-8 text with LF line endings and source comments. The final CLI newline and separators between requested topics are outside that budget.
+- Compare `list` with the kernel task table in both directions. `check` looks for each configured name in backticks. It ignores HTML comments and fenced code blocks at the top level and inside list items. Look for obsolete rows manually. Choose a nonempty name without leading or trailing whitespace. The commands `list`, `check` and `--version` are reserved.
 - A topic needs content in at least one source after any frontmatter removal. Source markers, blank lines and the selected heading alone do not count.
 - Keep sources, instructions and the wiki index inside the project. Correct missing paths or select a unique heading. Inspect the rendered topic and verify relative links separately. The router checks routing and coverage only.
-- Route every wiki page except the index and history. Mention each history file in the index. Route nested instructions or explain exceptions in `"unrouted"`, for example `{"packages/*/AGENTS.md": "Loaded by the client in that directory."}`. Keys match literally or as case-sensitive globs. A star crosses directory separators.
+- Route every wiki page except the index and history. In the index, give each history file its full wiki-relative or project-relative path, such as `history/Week One.md`. Markdown links resolve from the index directory, as in `[Week One](history/Week%20One.md)`.
+- Discovery ignores case for Markdown extensions and nested `AGENTS.md` filenames. Route nested instructions or explain exceptions in `"unrouted"`, for example `{"packages/*/AGENTS.md": "Loaded by the client in that directory."}`.
+- Patterns in `unrouted` and `skipDirs` are project-relative, with an optional leading `./`. They match literally or as case-sensitive globs. A star crosses directory separators.
 - Use `"skipDirs": ["projects/*/artifacts"]` for bulky trees without instructions. Outside the wiki the walk skips hidden folders, node_modules, dist, build, vendor and target. It never enters .git or follows directory symlinks. Explicit sources still load.
 
 ## Shared installation

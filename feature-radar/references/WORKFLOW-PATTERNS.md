@@ -1,5 +1,7 @@
 # Annotation Checkpoint Pattern
 
+If nobody can answer, follow "When Nobody Can Answer" in `references/DIRECTIVES.md` instead.
+
 After writing a file for user review, tell the user:
 
 "I've written `{path}`. Please review it. You can:
