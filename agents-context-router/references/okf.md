@@ -1,7 +1,11 @@
 # Route an existing OKF bundle
 
-A project keeps its [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81af/SPEC.md)
-pages in `docs/`. To restore a backup, the agent needs only `## Steps` from
+Keep an existing [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81af/SPEC.md)
+bundle where it is. This example uses `docs/` for the bundle. If you only
+need one procedure from a larger documentation site, keep the default
+`wiki/` and copy just the topic mapping below into your config.
+
+To restore a backup, the agent needs only `## Steps` from
 `docs/2026-01-12-restore.md`. Keep the dated filename and the generated
 indexes. Use the directory indexes to find candidate pages, then check their
 descriptions and headings. If an index is missing, start from page headers.
@@ -35,7 +39,8 @@ The two wildcard patterns also match deeper directories. Keep the exceptions
 specific to the reserved filenames so `check` still catches an unrouted
 `docs/storage/new.md`.
 
-Prefer a dedicated folder such as `docs/`. For a bundle at the project root,
+For a bundle in `wiki/`, omit `wikiDir` and replace the `docs/` prefix in the
+sources and exceptions with `wiki/`. For a bundle at the project root,
 use `"wikiDir": "."` and remove the `docs/` prefix from the paths and patterns.
 This also brings Markdown in `.github/` and `node_modules/` into scope.
 `skipDirs` only applies outside the wiki.

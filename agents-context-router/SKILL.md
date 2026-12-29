@@ -1,11 +1,14 @@
 ---
 name: agents-context-router
+disable-model-invocation: true
 metadata:
-  version: "1.0.1" # x-release-please-version
-description: Split large AGENTS.md, CLAUDE.md or README files into shared rules and task-specific wiki topics. Use for reducing agent context, reconciling conflicting instructions, routing logs and runbooks, fixing topic budgets or migrating an older router.
+  version: "1.0.2" # x-release-please-version
+description: Manual invocation only. Set up, migrate or maintain task-specific context routing for AGENTS.md, CLAUDE.md, existing guides and OKF bundles. Run only when the user explicitly invokes agents-context-router.
 ---
 
 # Agents context router
+
+Start this workflow only when the user explicitly invokes this skill. For routine work in a routed project, follow its task table and load the relevant topics directly.
 
 Keep only rules needed on every task in `AGENTS.md`. Load one topic for the task at hand. A second topic is useful when the task spans both.
 
@@ -19,8 +22,6 @@ python3 scripts/ai-context.py check
 Load a clear table match directly. Use `list` to discover topics and `--find` when all you have is a symbol or error code. It searches routed lines for exact text and returns locations. Load the matching topic separately.
 
 **Existing router?** Read the repo's `ai-context` topic and follow [maintenance](#maintaining-it-later). For a new split, follow the steps below. For a 0.x migration, read [the migration guide](references/migration.md) before replacing any files.
-
-For an existing Open Knowledge Format (OKF) bundle, see [how to route a dated page and reserve indexes and logs](references/okf.md).
 
 ## New project setup
 
@@ -36,15 +37,19 @@ Keep a backup of each original outside the repo (or rely on git), because step 3
 
 Compare instructions across agents before merging them. Surface conflicting rules to the owner. Coordinate moves with active sessions so they can find the new paths. Keep temporary progress in the tracker.
 
-### 2. Classify every section
+### 2. Choose sources and classify sections
 
-Read the whole file and put each section into exactly one bucket:
+Use `wiki/` for new guides by default. First look for an existing guide in the project. If `docs/deploy.md` already explains rollback, point the topic at its `Rollback` heading. Leave the guide in place and keep one copy of the procedure.
+
+Keep an existing knowledge base in its original directory. Set `wikiDir` only when the whole directory should be checked for unrouted pages. For an Open Knowledge Format (OKF) bundle, [reuse its pages, indexes and logs](references/okf.md). Adapt paths and links in the templates to the chosen layout. The config stays at `wiki/ai-context.json` unless `AI_CONTEXT_CONFIG` selects another file.
+
+Read each instruction file in full and classify its sections before moving anything.
 
 | Bucket | Test | Goes to |
 |---|---|---|
 | **Kernel** | Would a wrong action happen on *any* task if the agent did not know this? Examples: hard limits, safety rules, language rules, where outputs may go, the rule that says when to load a topic. | `AGENTS.md` |
-| **Topic** | Needed only when doing one kind of task: build and deploy, debugging, a subsystem, a tool catalog. | `wiki/<topic>.md` |
-| **History** | Dated milestone logs, acceptance runs, "what we did in M3". | `wiki/history/<milestone>.md` |
+| **Topic** | Needed only for a particular task, such as deployment or debugging. | Existing files or sections, or a new `wiki/<topic>.md` |
+| **History** | Dated milestone logs, acceptance runs, "what we did in M3". | The project archive (default `wiki/history/`) |
 | **Human** | Intro, screenshots, setup for people. | `README.md` |
 
 Some text changes buckets. A lesson belongs in its task topic unless an agent would act wrongly on an unrelated task without it. Only then promote a one-line kernel rule, keeping its procedure in the topic. Do not equate an important lesson with an always-needed rule. A history section that is still the operating manual (a "Usage" section in a milestone log) stays in history, and a topic references its exact heading.
@@ -52,17 +57,17 @@ Some text changes buckets. A lesson belongs in its task topic unless an agent wo
 ### 3. Move, then write
 
 1. **Before moving any log, pull out the live rules hidden in it.** Old logs often contain a rule that is still in force, written as an aside ("note: never run X on shared"). Once the log moves to history, no agent will ever see that rule again. Grep each log for imperative words in every language it uses, for example `never|always|must|do not|don't|warning|note:|avoid|forbidden|required`. For each hit that is still valid, copy it as a one-line rule into the kernel (if it applies to every task) or into its topic. List every promoted rule in your report.
-2. Create `wiki/history/` and move milestone logs there **verbatim**, in their original language. Do not translate or summarise while moving. Verbatim moves are diffable and lose nothing. The one exception is relative links, which may break in the new folder: after the move, change only their paths (`docs/m1.md` becomes `../../docs/m1.md`). If the target no longer exists, keep the link text, drop the link, and list it in your report.
+2. Keep existing archives and generated logs in place. Move milestone logs from always-loaded instructions to the project archive **verbatim**, in their original language. Update relative links for the new location. If a target no longer exists, keep the link text, drop the link, and list it in your report.
 3. Design topics around **tasks the agent will be doing**, not around the old file order. Create only topics with a distinct use case. Each one gets a kebab-case name and a single "use when…" line. Ask: "an agent is about to do X; which pages must it see?"
-4. Move sections intact first, then remove duplication. Use `assets/AGENTS.kernel.md` for the kernel. Keep the project's language rules, hard limits, verification commands, topic table and the rule to update docs when behavior changes. Replace sample policies and placeholders with project facts.
-5. Keep the intro, quickstart and a link to `wiki/README.md` in the human README.
+4. Move only instructions that need a new home. Preserve their wording first, then remove duplication. Use `assets/AGENTS.kernel.md` for the kernel. Keep the project's language rules, hard limits, verification commands, topic table and the rule to update docs when behavior changes. Replace sample policies and placeholders with project facts.
+5. Keep the intro, quickstart and a link to the project’s index (default `wiki/README.md`) in the human README.
 
 ### 4. Wire the router
 
 1. Unless using a shared installation, copy `scripts/ai-context.py` to the same path in the project. Preserve its version marker. Choose a working Python 3.8+ command (`python3`, `python` or `py -3`) and use it consistently in docs and automation.
 2. Start `wiki/ai-context.json` from `assets/ai-context.json`. Replace sample task topics with real ones. Keep `ai-context` and copy `assets/wiki-ai-context.md` to `wiki/ai-context.md` so the repo can maintain itself without this skill.
-3. Give each topic a short description and a list of sources. When topics start in different sections of one page, give each a distinct description so readers can choose from `list`. Use `{"path": "wiki/build.md"}` for a whole page or `{"path": "wiki/tools.md", "heading": "Failure codes"}` for a section. A unique Markdown hash heading includes its children up to the next heading of equal or higher rank. For YAML frontmatter with heading-like comments, set `"frontmatter": true` on that source.
-4. Build `wiki/README.md` from `assets/wiki-README.md`. Index each history file. Point readers to `list` for the live catalog. Keep the task table in `AGENTS.md` with topic names in backticks. Preserve any unique notes in an existing wiki index.
+3. Give each topic a short description and a list of project-relative sources. When topics start in different sections of one page, give each a distinct description so readers can choose from `list`. Use `{"path": "wiki/build.md"}` for a whole page or `{"path": "docs/deploy.md", "heading": "Rollback"}` for a section. A unique Markdown hash heading includes its children up to the next heading of equal or higher rank. For YAML frontmatter with heading-like comments, set `"frontmatter": true` on that source.
+4. Preserve existing indexes and generated files. The history index and archive default to `README.md` and `history/` under `wikiDir`. Set `routerFile` and `historyDir` to project-relative paths if they live elsewhere. For a new wiki, build `wiki/README.md` from `assets/wiki-README.md`. Index each history file. Point readers to `list` for the live catalog. Keep the task table in `AGENTS.md` with topic names in backticks.
 5. Run `check`. Fix empty topics, missing sources, ambiguous headings and unlisted topics. Compare `list` with the kernel table in both directions to catch stale rows. Review links separately. Route orphan pages, index history or record deliberate exceptions under `"unrouted"` with reasons. Review any reported duplicate sources before splitting oversized topics. Default limits are 8 KiB for root instructions and 16 KiB per topic.
 
 For shared installations, set `AI_CONTEXT_ROOT` and optionally `AI_CONTEXT_CONFIG`. Use the selected script, environment and config path throughout the kernel, manual, index and CI. Use absolute paths when changing directories and replace local links to an external config with its location. See `assets/wiki-ai-context.md` for shared installation, optional settings and troubleshooting.
@@ -84,7 +89,7 @@ Wire `check` into whatever the repo already runs on every change. Use the one th
 - **New projects:** use `AGENTS.md` alone for shared rules by default. Claude Code 2.1.277+ supports it directly. Check [project instruction settings](https://code.claude.com/docs/en/memory#agentsmd) and verify loaded files with `/memory` when available.
 - **Existing projects:** inspect `CLAUDE.md`, `.claude/CLAUDE.md` and `CLAUDE.local.md` in the working directory and its ancestors. By default any of these takes precedence over native `AGENTS.md` loading. Preserve Claude-specific rules and local overrides. Consolidate shared rules in `AGENTS.md` after resolving conflicts with the owner.
 - **Compatibility:** if Claude would miss the shared rules (older version, disabled support or a retained Claude file), import `@AGENTS.md` once in the project’s root `CLAUDE.md`. Preserve existing content. Skip the import if the shared file already loads.
-- **Skills and scripts are adapters.** If the repo has skills, commands or prompts that restated the old docs, cut them down to workflow steps that say "load topic X". The rules live only in the kernel and the wiki.
+- **Skills and scripts are adapters.** If the repo has skills, commands or prompts that restated the old docs, cut them down to workflow steps that say "load topic X". Keep rules in the kernel and the original topic sources.
 
 ### 6. Verify and report
 
@@ -104,7 +109,7 @@ Report in the user's language:
 - Mandatory first reads: <before> B → <after> B (<files>)
 - Task × 3: <task> | <topics chosen> | <before> B → <after> B | <required steps found or missing>
 - Topics: <n> | largest <name> <bytes> B | <check result>
-- Moved verbatim to wiki/history: <n> files (link paths updated: <n>; dead links removed: <list>)
+- Moved verbatim to <archive path>: <n> files (link paths updated: <n>; dead links removed: <list>)
 - Content kept: <total before> B → <total after> B (<explain any drop>)
 - Adapters updated: <skills/CLAUDE.md/etc>
 - Self-maintenance: kernel rule ✓, wiki/ai-context.md ✓, check in <CI/test/pre-commit> ✓
@@ -113,10 +118,10 @@ Report in the user's language:
 
 ## Maintaining it later
 
-Upkeep is the job of the repo's own `wiki/ai-context.md` and the kernel rule, not this skill, so it happens on ordinary tasks too. When this skill is triggered for maintenance (for example "add this runbook", "check is failing" or "we finished M7"), load the `ai-context` topic and follow it:
+The project's maintenance guide and kernel rule apply during ordinary tasks. When the user explicitly invokes this skill for maintenance, load the `ai-context` topic and follow it.
 - **Router version, first:** run `--version` on the repo's router and on this skill's `scripts/ai-context.py`. If the copies differ, even at the same source version, or the project lacks `--version`, tell the user both versions and that the [release notes](https://github.com/runkids/agents-context-router/releases) list what changed. Replace it only if the user agrees. First compare it with the script at its own version's Git tag (such as `v0.6.0`) and show any local changes; if you cannot get that version, say so. Compare the copied manual pages the same way, then run `check`.
 - **Moving sections or changing routes:** before editing, capture all affected topic outputs. Compare them after editing and account for removed steps, even if `check` passes. If heading changes split a procedure, restore its coverage and render it again.
-- **New knowledge:** put it in the page for its topic. If no topic fits, add a page, map it in the JSON, add its trigger to the kernel and run `check`.
-- **New milestone:** add `wiki/history/<m>.md` and one row in the history index. Nothing is added to the kernel unless it is a rule for every task.
+- **New knowledge:** update the original guide. If no topic fits, map its relevant sections to a new topic, add its trigger to the kernel and run `check`. Create a wiki page only when the guidance needs a new home.
+- **New milestone:** add the record to the configured archive and list it in the active history index. Keep the kernel for rules that apply to every task.
 - **Kernel near its budget:** that is the signal to move something out, not to raise the cap.
 - **Orphan failure:** map the page to a topic, index the history file, or list a deliberate exception under `"unrouted"` with a reason (human-only pages or scoped instructions loaded by cwd).

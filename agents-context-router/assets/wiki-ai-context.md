@@ -7,7 +7,7 @@ Run `python3 scripts/ai-context.py ai-context` for this standalone manual. `--ve
 1. **Kernel:** root `AGENTS.md` gives every agent universal rules and topic triggers.
 2. **Scoped instructions:** route nested `AGENTS.md` files or give an `"unrouted"` reason when agents load them by cwd.
 3. **Topics:** `wiki/ai-context.json` (or `AI_CONTEXT_CONFIG`) maps local topics to files or exact headings. `scripts/ai-context.py <topic>` prints those sections.
-4. **History:** index original-language milestone logs (`wiki/history/<milestone>.md`) in `wiki/README.md`. They never load by default.
+4. **History:** keep original-language milestone logs in the archive (`historyDir`) and list each in the index (`routerFile`). The default layout uses `wiki/history/` and `wiki/README.md`. Logs never load by default.
 
 ## Load context
 
@@ -23,12 +23,12 @@ Update docs **in the same change** that makes them stale:
 
 | You did this | Update this |
 |---|---|
-| Changed behaviour a topic describes | That topic's page |
+| Changed behaviour a topic describes | The original source named in the topic output |
 | Found a descriptive claim that contradicts code/tests | Verify and fix the stale description; report the evidence |
 | Code conflicts with a hard limit, safety rule or intended requirement | Surface the conflict to the owner; do not weaken the rule to match code |
 | Learned a lesson the hard way | Keep it in its topic; promote a one-line kernel rule only if every task needs it |
-| Finished a milestone | Add `wiki/history/<milestone>.md` and one index row in `wiki/README.md` |
-| Added a new kind of recurring task | Add a page, a JSON entry and a task row in `AGENTS.md` |
+| Finished a milestone | Add a record to the configured archive and one row to its index |
+| Added a new kind of recurring task | Map the relevant sources in the config and add a task row in `AGENTS.md` |
 | Added a nested `AGENTS.md` | Map it in some topic, or record a reason-bearing exception if loaded by cwd |
 
 Leave volatile state (progress counts, this week's owners, today's blocker) in the tracker, not the docs.
@@ -45,8 +45,8 @@ For example, a new `## Recovery` after `## Deploy` moves rollback steps out of a
 
 ## Adding or changing a topic
 
-1. Put the content in `wiki/<page>.md`. A topic should be a recognizable kind of work, not a single ticket or file.
-2. Map it in the active config. Reference exact headings for large pages.
+1. Name the topic after a recurring task. Reuse existing guides in place. Create a page in `wiki/` only for instructions that need a new home.
+2. Map the sources in the active config. Use paths relative to the project root and exact headings for large pages.
 3. Add a row to `AGENTS.md` with the topic name in backticks and a specific task trigger. The wiki index points to `list` and keeps the history table.
 4. Run `python3 scripts/ai-context.py check`, then render the topic and read it as an agent would.
 
@@ -58,11 +58,15 @@ For example, add this entry to the `topics` object:
     "description": "Investigate a failed deployment.",
     "sources": [
       {"path": "wiki/debugging.md"},
-      {"path": "wiki/tools.md", "heading": "Failure codes"}
+      {"path": "docs/deploy.md", "heading": "Rollback"}
     ]
   }
 }
 ```
+
+This topic loads the debugging guide and the rollback procedure from the original deployment guide. Other ordinary pages in `docs/` need no routes under the default layout. Nested `AGENTS.md` files still have their own coverage check.
+
+If `docs/` is the knowledge base and you want to check the whole directory for unrouted pages, set `"wikiDir": "docs"`. The default index and archive then become `docs/README.md` and `docs/history/`. Set `routerFile` or `historyDir` to use different paths. If you keep the old archive after changing `wikiDir`, update bare index entries like `history/m1.md` to project-relative paths like `wiki/history/m1.md`. The config stays at `wiki/ai-context.json` unless you set `AI_CONTEXT_CONFIG`.
 
 Omit `heading` to load a whole file. For a section, use the exact text of a top-level Markdown hash heading. A section includes subheadings until the next heading of the same or higher rank. Missing and duplicate headings fail. For an unknown topic or missing heading, the router may suggest a spelling. It never loads a guess.
 
