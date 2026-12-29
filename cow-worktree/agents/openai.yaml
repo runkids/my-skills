@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoW Worktrees"
+  short_description: "Isolate parallel agents and reuse compatible caches safely"
+  default_prompt: "Use $cow-worktree to prepare a separate branch and verify safe dependency reuse. Skip cross-volume clones and verify CoW with clone IDs and df measurements. Before cleanup, inventory every ignored file and stop on private or unknown data. Only confirmed rebuildable caches are disposable."
