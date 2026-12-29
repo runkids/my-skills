@@ -37,7 +37,7 @@ Default to native package caches. Seed only when **all** of the following hold.
 - An existing, trusted, successful frozen install or build is available, its writer is idle and the output is reproducible. No active installs, watchers, concurrent writers, running databases or untrusted artifacts. Do not scan a private directory looking for candidates.
 - The donor and recipient use the same committed revision, tracked lockfiles, manifests, workspace/patch inputs, exact tool versions, OS, architecture, ABI, build flags, install options and execution paths. Verify these in each project's approved runtime. Compare relevant environment and tool configuration without printing secrets. A matching lockfile alone does not establish how dependencies were built.
 - The directory is dedicated to dependencies or disposable build outputs. Check for embedded paths, wrapper scripts, native addons, local packages, credentials, private registries, secrets, extra volumes, database files and user edits. Skip if uncertain. Never transfer .git, dotenv files, authentication settings, application data, VM images, container volumes or broad home caches. Never symlink a writable tree across agents. Do not use a hard-link farm.
-- The actual donor and recipient mounts support APFS cloning. A macOS host does not establish this inside a container. Do not transfer macOS binaries to Linux. Honor container-only policies.
+- The donor and recipient must be on the **same APFS volume**. Skip cross-volume seeding even if both volumes are APFS. A macOS host does not establish this inside a container. Do not transfer macOS binaries to Linux. Honor container-only policies.
 
 ### Optional verified fast path
 
@@ -56,7 +56,7 @@ bash "$WT" seed npm . "$NEEDED" "$SOURCE" "$SEAL"
 
 Keep the seal with the build record outside the checkout. It fingerprints versions supplied by the agent, host release/architecture, manifests, lockfile, relative paths, modes and contents. It cannot authenticate an unknown build or detect every secret or encoded path. Never invent version strings. A seal may be reused only while its inputs remain unchanged.
 
-The helper rejects linked roots, tracked or non-ignored candidates, unsafe links, common local paths and private files. It limits regular files to 128 MiB each and 4 GiB total. It checks both mounts and device IDs. macOS `cp -cR` can silently fall back to copying, so it runs only on a 64 KiB probe. Sharing is verified via APFS clone IDs and independent inodes. Each payload file uses native clonefile with no byte-copy fallback. Only relative links resolving inside the cache are reconstructed. A private staging directory is rechecked and published with exclusive rename. Failure leaves an existing destination alone.
+The helper rejects linked roots, tracked or non-ignored candidates, unsafe links, common local paths and private files. It limits regular files to 128 MiB each and 4 GiB total. It checks both mounts and device IDs. A successful [macOS `cp -cR`](https://github.com/apple-oss-distributions/file_cmds/blob/main/cp/cp.1#L135-L143) can silently fall back to copying, so it runs only on a 64 KiB probe. Sharing is verified via APFS clone IDs and independent inodes. Each payload file uses native clonefile with no byte-copy fallback. Only relative links resolving inside the cache are reconstructed. A private staging directory is rechecked and published with exclusive rename. Failure leaves an existing destination alone.
 
 On FALLBACK (exit 2), inspect the reason. For an existing destination, verify ownership and contents before any action. Never run a destructive reinstall over it. For an absent destination, use the normal setup below. On STOP or a Git error, resolve ownership, conflicts or repository state first. Never retry with recursive copying.
 
@@ -78,12 +78,27 @@ If no lock exists, follow the project's approved setup without seeding. After se
 
 Record `df -Pk` on the actual volume before checkout, after checkout, after seeding and after cleanup. Subtract available KiB after from before for net usage. Keep other writes quiet. Compare against a separate disposable baseline for savings claims. Directory totals from du can count shared extents repeatedly. Snapshots, background writers, compression and delayed reclamation affect df. CoW writes diverge over time. Monitor shared caches separately and never prune them during worktree cleanup.
 
+For each successful seed, compare `logical_bytes` with `df_used_delta_kib` (available KiB before minus after). Check the clone IDs and write isolation separately. Verify space savings against a fresh write on the same volume. If the baseline is flat, the delta is negative, or the result is noisy or comparable to the baseline, report savings as **inconclusive** and skip further seeding until verified. Never extrapolate these figures to tracked files.
+
+### Mandatory cleanup gate
+
 Only the coordinator retires an assigned checkout with cleanup authorization. Verify the agent has finished, no processes use the path, the reviewed final SHA is saved, and the intended integration branch is current and contains the change. Check handoff evidence, Git worktree list, branch and path. Check for stashes, local-only files, in-progress operations, submodules and hidden index flags. Stop on doubt. Never infer completion from inactivity.
 
-Run from a **different** checkout of the same repository. Use the full SHA from the approved handoff, never a value discovered and automatically accepted during cleanup. Pass the actual trusted integration ref, never the task branch, an alias or an arbitrary descendant.
+[Git worktree removal](https://github.com/git/git/blob/master/builtin/worktree.c#L1280-L1315) can delete ignored files even with a clean `git status`. Before removal:
+
+1. **Inventory every ignored file** from the task root. Run `(cd "$TASK" && bash "$WT" inventory)`. Inspect every escaped path locally, including entries under ignored directories and repository or global excludes. Do not publish private paths or file contents. If the scan fails, is incomplete, or shows an opaque directory, stop.
+2. **Stop and keep the worktree** on any dotenv file, SQLite database or sidecar, note, unknown file, unexpected link, mount or other local data. This applies even inside `node_modules` or a build cache. Tell the owner what needs review. Never automatically delete, relocate or stash these items to pass the check.
+3. **Only confirmed rebuildable caches are disposable.** Verify every entry against a known install or build and its reproducible inputs. Directory names and ignore rules never establish ownership. With explicit cleanup authorization only, move a verified cache to a new private same-volume holding path outside all checkouts. Never use `git clean`, recursive deletion or forced removal to clear the gate.
+4. Stop all writers. Repeat inventory and require zero ignored entries, then check Git status and handoff again. The helper repeats inventory before removal and refuses even known caches. Checks cannot prevent another process writing after inspection.
+
+Run the removal command from a **different** checkout of the same repository. Use the full SHA from the approved handoff, never a value discovered and automatically accepted during cleanup. Pass the actual trusted integration ref, never the task branch, an alias or an arbitrary descendant.
 
 ```bash
 bash "$WT" remove "$TASK" "$BRANCH" "$APPROVED_SHA" refs/heads/main --agent-done
 ```
 
-The helper refuses dirty, ignored, untracked, locked, mismatched or unmerged checkouts. This includes the generated cache. Account for all ignored files first. For a verified disposable seed, move it to an absent private same-volume holding path outside all checkouts only after handoff and explicit cleanup authorization. Preserve unknown files. Recheck status and ownership before retrying. Keep squash/rebase merges without ancestry for manual verification. Never force removal, delete a branch, prune registrations or recursively erase a checkout. Successful Git removal retains the branch. Verify the worktree list, free space and surviving checkout, then report what was retained.
+The helper refuses dirty, ignored, untracked, locked, mismatched or unmerged checkouts. Keep squash/rebase merges without ancestry for manual verification. Never delete a branch or prune registrations. Successful removal retains the branch. Verify the worktree list, free space and surviving checkout, then report what was retained.
+
+## 5. Run safety regressions
+
+From the skill directory run `python3 -I -B tests/test_worktree.py` with Python 3.9+ and Git. [The tests](tests/test_worktree.py) create disposable repositories under the system temporary directory. They exercise ignored data hidden by clean status, unknown files inside caches, dirty and unmerged refusals, safe removal and branch retention. They simulate a volume mismatch without touching external disks. On macOS APFS they compare a 16 MiB fresh write with a verified clone and modify only the clone. On Linux they check fallback without creating the cache. Never use a live checkout as a deletion fixture.

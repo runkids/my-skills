@@ -5,7 +5,36 @@ unset CDPATH
 die() { printf 'STOP: %s\n' "$*" >&2; exit 1; }
 physical() { (cd -P -- "$1" && pwd -P); }
 exists() { [[ -e "$1" || -L "$1" ]]; }
-measure() { df -Pk "$1"; }
+measure() { LC_ALL=C df -Pk "$1"; }
+available_kib() {
+  local snapshot
+  snapshot=$(measure "$1") || return 1
+  printf '%s\n' "$snapshot" >&2
+  printf '%s\n' "$snapshot" | awk 'NR == 2 && $4 ~ /^[0-9]+$/ { print $4; ok=1 } END { if (!ok) exit 1 }'
+}
+# Git may warn about an unreadable directory and still return success.
+# Stream filenames on fd 3 and capture only diagnostics.
+ignored_paths() {
+  local warnings
+  warnings=$(git -c core.fsmonitor=false -c core.untrackedCache=false ls-files --others --ignored --exclude-standard -z 2>&1 >&3) || die 'ignored inventory failed'
+  [[ -z $warnings ]] || die 'incomplete ignored inventory; check Git warnings and permissions'
+}
+# Do not collapse an ignored directory into a single status entry. Stream
+# NUL-delimited names and escape control characters without reading contents.
+inventory() {
+  ignored_paths 3>&1 |
+    (
+      count=0
+      while IFS= read -r -d '' path; do
+        printf 'IGNORED %q\n' "$path"
+        count=$((count + 1))
+      done
+      printf 'ignored_entries=%s\n' "$count"
+      if [[ $1 == block && $count != 0 ]]; then
+        die 'ignored entries present; retain checkout and review each path'
+      fi
+    )
+}
 for var in GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_NAMESPACE; do
   [[ -z ${!var-} ]] || die "unset $var before worktree operations"
 done
@@ -19,6 +48,8 @@ branch=$(git symbolic-ref -q --short HEAD || :)
 case "$root" in *$'\n'*) die 'unsupported path' ;; esac
 
 case ${1-} in
+  inventory)
+    inventory list ;;
   inspect)
     git worktree list --porcelain
     printf 'current=%s branch=%s linked=%s\n' "$root" "${branch:-detached}" "$([[ $admin != "$common" ]] && echo yes || echo no)"
@@ -79,7 +110,7 @@ case ${1-} in
     [[ $(git -C "$donor" rev-parse --verify HEAD) == "$head" ]] || fallback 'revision mismatch'
     helper mounts "$donor" "$3" "$folder"
     measure "$donor/$3/$folder"
-    measure "$root/$3"
+    before=$(available_kib "$root/$3") || fallback 'cannot measure destination'
     # Bound cp's possible plain-copy fallback to one 64 KiB disposable file.
     probe=$(mktemp -d "$root/$3/.cow-probe.XXXXXXXX") || fallback 'probe unavailable'
     cleanup_probe() {
@@ -93,7 +124,10 @@ case ${1-} in
     /usr/bin/head -c 65536 /dev/urandom > "$probe/source" || fallback 'probe write failed'
     /bin/cp -cR "$probe/source" "$probe/clone" || fallback 'probe refused'
     helper seed "$2" "$3" "$4" "$manifest" "$lock" "$folder" "$donor" "$6" "$probe"
-    measure "$root/$3/$folder" ;;
+    cleanup_probe
+    trap - EXIT
+    after=$(available_kib "$root/$3/$folder") || die 'seed published but disk usage unknown; inspect before retrying'
+    printf 'df_available_before_kib=%s df_available_after_kib=%s df_used_delta_kib=%s\n' "$before" "$after" "$((before - after))" ;;
   remove)
     [[ $# == 6 && $6 == --agent-done ]] || die 'remove ABSOLUTE_PATH BRANCH EXPECTED_HEAD refs/heads/MAIN --agent-done'
     [[ $2 == /* && $2 != */ && $2 != *$'\n'* && -d $2 && ! -L $2 ]] || die 'expected an existing worktree path'
@@ -113,6 +147,7 @@ case ${1-} in
     for state in MERGE_HEAD REVERT_HEAD CHERRY_PICK_HEAD rebase-merge rebase-apply sequencer BISECT_LOG index.lock; do
       exists "$meta/$state" && die "operation in progress: $state"
     done
+    inventory block >&2
     status=$(git status --porcelain=v1 --untracked-files=all --ignored=matching --ignore-submodules=none) || die 'status unavailable'
     [[ -z $status ]] || die 'dirty, untracked or ignored files present; retain checkout'
     flags=$(git ls-files -v | cut -c1 | sort -u) || die 'index unavailable'
@@ -122,5 +157,5 @@ case ${1-} in
     git worktree remove -- "$dest"
     measure "$(dirname "$dest")"
     printf 'REMOVED %s; branch retained\n' "$dest" ;;
-  *) die 'use inspect, create, seal, seed or remove; see SKILL.md' ;;
+  *) die 'use inspect, inventory, create, seal, seed or remove; see SKILL.md' ;;
 esac

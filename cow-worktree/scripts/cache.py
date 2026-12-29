@@ -152,7 +152,8 @@ def clone(src, dst, items, expected, root, target_digest):
         require(inventory(stage, root, target_digest)[1] == expected, 'content changed')
         # RENAME_EXCL prevents replacing even an empty directory created by another agent.
         require(LIB.renamex_np(os.fsencode(stage), os.fsencode(dst), 4) == 0, 'publish refused')
-    print(f'CoW verified for {verified} nonempty files in {dst}')
+    logical = sum(size for _, size in items if isinstance(size, int))
+    print(f'CoW verified for {verified} nonempty files in {dst}, logical_bytes={logical}')
 
 
 def main(args):
