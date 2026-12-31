@@ -74,22 +74,22 @@
     "agents-context-router": {
       "source": "https://github.com/runkids/agents-context-router.git/skills/agents-context-router",
       "type": "github-subdir",
-      "installed_at": "2026-12-29T14:09:56.836425+08:00",
+      "installed_at": "2027-01-01T02:01:44.857861+08:00",
       "repo_url": "https://github.com/runkids/agents-context-router.git",
       "subdir": "skills/agents-context-router",
-      "version": "6279789",
-      "tree_hash": "24162495e33decbf38a25ed5c368a7443d38aefe",
-      "commit": "62797897d85f4117f17de3b788fbf15d0e14f2f4",
+      "version": "698d493",
+      "tree_hash": "f161cba08167fa3804cd26df43519bee84668a47",
+      "commit": "698d493773d8f5f424138c46bc1ed8c025defed1",
       "file_hashes": {
-        "SKILL.md": "sha256:78f49d25fe9ebc14d37af9becb4957f74f4d5a027ff97d9b159393f230c8799a",
+        "SKILL.md": "sha256:5e4e659b475b28803e0641da417bb22dab809d724fdd29c1b63042f1c92f1cd0",
         "agents/openai.yaml": "sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "assets/AGENTS.kernel.md": "sha256:e3a5bf4d3ae44846fc2051a9f1a6ac309f1efdb26d329546538aa2465ac6a989",
         "assets/ai-context.json": "sha256:313a476b133d2f02bb68008f8b3c53b730cbf4e8f96a0c120785d4efd8723499",
         "assets/wiki-README.md": "sha256:5836324ac12493dd8930a126694ec632d5db1bfcd98ce8bdfaf2f731edd9af2f",
-        "assets/wiki-ai-context.md": "sha256:5d42ff0ade0c8bf310dbdff2fa149a70d3c1e324a32659f038efd8811c8e887d",
+        "assets/wiki-ai-context.md": "sha256:80e018233c94d9419bed83d70a78a8bdd1257faa5c110001fd431da67c533a32",
         "references/migration.md": "sha256:4f889373cb67286348098603957262e71b79bdaf9de3835d67c3f6383ec90b91",
         "references/okf.md": "sha256:9d1020f17726f58331c7111b25c5878ae4335fb01aaa8bfc8e059e38bee7e962",
-        "scripts/ai-context.py": "sha256:9df57bd6ebe44623021884d4e616226cc22304cfd59981a5c5fd9cd9739d2819"
+        "scripts/ai-context.py": "sha256:afee8d2ade6e2eb08f8ba8b937939d27b5ccd6cd1d98c7b9839279897d70625c"
       }
     },
     "animate-expo": {
@@ -793,6 +793,19 @@
         "references/preview-render.md": "sha256:63e98241fe75efdc137fbee8c0c24a788d6e15debddcea6aa37b785a8b5dbbe8",
         "references/unattended.md": "sha256:37d0fdda467582a3a8d8cd9d173d1f0012d6b7ce7c9d4f4ed1ea635587870217",
         "references/upgrade-info-misc.md": "sha256:e59b7ebe54e094f58b426246c5cf575fec4a93ccb1585395e4c2e27af2d7ac07"
+      }
+    },
+    "hyperframes-docs": {
+      "source": "https://github.com/heygen-com/hyperframes.git/docs/.mintlify/skills/hyperframes-docs",
+      "type": "github-subdir",
+      "installed_at": "2027-01-01T02:02:45.622884+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "docs/.mintlify/skills/hyperframes-docs",
+      "version": "55c9292",
+      "tree_hash": "59e04e8bbbb0b4ed7201537762dd3663316f951d",
+      "commit": "55c9292a833dfe36bfc8c906b252c5450185b479",
+      "file_hashes": {
+        "SKILL.md": "sha256:af4eedd61e24712c8bc46baca341e0c8d144dd2a52129050f98246d31a4999a5"
       }
     },
     "hyperframes-registry": {
@@ -1815,6 +1828,7 @@
     {
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "skills": [
+        "docs/.mintlify/skills/hyperframes-docs",
         "registry/blocks/canopy-part-title",
         "registry/blocks/code-slice-hero",
         "registry/blocks/cuboid-carousel",

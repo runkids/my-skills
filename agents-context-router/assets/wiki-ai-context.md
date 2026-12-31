@@ -15,6 +15,12 @@ Run commands from the project root. From `wiki/`, use `python3 ../scripts/ai-con
 
 Load a clear table match directly. Use `python3 scripts/ai-context.py list` to discover topics. If you know only a symbol, `python3 scripts/ai-context.py --find <symbol>` reports its first matching line per topic. Search is literal and case-sensitive. A miss prints nothing. Read failures stop the entire request.
 
+For an ambiguous task, try `python3 scripts/ai-context.py --suggest "worker failure"`. It ranks up to three topics by matching terms in names, optional topic `aliases` (a list of strings), descriptions, headings and routed text. Each recommendation adds a matched term. Ranking favors shorter guides and filters weak matches in long prompts. A matching shared rule can make extra topics unnecessary. Use aliases for translations. Verify the choices before loading them. The estimate includes separators and excludes the final newline.
+
+Use `python3 scripts/ai-context.py --pack debugging build-deploy --budget 8000` to reuse repeated or nested sections in source order. Conflicting orders can require repeats. The optional limit counts UTF-8 stdout bytes including markers and the final newline. Statistics go to stderr. An insufficient budget or missing requirement fails without emitting context.
+
+For single-call integrations, run `python3 scripts/ai-context.py --pack --suggest "worker failure" --budget 8000` locally before inference. Send the task, shared rules and stdout once. Topic names and diagnostics stay on stderr. Empty stdout with exit 0 means no recommendation. Check whether the shared rules suffice before proceeding.
+
 Load one topic by name. Multiple names print in order, including repeated sources. Edit the files named in the output comments.
 
 ## When docs must change
@@ -42,6 +48,10 @@ When a topic is incomplete, stale or contradictory, follow its source comments a
 Before moving text, changing heading levels or editing a route, capture each affected topic with `python3 scripts/ai-context.py <topic>`. Include every topic that uses the edited page. Keep the output outside the wiki. After editing, run the same commands and compare the text. Account for each removed instruction, especially limits, verification and rollback steps. If the original output is unavailable, report that gap.
 
 For example, a new `## Recovery` after `## Deploy` moves rollback steps out of a route selecting `Deploy`. Both headings still exist and `check` can pass. Keep recovery under `### Recovery` or map the new section explicitly if deployment still needs it. Verify the rendered procedure against its source.
+
+Add `"required": ["make rollback ENV=prod"]` beside a topic's `sources` to make `check` and `--pack` fail when the selected text loses a case-sensitive single-line substring. Source labels do not count. A matching example or comment can still pass. Review the surrounding procedure.
+
+Use `python3 scripts/ai-context.py --diff HEAD` to compare all topics with a local commit, including route changes. Both versions use the current renderer. Review lost baseline requirements and multi-word inline code. A location in another configured guide may be a pre-existing example. A missing match can mean an edit, deletion or move outside configured documents. Differences exit 0, read errors exit 1. The baseline needs tracked regular files and config under the project root. For symlinks, external configs or uncommitted baselines, compare saved output instead.
 
 ## Adding or changing a topic
 

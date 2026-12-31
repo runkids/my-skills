@@ -2,7 +2,7 @@
 name: agents-context-router
 disable-model-invocation: true
 metadata:
-  version: "1.0.2" # x-release-please-version
+  version: "1.1.0" # x-release-please-version
 description: Manual invocation only. Set up, migrate or maintain task-specific context routing for AGENTS.md, CLAUDE.md, existing guides and OKF bundles. Run only when the user explicitly invokes agents-context-router.
 ---
 
@@ -20,6 +20,8 @@ python3 scripts/ai-context.py check
 ```
 
 Load a clear table match directly. Use `list` to discover topics and `--find` when all you have is a symbol or error code. It searches routed lines for exact text and returns locations. Load the matching topic separately.
+
+For an ambiguous task, try `--suggest "worker failure rollback"` and verify the matches against the task table. Use `--pack debugging build-deploy --budget 8000` to reuse overlapping sections. Resolve missing requirements or an insufficient budget before proceeding. For integrations that route locally before inference, `--pack --suggest "<task>"` loads recommendations in one step. Check empty results against the shared rules.
 
 **Existing router?** Read the repo's `ai-context` topic and follow [maintenance](#maintaining-it-later). For a new split, follow the steps below. For a 0.x migration, read [the migration guide](references/migration.md) before replacing any files.
 
@@ -121,6 +123,7 @@ Report in the user's language:
 The project's maintenance guide and kernel rule apply during ordinary tasks. When the user explicitly invokes this skill for maintenance, load the `ai-context` topic and follow it.
 - **Router version, first:** run `--version` on the repo's router and on this skill's `scripts/ai-context.py`. If the copies differ, even at the same source version, or the project lacks `--version`, tell the user both versions and that the [release notes](https://github.com/runkids/agents-context-router/releases) list what changed. Replace it only if the user agrees. First compare it with the script at its own version's Git tag (such as `v0.6.0`) and show any local changes; if you cannot get that version, say so. Compare the copied manual pages the same way, then run `check`.
 - **Moving sections or changing routes:** before editing, capture all affected topic outputs. Compare them after editing and account for removed steps, even if `check` passes. If heading changes split a procedure, restore its coverage and render it again.
+- **Critical instructions:** add stable exact snippets to the topic's `required` array. Run `check` and review `--diff HEAD` for changes beyond these snippets. Use saved outputs for uncommitted baselines.
 - **New knowledge:** update the original guide. If no topic fits, map its relevant sections to a new topic, add its trigger to the kernel and run `check`. Create a wiki page only when the guidance needs a new home.
 - **New milestone:** add the record to the configured archive and list it in the active history index. Keep the kernel for rules that apply to every task.
 - **Kernel near its budget:** that is the signal to move something out, not to raise the cap.
