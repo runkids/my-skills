@@ -7,6 +7,20 @@ with trust/install handled in Grok. Kimi, Hermes, and Devin are discovery-only.
 Read `targetDefinitions` from JSON output instead of assuming every format supports
 all operations. `targetInfo` reports per-target components, version, and problems.
 
+## Pi Roam
+
+Only the owner of a running local default instance of Pi Roam 1.12.x can manage sources. On macOS and Linux, review the staged plugins and warnings, then select the plugins to enable. Pi Roam installs the entire source. Plugins enabled by default may run before Skillshare switches off unselected plugins. The separate **Pi Roam** section lists installed sources. Choose **Install and manage** to save the verified settings locally. For sources installed outside the dashboard, expand the source in **Plugins → Pi Roam**, choose **Manage with Skillshare** and confirm. This records the current settings without reinstalling or changing any switches. The page checks remote sources alongside other plugins. Review the version or commit and all affected plugins before updating a source. On Windows use the CLI for installation. If an older Pi account is named `pi-roam`, rename that account and its references first.
+
+```bash
+skillshare plugin list --target pi-roam -g --json
+skillshare plugin add /absolute/path/to/plugins --target pi-roam -g
+skillshare plugin import dir:/absolute/path/to/plugins --target pi-roam -g
+skillshare plugin disable demo.one --target pi-roam -g --dry-run
+skillshare plugin remove dir:/absolute/path/to/plugins --target pi-roam -g --dry-run
+```
+
+Use `enable` or `disable` with a plugin name. Use `inspect`, `update`, `retry` (failed sources), `unimport` (forget the binding) or `remove` with a source key. Removal affects every plugin, including disabled ones. Review dependencies and locked switches in Roam. Only `check` queries upstream for updates.
+
 ## Track an upstream plugin
 
 Use `plugin add` to keep the native plugin's components together. Unlike a
@@ -24,6 +38,9 @@ skillshare plugin update demo -g --dry-run --json
 skillshare plugin update demo -g --no-tui
 skillshare plugin update --all -g --no-tui
 ```
+
+Before updating, tell the user what `addedComponents` in the `check` or `update --dry-run`
+JSON lists: components the installed version did not have, such as hooks.
 
 For a marketplace, pass the discovered candidate with `--plugin NAME` on both
 preview and apply. Repeat `--target` to select several supported clients. Use
@@ -127,7 +144,7 @@ skillshare sync --all
 
 Select each kind with one of `--skills`/`--mcp` (include list; new upstream items are not
 added), `--exclude-skills`/`--exclude-mcp`, `--all-skills`/`--all-mcp` (later additions
-arrive on update) or `--no-skills`/`--no-mcp`. `--target` limits where the servers go
+arrive on update; a new server waits for `--yes`) or `--no-skills`/`--no-mcp`. `--target` limits where the servers go
 (`none` for no Agent); `--into DIR` namespaces the skills (a `DIR` that is, or sits inside, a skill or a
 tracked repo is refused, also with `--force` and `--dry-run`); `--name` and `--plugin` name
 the record and pick one plugin from a multi-plugin source. The record lives under
@@ -135,8 +152,8 @@ the record and pick one plugin from a multi-plugin source. The record lives unde
 
 A same-named skill or server the plugin does not own stops `unpack` unless `--force`,
 which trashes a replaced skill. `update` skips skills and servers edited since the plugin
-wrote them (`--force` overwrites; the edited skill goes to the trash) and stops when a
-server's command, args or URL changes until `--yes`. A skill audit finding at or above
+wrote them (`--force` overwrites; the edited skill goes to the trash) and stops until
+`--yes` when it adds a server or changes a server's command, args, URL, env, headers or token. A skill audit finding at or above
 the threshold blocks the whole run: `--accept-audit` records it as accepted,
 `--skip-audit` skips the scan, `--audit-threshold` sets the level. `plugin remove`
 trashes the skills and removes the servers; edited ones are kept. If a native plugin shares
@@ -178,7 +195,8 @@ targets (no `--target`, or more than one) isolates them the same way; with nothi
 `remove NAME --target` uninstalls that binding. `remove NAME` without `--target`, once
 no Agent holds it, drops the package from Skillshare entirely.
 
-Claude supports native updates; Codex re-adds the reviewed snapshot unless the plugin is disabled in Codex. Cursor/Antigravity replace managed
+Claude supports native updates. For managed plugins with changed content and an unchanged or empty version, reinstall with `--keep-data`. Skip disabled plugins and block if the CLI lacks that flag.
+Codex re-adds the reviewed snapshot unless the plugin is disabled in Codex. Cursor/Antigravity replace managed
 local copies; Pi/OpenCode refresh reviewed source snapshots; OMP removes its scoped registration and reinstalls the reviewed commit. Imported Codex plugins update by upgrading their marketplace; imported Pi packages through `pi update`, global only. Imported OpenCode v1 packages must be updated natively. OpenCode v2 global
 package imports may use native update, retried while OpenCode is still loading its plugins (it then reports `Plugin is not configured`; packages its settings no longer list are skipped); imported local directories and project imports may not. Copilot and Antigravity CLI source updates
 require known native enabled state; Muse reinstalls the reviewed snapshot and keeps a plugin disabled in Muse disabled; Grok updates natively. Project mode supports Claude, Antigravity, Pi,
@@ -328,7 +346,7 @@ user the list first: without a terminal, prune does not ask. Copies OMP still li
   Windows installer (`%LOCALAPPDATA%\Programs\OpenAI\Codex\bin`)
   and the CLI shipped in the Codex desktop app (macOS `ChatGPT.app`, or `Codex.app` from an older install, Windows
   `%LOCALAPPDATA%\OpenAI\Codex\bin\<version>`). The machine-local env var
-  `SKILLSHARE_CODEX_CLI` overrides the search; prefer it over a path in a shared config.
+  `SKILLSHARE_CODEX_CLI` overrides the search, also for `skillshare run`; prefer it over a path in a shared config.
   The missing-CLI error lists every place searched.
 - `codex timed out or was cancelled`: `codex plugin list` downloads Codex's whole catalog when its cache is over three
   hours old. `plugin list`, `plugin inspect`, the dashboard's Plugins page, and any operation on a plugin from
@@ -337,7 +355,7 @@ user the list first: without a terminal, prune does not ask. Copies OMP still li
 - OpenCode without `cli:`: `opencode` on PATH, then the `opencode-cli` that OpenCode Desktop
   bundles (stable, then Beta and Dev; macOS app `Contents/Resources`, Windows
   `%LOCALAPPDATA%\Programs\ai.opencode.desktop*\resources`, Linux `/opt/OpenCode*/resources`, plus
-  earlier Electron/Tauri folders). `SKILLSHARE_OPENCODE_CLI` overrides the search; hooks use the same one.
+  earlier Electron/Tauri folders). `SKILLSHARE_OPENCODE_CLI` overrides the search; hooks and `skillshare run` use the same one.
 - Local directory plugins cannot import unowned folders or marketplace installs.
   Pi 0.99.2 or later can import supported filtered entries without changing
   native settings. Preview shows retained keys; raw entries stay in private state

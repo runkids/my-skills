@@ -3,9 +3,21 @@
 Manage AI CLI tool targets (Claude, Cursor, Windsurf, Firebender, etc.). Use `skillshare target list --json` to inspect configured targets; avoid assuming skill
 and MCP client support are identical.
 
+## Removing a target
+
+`target remove` turns managed agent links into local copies independently of skills.
+Links stay if another target uses the same agents folder or the folder is the source.
+If the agents source is unavailable or empty, reconnect it before retrying.
+Use `--force` only to discard unavailable links without copies.
+
 ## Global Targets
 
 The global CLI resolves relative target paths from the current directory. Use absolute or `~/` paths in the dashboard and global YAML.
+
+Pi Roam (`pi-roam`) uses `~/.config/pi/skills` and optionally `~/.config/pi/AGENTS.md`.
+Use `skillshare project add ~/work/shop --target pi-roam` for a registered project
+or `skillshare init -p --targets pi-roam` for repository mode. Both use `.pi/skills`,
+which Pi CLI can also read. Manage Roam plugins and MCP separately.
 
 Global `pi` and `omp` skills, `AGENTS.md` and `APPEND_SYSTEM.md` follow
 `PI_CODING_AGENT_DIR`, after trimming whitespace; empty or relative values are ignored.
@@ -32,11 +44,27 @@ reads the shared `~/.agents/skills`); Claude, OpenCode and Muse also have an age
 accounts can be added, and the target name is also valid in `mcp.targets` and a server's
 `targets`. Optional `--cli <executable>` (`cli:` in config.yaml) runs the account's plugin
 commands with a compatible CLI, such as `omo` for Pi: a name on PATH or an absolute path, no
-arguments, shell aliases not seen. It affects plugins only. A Muse account gets plugins only
+arguments, shell aliases not seen. It also starts the account in `skillshare run`, and an
+OpenCode account's hooks ask it for the version. A Muse account gets plugins only
 with `--data-dir <dir>` (`data_dir:`): the folder its Muse reads as `$XDG_DATA_HOME/muse`,
 named `muse`, never `~/.local/share/muse`. OMP accounts support
 skills, instructions, files, MCP and native code hooks, and are plugin targets when
 `config_dir` is a named profile's agent directory, `~/.omp/profiles/<name>/agent`.
+
+Start an Agent on a target's account, in the current folder:
+
+```bash
+skillshare run                              # List targets that can be started (--json)
+skillshare run claude-work -p "hi"          # Everything after the target goes to the Agent
+skillshare run --dry-run claude-work        # Program, arguments, variable names; no values
+```
+
+`run`'s own options go before the target. It uses the global config and writes nothing. An
+exported key such as `ANTHROPIC_API_KEY` can win over the account's login: name it in the
+target's `unset_env: [ANTHROPIC_API_KEY]` (config.yaml only) to remove it for `run`.
+`target list --json` gives accounts `agent`, `configDir`, `env` and `unsetEnv` for scripts;
+OpenCode accounts have no `env`, so start those with `run`. `run` opens an interactive
+Agent: do not call it from inside an Agent unless the user asks.
 
 Instruction file of a custom target (`instructions` in config.yaml; `target add` has no
 flag for it, the dashboard sets it in the Custom target dialog or the target's file tab):
@@ -191,7 +219,7 @@ projects:
 - Shows up in `sync`/`status`/`diff` as `<name>@<target>` (e.g. `shop-web@claude`). Tools sharing a folder (`.agents/skills`) are one target.
 - A missing folder is skipped with a warning, never recreated.
 - With agents on, a tool with no project agents folder (e.g. `codex`) gets none; when no tool of the project has one, `project add`/`edit`/`sync` warn `No agents folder: <tools>`.
-- `skillshare target` and `collect` ignore these; use `skillshare project` or the dashboard's Projects page.
+- `skillshare target` and `collect` ignore these; use `skillshare project` or the dashboard's Projects page. The Skills page's **Set targets** menu also switches skills on or off per project.
 - MCP for the same folders lives under `mcp.projects` (see [mcp.md](mcp.md)).
 
 ### Manage projects with `project`
@@ -202,6 +230,7 @@ skillshare project show shop-web --json
 skillshare project add ~/work/shop-web --target claude,codex --skills-mode copy --agents --dry-run
 skillshare project add ~/work/shop-web --target claude,codex --skills-mode copy --agents --sync
 skillshare project edit shop-web --skills-include 'frontend-*' --skills-exclude=
+skillshare project edit shop-web --add-exclude legacy-review   # keeps the other patterns
 skillshare project edit shop-web --name= --skills-mode= --skills-naming=
 skillshare project sync shop-web --json
 skillshare project remove shop-web --dry-run --json
@@ -221,7 +250,11 @@ root explicitly. Ambiguous name/root matches fail instead of choosing one.
 
 Edit changes only supplied settings. `--target`, `--skills-include`, `--skills-exclude`,
 `--agents-include`, and `--agents-exclude` replace their lists; repeat filter flags for
-multiple patterns, use an empty value to clear. `--skills` / `--no-skills` and
+multiple patterns, use an empty value to clear. To change single patterns and keep the rest, use
+`--add-include` / `--add-exclude` / `--remove-include` / `--remove-exclude` (skills) or
+`--add-agent-include` and so on (agents), as with `target`: edit only, never together with the
+replacing flag for the same list, and only while that resource is on and not in symlink mode
+(they never turn it on). Removing the last include pattern syncs every skill again. `--skills` / `--no-skills` and
 `--agents` / `--no-agents` toggle resources. Any resource setting turns on that resource
 when it is omitted from the project. Enabling an existing resource keeps its settings.
 `--skills-mode` / `--agents-mode` accept merge, symlink or copy; an empty value inherits.
@@ -370,6 +403,6 @@ lock and reload after acquisition; other config writers remain outside it.
 
 ## Where projects are saved
 
-A project is saved in `config.yaml` (`origin: shared`, default) or in this machine's registry (`origin: local`). `project add --machine-local` saves on this machine only; `projects_storage: machine-local` in `config.yaml` makes that the default, and `add --shared` overrides it. Edits and removals stay where the project is saved; removing a `config.yaml` project removes it for every machine using that file. A local entry replaces the whole `config.yaml` entry at a normalized root (`sharedCopy: true` in JSON); removing it deletes only the local copy, the `config.yaml` version applies again (`remaining` in JSON), and `remove --shared` deletes both. Removal keeps the folder's `mcp.projects` and `hooks.projects` entries and warns for each; delete them on the dashboard's Projects page or in `config.yaml`. `localize` copies a `config.yaml` project to this machine without detach, sync, or `config.yaml` changes. `share` moves a local project into `config.yaml` and deletes the local copy; when `config.yaml` has different settings it asks, and needs `--yes` with `--json`. Both repeat as noops. Exclusions saved by v0.29.0 stay until the project is added again. JSON adds `origin` and `originPath`. All project commands skip startup maintenance. Storage: `$XDG_STATE_HOME/skillshare/projects/<identity>.yaml`, otherwise `~/.local/state/skillshare/projects` on Unix or `%LOCALAPPDATA%\skillshare\state\projects` on Windows. Identity follows the resolved config destination, so config symlink aliases share state. Moving the destination starts fresh. Reads create nothing; invalid state fails closed. Duplicate names at distinct roots and duplicate normalized roots in one layer fail.
+A project is saved in `config.yaml` (`origin: shared`, default) or in this machine's registry (`origin: local`). `project add --machine-local` saves on this machine only; `projects_storage: machine-local` in `config.yaml` makes that the default, and `add --shared` overrides it. A project change that writes `config.yaml` is refused when that file fails without this machine's registry, such as a duplicate name a local rename hides; change the project being saved, or the other one in `config.yaml` (`edit` changes only the local copy of a local project). Edits and removals stay where the project is saved; removing a `config.yaml` project removes it for every machine using that file. A local entry replaces the whole `config.yaml` entry at a normalized root (`sharedCopy: true` in JSON); removing it deletes only the local copy, the `config.yaml` version applies again (`remaining` in JSON), and `remove --shared` deletes both. Removal keeps the folder's `mcp.projects` and `hooks.projects` entries and warns for each; delete them on the dashboard's Projects page or in `config.yaml`. `localize` copies a `config.yaml` project to this machine without detach, sync, or `config.yaml` changes. `share` moves a local project into `config.yaml` and deletes the local copy; when `config.yaml` has different settings it asks, and needs `--yes` with `--json`. Both repeat as noops. Exclusions saved by v0.29.0 stay until the project is added again. JSON adds `origin` and `originPath`. All project commands skip startup maintenance. Storage: `$XDG_STATE_HOME/skillshare/projects/<identity>.yaml`, otherwise `~/.local/state/skillshare/projects` on Unix or `%LOCALAPPDATA%\skillshare\state\projects` on Windows. Identity follows the resolved config destination, so config symlink aliases share state. Moving the destination starts fresh. Reads create nothing; invalid state fails closed. Duplicate names at distinct roots and duplicate normalized roots in one layer fail.
 
 The dashboard Convert action writes `config.yaml` and refuses locally hidden or overridden roots. Raw editor submissions are validated with the local overlay. Project mutations lock and reload; candidates reject changed shared/local snapshots before detach or write. General shared writers do not use this concurrency guard.
