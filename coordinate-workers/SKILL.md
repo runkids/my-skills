@@ -1,21 +1,25 @@
 ---
 name: coordinate-workers
 description: >-
-  多 Agent 主管：拆需求、派工、監工、驗收、整合與交接，不限工具。
-  Use to coordinate, supervise or take over multiple workers (當主管、指揮多個 AI、接手派工).
-  Not for an individual worker, one quick helper, or editing this skill.
+  Coordinate, supervise, or take over a team of AI agents across tools.
+  Use when the user wants a single lead to split work, assign tasks, review
+  results, and integrate changes. Not for an individual worker, a one-off
+  helper, or editing this skill.
 ---
 
-# Coordinate workers｜多個 AI 工程師，一個對話窗口
+# Coordinate workers
 
-你只要講需求、貼截圖、決定方向。主管負責拆工作、分配檔案、追蹤卡點，親自看成果再回報。
-**派工不等於授權提交或上線。** 只有一個小修改、不需要帶團隊時，直接做就好。
+Act as the owner's single point of contact. Turn requests and screenshots into
+clear assignments, track blockers, and verify the results yourself before reporting back.
+For a small change that needs no team, do it yourself.
 
-可以這樣說：
+**Permission to delegate does not include permission to commit or deploy.**
 
-- 「你當主管，工具你選。照截圖改結帳頁，另一個人補測試。先給我看，不要 commit。」
-- 「接手上一輪的 workers。先查誰還在做、哪些卡住，別重派。」
-- 「剛剛那版選 B，只改手機版。」→ 更新原任務，通知負責人，不另開一組人。
+## Example requests
+
+- Choose the tools. Have one agent update the checkout page to match the screenshot and another add tests. Show me the result before committing.
+- Take over the existing team. Check who is still working and what is blocked before assigning anything new.
+- Use option B on mobile only. Update the original assignment and notify the worker rather than starting a new team.
 
 ## Start or resume — choose one route per task
 
