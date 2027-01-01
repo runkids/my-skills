@@ -84,6 +84,20 @@ A source can set `"frontmatter": true` to ignore a closed opening metadata block
 
 If two topics start in different sections of one page, both can inherit “Service tasks” from that page. Give each its own `description`, such as “Start the service” and “Stop the service”. Run `list` to confirm you can tell them apart.
 
+## Review coverage
+
+Run `python3 scripts/ai-context.py audit` for the same validation and exit status as `check`, plus advisory output. A pre-existing topic named `audit` still loads normally. Review these items before changing routes.
+
+- On partially selected pages, the report counts top-level Markdown hash headings inside any selected range. A parent covers its descendants. A whole page covers all headings. A heading outside those ranges can be intentional. Review the page before adding it.
+- Inspect the paths under every `unrouted` pattern, including rules with zero matches. A file matching two rules appears under both. Compare reports across revisions to spot new exemptions.
+- Check whether a regular, non-symlink `AGENTS.override.md` beside a routed `AGENTS.md` changes the instructions a client loads. An intentional override can be listed in `unrouted`. The router never substitutes the sibling.
+- Review single-line Markdown references such as `[Go][ref]` or `[Go][]`. Both `audit` (per topic) and `--pack ... --explain` (combined output) flag same-page definitions left outside a heading selection and conflicting destinations for a used label. Move the definition into the selection, rename a label or use an inline link. This heuristic skips shortcut references and does not validate link targets.
+- Look for duplicated descriptions, low remaining budgets, possible Markdown headings inside stripped metadata, a leading BOM or a top-level code fence left open before another source. Close fences explicitly and save routed files as UTF-8 without BOM. The router leaves the text intact.
+
+Optional top-level frontmatter fields use the same single-line string subset as `description`. Set `status` to `draft`, `deprecated` or `archived` to flag a source. Use `owner` for review contact and `superseded_by` for a replacement. With YYYY-MM-DD dates, a future `last_verified` or a past `review_after` prompts review against the local calendar. Dates are explicit. File timestamps never decide whether to load a page.
+
+Append `--explain` at the end for diagnostics on stderr. With `--find`, compare all selected matching lines and the cost of loading each topic alone, including its final newline. With `--suggest`, inspect matching fields. Ranking normalizes NFC and boosts exact uppercase or underscore identifiers. With `--pack`, the final owner pays for a reused range. Costs include source markers, with separators and the final newline listed separately. Conflicting order can require repeated output. Check the reported boundaries before combining guides.
+
 ## Fixing check failures
 
 - Keep the kernel under 8 KiB and each topic under 16 KiB by default. If removing one exact repeat would bring a topic within budget, `check` names both positions in `sources`, starting at zero. Review the repeat before splitting the topic. The router loads every configured source.

@@ -1,6 +1,6 @@
 # Moving from the 0.x router to 1.0
 
-The stable 1.0 router works with one project root at a time. Its four operations are `list`, `--find`, loading a topic by name and `check`.
+The 1.x router works with one project root at a time. Its core operations are `list`, `--find`, loading a topic by name and `check`. Run `--help` for the other commands in your version.
 
 A copied script belongs to its project. Updating the skill does not replace it.
 Keep the original script, configuration, manuals and CI commands together until you have verified the new output. Compare local modifications before replacing anything. A source version alone may not distinguish two development copies.
@@ -21,7 +21,7 @@ Keep the original script, configuration, manuals and CI commands together until 
 | `compactPathLinks` | Keep the Markdown as authored. Recheck topic sizes if paths used to be shortened. |
 | `AI_CONTEXT_LOG` | Unset it. Move usage reporting to the caller if required. |
 | `list --json`, `check --json`, `--preview --json` | Use the check exit code for pass/fail. There is no replacement JSON schema. Keep the old router for consumers that need structured output. |
-| `--dedupe` | Avoid overlapping sources or request just one topic. Multi-topic output preserves repeats. |
+| `--dedupe` | Use `--pack <topic>...` (1.1.0 and later) to reuse repeated or nested sections. Conflicting source orders can still require repeats, and missing `required` text fails the command. Loading several topics by name preserves repeats. |
 
 ## Example for a former mount
 

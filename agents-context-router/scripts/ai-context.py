@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Print the project documentation a task needs. Python 3.8+, standard library only."""
-from collections import Counter
+from collections import Counter, namedtuple
+from datetime import date
 import difflib
 import fnmatch
 import functools
@@ -17,7 +18,7 @@ import sys
 import unicodedata
 from urllib.parse import unquote
 
-VERSION = '1.1.0'  # x-release-please-version
+VERSION = '1.2.0'  # x-release-please-version
 RESERVED = ('check', 'list', '--version')
 
 
@@ -43,6 +44,8 @@ USAGE = """usage: ai-context.py list | --find <text> | <topic> [<topic>...] | ch
   --suggest <query>  rank up to three topics without printing their content
   --pack --suggest <query> [--budget N]  pack local recommendations directly
   --pack <topic>... [--budget N]  reuse overlapping sections within N UTF-8 bytes
+  audit         run check with coverage, exception and maintenance advice
+  --explain     append to --find, --suggest or --pack for details on stderr
   --diff <ref>  compare routed topics with a local Git revision
   --version     identify this copy
   -h, --help    print this help"""
@@ -183,11 +186,11 @@ def frontmatter_end(lines):
     return 0
 
 
-def page_description(lines):
+def page_field(lines, field):
     """Read a supported single-line YAML string from a closed envelope."""
     end = frontmatter_end(lines)
     for index in range(1, end - 1):
-        match = re.match(r'^description:[ \t]+(.*)$', lines[index])
+        match = re.match(rf'^{field}:[ \t]+(.*)$', lines[index])
         if not match:
             continue
         for following in lines[index + 1:end - 1]:
@@ -223,11 +226,17 @@ def page_description(lines):
     return ''
 
 
+def description_for(topic, read):
+    if topic.get('description') is not None:
+        return str(topic['description'])
+    return page_field(read(topic['sources'][0]['path']).split('\n'), 'description')
+
+
 def topic_description(topic):
     try:
         if 'description' in topic:
             return diagnostic(topic['description'])
-        return page_description(read_text(topic['sources'][0]['path']).split('\n'))
+        return description_for(topic, read_text)
     except (OSError, ValueError, RuntimeError, TypeError, LookupError, AttributeError):
         return ''
 
@@ -270,7 +279,7 @@ def page_headings(text, frontmatter):
     return tuple(scan_headings(lines, start))
 
 
-def scan_headings(lines, start):
+def scan_headings(lines, start, unclosed=None, definitions=None):
     """Only top-level ATX headings can start or end a routed section."""
     fence = html_end = None
     list_indent = 0
@@ -304,6 +313,7 @@ def scan_headings(lines, start):
             continue
         fence = opening_fence(line)
         if fence:
+            fence_start = i
             paragraph = False
             continue
         if line.lstrip(' ').startswith('<') and indent <= 3:
@@ -320,6 +330,10 @@ def scan_headings(lines, start):
                     html_end = None
                 paragraph = False
                 continue
+        if definitions is not None and (definition := REFERENCE_DEF.match(line)):
+            label = ' '.join(definition[1].casefold().split())
+            target = definition[2]
+            definitions.append((i, label, target[1:-1] if target.startswith('<') else target))
         heading = HEAD.match(line)
         paragraph = not heading
         if paragraph and not line.lstrip().startswith('>'):
@@ -327,6 +341,8 @@ def scan_headings(lines, start):
         if heading:
             title = re.sub(r'[ \t]#+$', '', (heading[2] or '').rstrip()).strip()
             yield i, len(heading[1]), title
+    if fence and unclosed is not None:
+        unclosed.append(fence_start)
 
 
 def spelling_hint(value, choices):
@@ -348,11 +364,12 @@ def select_section(src, strip_default=False, read=read_text):
         where = f'{src["path"]}: ' if 'stripFrontmatter' in src else ''
         raise ValueError(f'{where}stripFrontmatter: expected a boolean')
     frontmatter = frontmatter or strip
-    lines = read(src['path']).split('\n')
+    text = read(src['path'])
+    lines = text.split('\n')
     if 'heading' not in src:
         start = frontmatter_end(lines) if strip else 0
         return start, lines[start:], None
-    hs = list(headings(lines, frontmatter=frontmatter))
+    hs = page_headings(text, frontmatter)
     hits = [(i, lv) for i, lv, t in hs if t == src['heading']]
     if len(hits) != 1:  # fail closed: a renamed or duplicated heading must not load the wrong text
         message = f'{src["path"]}: heading {src["heading"]!r} found {len(hits)}x'
@@ -389,10 +406,13 @@ def topic_sections(cfg, name, read=read_text):
         raise ValueError(f'empty topic {name!r}: check the selected content in {paths}')
 
 
+def source_label(src):
+    return src['path'] + (f' § {src["heading"]}' if 'heading' in src else '')
+
+
 def render_section(section):
     src, _, lines, _ = section
-    label = src['path'] + (f' § {src["heading"]}' if 'heading' in src else '')
-    return f'<!-- {label} -->\n{trimmed(lines)}'
+    return f'<!-- {source_label(src)} -->\n{trimmed(lines)}'
 
 
 def loss_hint(cfg, sections, text, read):
@@ -440,46 +460,71 @@ def required_errors(topic, sections, read, cfg=None):
     return errors
 
 
-def terms(text):
+def explain_lines(lines):
+    for line in lines:
+        print(diagnostic(line), file=sys.stderr)
+
+
+def words(text):
     # Character pairs allow unsegmented CJK queries without a dictionary.
-    for word in re.findall(r'[一-鿿ぁ-ヿ가-힣]+|[^\W一-鿿ぁ-ヿ가-힣]+', text.casefold()):
+    text = unicodedata.normalize('NFC', text)
+    for word in re.findall(r'[一-鿿ぁ-ヿ가-힣]+|[^\W一-鿿ぁ-ヿ가-힣]+', text):
         if len(word) > 1 and re.match('[一-鿿ぁ-ヿ가-힣]', word):
             yield from (word[i:i+2] for i in range(len(word)-1))
         else:
             yield word
 
 
-def recommendations(cfg, args, read):
+def terms(text):
+    return (word.casefold() for word in words(text))
+
+
+def recommendations(cfg, args, read, explain=False):
     if len(args) != 1 or not args[0].strip():
         raise ValueError('--suggest requires one nonempty query')
-    query = list(dict.fromkeys(terms(args[0])))
+    tokens = list(words(args[0]))
+    query = list(dict.fromkeys(word.casefold() for word in tokens))
+    identifiers = {word for word in tokens
+                   if '_' in word or (len(word) > 1 and word.isupper())}
     long_prompt = len(args[0].split()) >= 5
     # Keep literal single-word lookups possible, including names like "if".
     common = set('a an and are as at be both by do else for from if in is it its of on or that the then this to with'.split())
+    common.difference_update(word.casefold() for word in identifiers)
     query = [term for term in query if term not in common] or query
     documents, frequency = [], Counter()
+    evidence = {}
     for name, topic in cfg['topics'].items():
         validate_topic_shape(cfg, name)
         sections = list(topic_sections(cfg, name, read))
         parts = list(map(render_section, sections))
         body = Counter()
+        exact = set()
         titles = set()
         for src, start, lines, hs in sections:
-            body.update(terms(trimmed(lines)))
+            for word in words(trimmed(lines)):
+                term = word.casefold()
+                body[term] += 1
+                if word in identifiers:
+                    exact.add(term)
             if hs is None:
                 hs = headings(lines, frontmatter=src.get('frontmatter', False))
                 start = 0
             for i, _, title in hs:
                 if start <= i < start + len(lines):
                     titles.update(terms(title))
-        description = topic.get('description')
-        if description is None:
-            description = page_description(read(topic['sources'][0]['path']).split('\n'))
-        metadata = set(terms(str(description))) | titles
-        labels = set(terms(' '.join([name, *topic_aliases(topic, name)])))
+        description = set(terms(description_for(topic, read)))
+        metadata = description | titles
+        aliases = set(terms(' '.join(topic_aliases(topic, name))))
+        name_terms = set(terms(name))
+        labels = name_terms | aliases
         hits = [t for t in query if t in labels or t in metadata or t in body]
         frequency.update(hits)
-        matches = {t: (body[t], t in metadata, t in labels) for t in hits}
+        if explain and hits:
+            fields = [('name', name_terms), ('alias', aliases), ('description', description),
+                      ('heading', titles), ('identifier', exact), ('body', body)]
+            evidence[name] = [f"{field}: {', '.join(t for t in hits if t in words)}"
+                              for field, words in fields if any(t in words for t in hits)]
+        matches = {t: (body[t], t in metadata, t in labels, t in exact) for t in hits}
         documents.append((name, len('\n\n'.join(parts).encode()), sum(body.values()), matches))
 
     # Prefer a complete kernel match to partial hits in unrelated guides.
@@ -489,6 +534,8 @@ def recommendations(cfg, args, read):
         except (OSError, ValueError, RuntimeError):
             rules = ''
         if any(set(query).issubset(terms(line)) for line in rules.splitlines()):
+            if explain:
+                explain_lines(['Shared rules match all query terms.'])
             return []
 
     count = len(documents)
@@ -496,15 +543,15 @@ def recommendations(cfg, args, read):
     ranked = []
     for name, size, length, hits in documents:
         # Long prompts often share incidental words with a large manual.
-        prose_only = not any(meta or label for _, meta, label in hits.values())
+        prose_only = not any(meta or label or exact for _, meta, label, exact in hits.values())
         if not hits or (long_prompt and 4 * len(hits) < len(query) and prose_only):
             continue
         scores = {}
-        for term, (tf, metadata, label) in hits.items():
+        for term, (tf, metadata, label, identifier) in hits.items():
             # BM25 body score with explicit boosts for curated routing signals.
             weight = math.log((count + 1) / (frequency[term] + 0.5))
             bm25 = tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * length / average))
-            scores[term] = weight * (bm25 + 3 * metadata + 6 * label)
+            scores[term] = weight * (bm25 + 3 * metadata + 6 * label + 10 * identifier)
         ranked.append((scores, name, size))
     # Re-score uncovered terms so repeated examples in a manual cannot
     # overwhelm the next guide once its other terms have been explained.
@@ -519,16 +566,19 @@ def recommendations(cfg, args, read):
     if long_prompt:
         minimum = max(map(marginal, ranked), default=0) * 0.2
     while ranked and len(best) < 3:
-        row = max(ranked, key=marginal)
+        row = max(ranked, key=lambda item: (marginal(item), -item[2]))
         if not marginal(row) or marginal(row) < minimum:
             break
         best.append(row)
         covered.update(row[0])
+    if explain:
+        for _, name, size in best:
+            explain_lines([f"{name} ({size} B): " + ' | '.join(evidence[name])])
     return best
 
 
-def suggest(cfg, args):
-    best = recommendations(cfg, args, functools.lru_cache(maxsize=None)(read_text))
+def suggest(cfg, args, explain=False):
+    best = recommendations(cfg, args, functools.lru_cache(maxsize=None)(read_text), explain)
     for hits, name, size in best:
         print(f"{diagnostic(name):18} {size:6} B  matched: {', '.join(hits)}")
     if best:
@@ -536,7 +586,26 @@ def suggest(cfg, args):
     return 0
 
 
-def pack(cfg, args):
+Request = namedtuple('Request', 'number topic section part')
+
+
+def packing_notes(packed, read):
+    sections = []
+    for _, _, _, group in packed:
+        owner = group[0]
+        sections.append(owner.section)
+        for request in group:
+            src, start, lines, _ = request.section
+            end = start + len(lines) - (lines[-1:] == [''])
+            span = f'{start+1}-{max(start+1, end)}'
+            cost = (f'{len(owner.part.encode())} B' if request is owner else
+                    f'0 B (covered by {owner.topic} #{owner.number})')
+            yield f'#{request.number} {request.topic}  {source_label(src)}  lines {span}  {cost}'
+    yield f'Separators and final newline: {2*len(packed)-1} B'
+    yield from boundary_notes(sections, read)
+
+
+def pack(cfg, args, explain=False):
     budget = None
     if '--budget' in args:
         if len(args) < 2 or args.index('--budget') != len(args) - 2 or not re.fullmatch('[0-9]+', args[-1]):
@@ -547,12 +616,13 @@ def pack(cfg, args):
         raise ValueError('--pack requires at least one topic')
     read = functools.lru_cache(maxsize=None)(read_text)
     if args[0] == '--suggest' and '--suggest' not in cfg['topics']:
-        args = [name for _, name, _ in recommendations(cfg, args[1:], read)]
+        args = [name for _, name, _ in recommendations(cfg, args[1:], read, explain)]
         if not args:
             print('No topic recommended. Check the shared rules or select topics manually.', file=sys.stderr)
             return 0
         print('Recommended: ' + ', '.join(map(diagnostic, args)), file=sys.stderr)
-    original, packed = [], []
+    packed = []
+    count = before = 0
     for name in args:
         if name not in cfg['topics']:
             raise ValueError(f'unknown topic {name!r}')
@@ -566,13 +636,17 @@ def pack(cfg, args):
         cursor, offset = 0, 0
         for section in sections:
             src, start, lines, _ = section
-            original.append(render_section(section))
+            count += 1
+            request = Request(count, name, section, render_section(section))
+            before += len(request.part.encode()) + (1 if count == 1 else 2)
             path, end = resolve(src['path']), start + len(lines)
             for i in range(cursor, len(packed)):
-                other, left, right, _ = packed[i]
+                other, left, right, group = packed[i]
                 if path != other or (i == cursor and start < offset):
                     continue
                 if left <= start and end <= right:
+                    if explain:
+                        group.append(request)
                     break
                 if start <= left and right <= end:
                     # A whole page may subsume several consecutive siblings.
@@ -583,15 +657,21 @@ def pack(cfg, args):
                             break
                         right = stop
                         j += 1
-                    packed[i:j] = [(path, start, end, section)]
+                    # Keep the final owner first so costs follow parent replacements.
+                    replacement = [request]
+                    if explain:
+                        for _, _, _, previous in packed[i:j]:
+                            replacement.extend(previous)
+                    packed[i:j] = [(path, start, end, replacement)]
                     break
             else:
                 i = len(packed)
-                packed.append((path, start, end, section))
+                packed.append((path, start, end, [request]))
             cursor, offset = i, start
-    output = ('\n\n'.join(render_section(entry[3]) for entry in packed) + '\n').encode('utf-8')
+    if explain:
+        explain_lines(packing_notes(packed, read))
+    output = ('\n\n'.join(group[0].part for _, _, _, group in packed) + '\n').encode('utf-8')
     size = len(output)
-    before = len(('\n\n'.join(original) + '\n').encode('utf-8'))
     if budget is not None and size > budget:
         raise ValueError(f'context budget exceeded: required {size} B, budget {budget} B, excess {size-budget} B')
     print(f'Original {before} B, packed {size} B, saved {before-size} B ({1-size/before:.1%})', file=sys.stderr)
@@ -664,29 +744,39 @@ def diff_topics(cfg, args):
     return 0
 
 
-def first_match(query, cfg, topic_name):
-    """Keep the first match but validate every source before returning it."""
-    match = None
-    for src, start, lines, found in topic_sections(cfg, topic_name):
-        if match is not None:
-            continue
-        index = next((i for i, line in enumerate(lines) if query in line), None)
-        if index is None:
+def first_match(query, cfg, topic_name, details=None):
+    """Validate every section even after the first hit. Extra evidence is opt-in."""
+    matches, sizes = [], []
+    for section in topic_sections(cfg, topic_name):
+        src, start, lines, found = section
+        if details is not None:
+            sizes.append(len(render_section(section).replace('\n', os.linesep).encode()))
+        elif matches:
             continue
         name = src['path'].replace('\\', '/')
-        if '..' in name.split('/') or os.path.isabs(name):
-            name = resolve(name).relative_to(ROOT).as_posix()
-        if found is None:
-            found = [(start + i, level, text) for i, level, text in
-                     headings(lines, frontmatter=start == 0 and src.get('frontmatter', False))]
+        offset = 0
         title = ''
-        for i, _, text in found:
-            if i > start + index:
+        for index, line in enumerate(lines, start):
+            if query not in line:
+                continue
+            if found is None:
+                found = [(start + i, level, text) for i, level, text in
+                         headings(lines, frontmatter=start == 0 and src.get('frontmatter', False))]
+            if '..' in name.split('/') or os.path.isabs(name):
+                name = resolve(name).relative_to(ROOT).as_posix()
+            while offset < len(found) and found[offset][0] <= index:
+                if found[offset][0] >= start:
+                    title = '  ' + found[offset][2]
+                offset += 1
+            matches.append(f'{name}:{index+1}{title}')
+            if details is None:
                 break
-            if i >= start:
-                title = '  ' + text
-        match = f'{name}:{start + index + 1}{title}'
-    return match
+    if matches and details is not None:
+        size = sum(sizes) + (2 * len(sizes) - 1) * len(os.linesep)
+        noun = 'line' if len(matches) == 1 else 'lines'
+        details.append(f'{topic_name}: {size} B standalone, {len(matches)} matching {noun}')
+        details.extend('  ' + location for location in matches)
+    return matches[0] if matches else None
 
 
 def relative_pattern(pattern):
@@ -732,12 +822,13 @@ def mentions_path(text, path):
     return False
 
 
-def orphans(cfg):
-    """Find wiki pages, historical records and nested instructions with no route."""
+def disk_path_resolver():
+    """Share canonical on-disk spellings for one validation run."""
     @functools.lru_cache(maxsize=None)
     def entries(directory):
         return set(os.listdir(directory))
 
+    @functools.lru_cache(maxsize=None)
     def disk_path(name):
         # resolve() may retain the caller's case while os.walk reports the disk spelling.
         path = resolve(name)
@@ -753,6 +844,26 @@ def orphans(cfg):
             parent = child
         return parent
 
+    return disk_path
+
+
+def matches(name, pattern):
+    return name == pattern or fnmatch.fnmatchcase(name, pattern)
+
+
+def excluded(name, allowed, exceptions):
+    matched = False
+    for key, pattern in allowed.items():
+        if matches(name, pattern):
+            if exceptions is None:
+                return True
+            exceptions[key].add(name)
+            matched = True
+    return matched
+
+
+def orphans(cfg, disk_path, exceptions=None):
+    """Find wiki pages, historical records and nested instructions with no route."""
     wiki = disk_path(cfg.get('wikiDir', 'wiki'))
     history = disk_path(cfg.get('historyDir', str(wiki / 'history')))
     router = cfg.get('routerFile', str(wiki / 'README.md'))
@@ -766,22 +877,20 @@ def orphans(cfg):
                 routed.add(disk_path(src['path']))
             except (OSError, ValueError, RuntimeError):
                 continue  # Rendering reports the invalid source.
-    allowed = [relative_pattern(key) for key in cfg.get('unrouted', {})]
+    allowed = {key: relative_pattern(key) for key in cfg.get('unrouted', {})}
     skip = cfg.get('skipDirs', [])
     if not isinstance(skip, list) or not all(isinstance(p, str) for p in skip):
         raise ValueError('skipDirs: expected a list of strings')
     patterns = [relative_pattern(p).rstrip('/') for p in skip]
     ignored = {'node_modules', 'dist', 'build', 'vendor', 'target'}
 
-    def matches(path, patterns):
-        name = path.relative_to(ROOT).as_posix()
-        return any(name == pat or fnmatch.fnmatchcase(name, pat) for pat in patterns)
-
     def skipped(path):
         if wiki == path or wiki in path.parents:
             return False
         while path != Path(ROOT):
-            if path.name.startswith('.') or path.name in ignored or matches(path, patterns):
+            if path.name.startswith('.') or path.name in ignored:
+                return True
+            if any(matches(path.relative_to(ROOT).as_posix(), pattern) for pattern in patterns):
                 return True
             path = path.parent
         return False
@@ -799,18 +908,20 @@ def orphans(cfg):
             if not name.lower().endswith('.md'):
                 continue
             path = base / name
-            if path in exempt or matches(path, allowed):
+            if path in exempt:
+                continue
+            if wiki not in path.parents and history not in path.parents and name.lower() != 'agents.md':
                 continue
             rel = path.relative_to(ROOT).as_posix()
+            if excluded(rel, allowed, exceptions):
+                continue
             if history in path.parents:
                 short = os.path.relpath(path, wiki).replace(os.sep, '/')
                 if rel not in links and not mentions_path(plain, short) and not mentions_path(plain, rel):
                     yield f'{rel}: history file not indexed in {router}'
-            elif wiki in path.parents or name.lower() == 'agents.md':
-                if resolve(rel) not in routed:
-                    kind = 'wiki page' if wiki in path.parents else 'scoped instructions'
-                    yield f'{rel}: {kind} no topic loads'
-
+            elif resolve(rel) not in routed:
+                kind = 'wiki page' if wiki in path.parents else 'scoped instructions'
+                yield f'{rel}: {kind} no topic loads'
 
 # Equal-length backtick runs can span lines within a paragraph.
 CODE_OR_COMMENT = re.compile(r'\\[\\`<]|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|<!--', re.S)
@@ -890,14 +1001,138 @@ def budget_advice(sources, parts, excess):
     return 'split the content'
 
 
-def check(cfg):
+REFERENCE_DEF = re.compile(r'^ {0,3}\[([^\[\]]+)\]:[ \t]*(<[^>]*>|\S+)')
+REFERENCE_USE = re.compile(r'(?<!\\)\[([^\[\]]*)\]\[([^\[\]]*)\]')
+
+
+def reference_labels(lines):
+    """Reuse the kernel scanner for prose, including list continuations."""
+    if not any('][' in line for line in lines):
+        return
+    for text in kernel_listings('\n'.join(lines)):
+        text = CODE_OR_COMMENT.sub(lambda m: ' ' if m[1] else m[0], text)
+        for line in text.split('\n'):
+            if line.startswith(('    ', '\t')):
+                continue
+            for match in REFERENCE_USE.finditer(line):
+                yield ' '.join((match[2] or match[1]).casefold().split())
+
+
+def boundary_notes(sections, read):
+    """Check the rendered order, including boundaries created by packing."""
+    used, definitions, partial = set(), {}, {}
+    for index, (src, start, lines, _) in enumerate(sections):
+        path = src['path']
+        if lines and lines[0].startswith('\ufeff'):
+            yield f'{path}: BOM after source marker'
+        unclosed, found = [], []
+        tuple(scan_headings(lines, 0, unclosed, found))
+        if unclosed and index + 1 < len(sections):
+            following = sections[index + 1][0]['path']
+            yield f'{path}:{start + unclosed[0] + 1}: open fence before {following}'
+        for i, label, target in found:
+            definitions.setdefault(label, {}).setdefault(target, f'{path}:{start+i+1}')
+        labels = set(reference_labels(lines))
+        used.update(labels)
+        if labels and 'heading' in src:
+            partial.setdefault(path, set()).update(labels)
+
+    for label, targets in definitions.items():
+        if label in used and len(targets) > 1:
+            first, second, *_ = targets.values()
+            yield f'{second}: conflicting reference [{label}] with {first}. Rename a label.'
+    for path, labels in partial.items():
+        found = []
+        tuple(scan_headings(read(path).split('\n'), 0, definitions=found))
+        for i, label, target in found:
+            if label in labels and target not in definitions.get(label, {}):
+                yield (f'{path}:{i+1}: reference [{label}] defined outside selection. '
+                       'Move the definition or use an inline link.')
+
+
+def page_notes(lines, stripped, today):
+    end = frontmatter_end(lines)
+    if not end:
+        return
+    if stripped and any(HEAD.match(line) for line in lines[1:end-1]):
+        yield 'stripped frontmatter contains a possible Markdown heading'
+    status = page_field(lines, 'status')
+    replacement = page_field(lines, 'superseded_by')
+    if status in ('draft', 'deprecated', 'archived') or replacement:
+        yield f"status={status or 'unspecified'}" + (f', superseded by {replacement}' if replacement else '')
+    for key in ('last_verified', 'review_after'):
+        value = page_field(lines, key)
+        if not value:
+            continue
+        try:
+            day = date.fromisoformat(value)
+            if day.isoformat() != value:
+                raise ValueError
+        except ValueError:
+            yield f'{key}: expected YYYY-MM-DD, got {value!r}'
+            continue
+        if key == 'review_after' and day < today:
+            yield f'review overdue since {day} ({(today-day).days} days)'
+        if key == 'last_verified' and day > today:
+            yield f'last_verified is in the future ({day})'
+
+
+def audit_notes(cfg, topics, exceptions, read, disk_path):
+    pages, descriptions = {}, {}
+    for name, sections in topics.items():
+        topic = cfg['topics'][name]
+        label = description_for(topic, read).strip().casefold()
+        if label:
+            descriptions.setdefault(label, []).append(name)
+        for note in boundary_notes(sections, read):
+            yield f'{name}: {note}'
+        for section in sections:
+            pages.setdefault(disk_path(section[0]['path']), []).append(section)
+
+    allowed = {key: relative_pattern(key) for key in exceptions}
+    today = date.today()
+    for path, selections in pages.items():
+        rel = path.relative_to(ROOT).as_posix()
+        if path.name == 'AGENTS.md':
+            override = path.with_name('AGENTS.override.md')
+            sibling = override.relative_to(ROOT).as_posix()
+            if (not override.is_symlink() and override.is_file()
+                    and not excluded(sibling, allowed, exceptions)):
+                yield f'{sibling} may shadow {rel}'
+        lines = read(selections[0][0]['path']).split('\n')
+        stripped = any(src.get('stripFrontmatter', cfg.get('stripFrontmatter')) for src, *_ in selections)
+        for note in page_notes(lines, stripped, today):
+            owner = page_field(lines, 'owner')
+            yield f'{rel}: {note}' + (f' (owner: {owner})' if owner else '')
+        # Count a heading once across all routes, including descendants of a selected parent.
+        if all(hs is not None for _, _, _, hs in selections):
+            # Routes may disagree about whether to parse frontmatter.
+            scans = {id(hs): hs for _, _, _, hs in selections}
+            titles = {i: title for hs in scans.values() for i, _, title in hs}
+            gaps = [(i, title) for i, title in sorted(titles.items())
+                    if not any(start <= i < start + len(body) for _, start, body, _ in selections)]
+            yield f'{rel}: {len(titles)-len(gaps)}/{len(titles)} headings covered'
+            for i, title in gaps:
+                yield f'{rel}:{i+1}: uncovered heading {title!r}'
+    for names in descriptions.values():
+        if len(names) > 1:
+            yield 'same description: ' + ', '.join(names)
+    for pattern, paths in exceptions.items():
+        noun = 'match' if len(paths) == 1 else 'matches'
+        yield f'unrouted {pattern!r}: {len(paths)} {noun} ({cfg["unrouted"][pattern]})'
+        for path in sorted(paths):
+            yield f'  {path}'
+
+
+def check(cfg, audit=False):
     validate_check(cfg)
     errors = []
     budgets = cfg.get('budgets', {})
 
     def measure(name, parts, cap, sources=()):
         size = len('\n\n'.join(parts).encode('utf-8'))
-        print(f'{diagnostic(name):18} {size:6} B  (cap {cap})')
+        remaining = f', {cap-size} B remaining' if audit and size <= cap else ''
+        print(f'{diagnostic(name):18} {size:6} B  (cap {cap}{remaining})')
         if size > cap:
             advice = budget_advice(sources, parts, size - cap)
             errors.append(f'{name} {size} B > {cap} ({advice})')
@@ -906,6 +1141,7 @@ def check(cfg):
     rules = read_text(kernel, newline='')  # Count the original line endings in the file budget.
     measure(kernel, [rules], budgets.get('rootInstructionsMaxBytes', 8192))
     read = functools.lru_cache(maxsize=None)(read_text)
+    audited = {}
     listings = tuple(kernel_listings(rules))
     for name, topic in cfg['topics'].items():
         spelling = f'`{name}`'
@@ -916,12 +1152,19 @@ def check(cfg):
             sections = list(topic_sections(cfg, name, read))
             errors.extend(f'{name}: {error}' for error in required_errors(topic, sections, read, cfg))
             parts = list(map(render_section, sections))
+            if audit:
+                audited[name] = sections
         except (ValueError, OSError, RuntimeError) as error:
             errors.append(f'{name}: {error}')
             continue
         cap = topic.get('maxBytes', budgets.get('defaultTopicMaxBytes', 16384))
         measure(name, parts, cap, topic['sources'])
-    errors.extend(orphans(cfg))
+    exceptions = {key: set() for key in cfg.get('unrouted', {})} if audit else None
+    disk_path = disk_path_resolver()
+    errors.extend(orphans(cfg, disk_path, exceptions))
+    if audit:
+        for note in audit_notes(cfg, audited, exceptions, read, disk_path):
+            print('  ' + diagnostic(note))
     for error in errors:
         print('FAIL', diagnostic(error))
     print(f'{len(errors)} problem(s)' if errors else 'ok')
@@ -948,12 +1191,20 @@ def run(args):
         for name, topic in topics.items():
             print(f'{diagnostic(name):18} {topic_description(topic)}')
         return 0
+    explain = (args[0] in ('--find', '--suggest', '--pack') and args[0] not in topics
+               and args[-1] == '--explain' and len(args) >= 3
+               and args != ['--pack', '--suggest', '--explain']
+               and not (args[0] == '--pack' and '--explain' in topics))
+    if explain:
+        args = args[:-1]
     if args[0] == '--suggest' and '--suggest' not in topics:
-        return suggest(cfg, args[1:])
+        return suggest(cfg, args[1:], explain)
     if args[0] == '--pack' and '--pack' not in topics:
-        return pack(cfg, args[1:])
+        return pack(cfg, args[1:], explain)
     if args[0] == '--diff' and '--diff' not in topics:
         return diff_topics(cfg, args[1:])
+    if args == ['audit'] and 'audit' not in topics:
+        return check(cfg, audit=True)
     if args == ['check']:
         return check(cfg)
     # Buffer results so a bad final source never produces a partial task context.
@@ -961,11 +1212,14 @@ def run(args):
     if args[0] == '--find' and '--find' not in topics:
         if len(args) != 2 or not args[1]:
             raise ValueError('--find requires one nonempty query')
+        details = [] if explain else None
         for name in topics:
             validate_topic_shape(cfg, name)
-            match = first_match(args[1], cfg, name)
+            match = first_match(args[1], cfg, name, details)
             if match is not None:
                 results.append(f'{diagnostic(name)}  {diagnostic(match)}')
+        if details:
+            explain_lines(details)
         if results:
             print('\n'.join(results))
     else:

@@ -2,7 +2,7 @@
 name: agents-context-router
 disable-model-invocation: true
 metadata:
-  version: "1.1.0" # x-release-please-version
+  version: "1.2.0" # x-release-please-version
 description: Manual invocation only. Set up, migrate or maintain task-specific context routing for AGENTS.md, CLAUDE.md, existing guides and OKF bundles. Run only when the user explicitly invokes agents-context-router.
 ---
 
@@ -22,6 +22,8 @@ python3 scripts/ai-context.py check
 Load a clear table match directly. Use `list` to discover topics and `--find` when all you have is a symbol or error code. It searches routed lines for exact text and returns locations. Load the matching topic separately.
 
 For an ambiguous task, try `--suggest "worker failure rollback"` and verify the matches against the task table. Use `--pack debugging build-deploy --budget 8000` to reuse overlapping sections. Resolve missing requirements or an insufficient budget before proceeding. For integrations that route locally before inference, `--pack --suggest "<task>"` loads recommendations in one step. Check empty results against the shared rules.
+
+Run `audit` to inspect uncovered headings, exemption matches and review dates. Keep intentional exclusions. Append `--explain` to a search, recommendation or packed load when several routes look plausible. Read the evidence on stderr before changing the mapping.
 
 **Existing router?** Read the repo's `ai-context` topic and follow [maintenance](#maintaining-it-later). For a new split, follow the steps below. For a 0.x migration, read [the migration guide](references/migration.md) before replacing any files.
 
@@ -114,7 +116,7 @@ Report in the user's language:
 - Moved verbatim to <archive path>: <n> files (link paths updated: <n>; dead links removed: <list>)
 - Content kept: <total before> B → <total after> B (<explain any drop>)
 - Adapters updated: <skills/CLAUDE.md/etc>
-- Self-maintenance: kernel rule ✓, wiki/ai-context.md ✓, check in <CI/test/pre-commit> ✓
+- Self-maintenance: kernel rule <yes/no> | wiki/ai-context.md <yes/no> | check wired into <CI/test/pre-commit, or "not wired" and why>
 - Follow-ups: <e.g. translate zh pages, split topic X if it grows>
 ```
 
