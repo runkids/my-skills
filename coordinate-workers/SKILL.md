@@ -75,6 +75,7 @@ Where: files or modules to start from; shared component to reuse.
 Work in: shared tree | own snapshot at <path>, based on <sha>.
 Show first: which screens or states, at which sizes, before any commit.
 Checks: the narrow ones that matter; which heavy ones to skip.
+Start: after the first real action, report the task ID, revision and one concrete observation or blocker if the channel supports progress updates. Never send just "started".
 Finish: do not commit or push until given a turn. Report to <return channel> with files, checks run and skipped, shots.
 ```
 
@@ -82,12 +83,38 @@ Finish: do not commit or push until given a turn. Report to <return channel> wit
 - For a change of taste, ask for two or three samples or one small before/after first. Roll out only after the owner picks.
 - Give decisions, not options. If you cannot describe the finished result, look at the code or the screen first.
 
+### Make supervised workers easy to find
+
+- Check three things separately: is the worker running, can it accept follow-ups, and can the owner see it?
+  A background worker can be interactive. A visible transcript may belong to a finished job.
+- For a named external agent, use an interactive session by default. Check the actual launcher, including templates.
+  If the owner wants to watch or take over, choose a route that supports it before dispatch.
+- At first dispatch, briefly say where to find the worker or that it is running in the background without a visible tab.
+  Use a safe role label, not internal IDs. Do not invent a window for a native helper.
+- If the owner cannot find the worker, locate the original session first. Reveal it when requested and verify the
+  destination. If unavailable, state the blocker or last known status. Never duplicate a task to create a view.
+
 ### Dispatch once
 
 - Record a task ID, revision, writable scope and intended worker before sending. Include the revision in the brief and report.
 - Give only necessary context and access. No further delegation or external actions unless explicitly assigned and authorized.
 - Record the returned handle and distinguish sent from accepted. On uncertain delivery, check the existing job and edits before retrying.
 - For corrections, update the existing worker. Before moving work, confirm the old writer has stopped and reconcile partial output.
+
+### Verify execution before moving on
+
+- Reserve each assignment at dispatch. Do not start your own implementation until every worker in the batch has
+  shown task-specific progress, returned a result, or been explicitly marked blocked with a recovery plan.
+  While waiting, supervise startup. Never redo a worker's assignment as a fallback while it may still be running.
+- Require fresh evidence from that worker for the current revision: a relevant tool action with a result, a concrete
+  finding from inspection, or an attributable artifact. A launch ID, delivery flag, busy indicator, echoed brief,
+  acknowledgment or plan is insufficient. A fast final result can go straight to review.
+- For asynchronous hosts, yield for the notification with the task marked pending, not working. If only a final reply
+  is possible, wait for it. For silent launches, use a bounded check where supported, inspect the blocker and keep
+  responsibility for follow-up. A timeout is not cancellation. Recheck at the next agreed milestone.
+- If progress cannot be verified, report that fact. Resolve readiness or permissions within scope. Before takeover,
+  confirm the old writer cannot resume, reconcile partial changes, release ownership and tell the owner who will finish.
+  If the owner required a particular worker, ask before substituting yourself.
 
 ## 4. Keep parallel work from colliding
 
@@ -170,7 +197,7 @@ In the ledger add the PR link, its head sha, review state, checks and what it wa
 Use an existing private ledger or a private task note outside deliverables. In Git you can use `$(git rev-parse --git-common-dir)/coordinate-workers/<task-id>.md`
 from the repo root (never committed). Give its resolved path to the next coordinator. Update it on state changes.
 Record coordinator ID, repo, baseline SHA, scope and permissions. Track each item by ID, including adapter, worker handle and return channel,
-owned files, branch/worktree, evidence and checks. Distinguish assigned → working → review → accepted from blocked.
+owned files, branch/worktree, evidence and checks. Track pending → verified working → review → accepted, or blocked. Note the first verified action and next check.
 On a scope change, invalidate stale evidence and recheck before accepting.
 
 | Owner item (exact words) | Worker | Where it lives | State | Next step | Waiting for |
@@ -190,6 +217,6 @@ Also note: commit order, last pushed sha, unpushed commits, open questions to th
 ## Before ending a turn
 
 - Every owner remark from this turn is done, assigned, or listed as an open question.
-- Every worker has a task, a turn in the queue, or is idle on purpose.
+- Each pending worker has a notification or follow-up check. Every working claim has current evidence.
 - If applicable, the shared tree compiles, or the person repairing it is named.
 - The ledger matches reality.
