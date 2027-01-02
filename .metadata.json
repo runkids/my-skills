@@ -74,22 +74,22 @@
     "agents-context-router": {
       "source": "https://github.com/runkids/agents-context-router.git/skills/agents-context-router",
       "type": "github-subdir",
-      "installed_at": "2027-01-01T20:30:23.863583+08:00",
+      "installed_at": "2027-01-02T22:53:28.622447+08:00",
       "repo_url": "https://github.com/runkids/agents-context-router.git",
       "subdir": "skills/agents-context-router",
-      "version": "fe3c8f1",
-      "tree_hash": "b6b6bb4b82a19f3fd60cb2328e993f5a8da85f31",
-      "commit": "fe3c8f1b315fa0b85e06d6b4d8125dc6503bca27",
+      "version": "999b24f",
+      "tree_hash": "1abf666330b351b28e36a29adf32f8c9be158fd6",
+      "commit": "999b24f0f471fb4709e87df2b561dfcbf5a20fc1",
       "file_hashes": {
-        "SKILL.md": "sha256:1031bc62aab6081840dc81bf27451e0708d0139ad8141cae6f5abd5cea326fe8",
+        "SKILL.md": "sha256:d965275ab5ff258669a6d8cb582dc54645326bdc584f19dadcedec648307288f",
         "agents/openai.yaml": "sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "assets/AGENTS.kernel.md": "sha256:e3a5bf4d3ae44846fc2051a9f1a6ac309f1efdb26d329546538aa2465ac6a989",
         "assets/ai-context.json": "sha256:313a476b133d2f02bb68008f8b3c53b730cbf4e8f96a0c120785d4efd8723499",
         "assets/wiki-README.md": "sha256:5836324ac12493dd8930a126694ec632d5db1bfcd98ce8bdfaf2f731edd9af2f",
-        "assets/wiki-ai-context.md": "sha256:1d34d73e2c3483d0dab206129380393956560bcb8ed9ba8df3263b88aba693b0",
+        "assets/wiki-ai-context.md": "sha256:85527dc192ff6d029659898f8e6345ef925cac012a3d79b518166d1a8a06c5ab",
         "references/migration.md": "sha256:a5dcfe369df9de2173cb7105ea13c82d3ec003b19e6d024bc9e23ad85cad2f76",
         "references/okf.md": "sha256:9d1020f17726f58331c7111b25c5878ae4335fb01aaa8bfc8e059e38bee7e962",
-        "scripts/ai-context.py": "sha256:5217ac59f808f9b1475579001a5bd91b66398e86196809f8796d32b27cf4a386"
+        "scripts/ai-context.py": "sha256:5b1964e960523347634d3216acc35aa024ff2710ab81f54d4d5e5d3b625636a8"
       },
       "layout": "directory"
     },
@@ -196,16 +196,17 @@
     "choreograph": {
       "source": "https://github.com/emilkowalski/skills/skills/choreograph",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:58.045835+08:00",
+      "installed_at": "2027-01-02T22:53:30.396585+08:00",
       "repo_url": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills/choreograph",
-      "version": "3ee2f06",
-      "tree_hash": "dcc35873eb678b22acd6406ee64f7571683ffd9f",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "version": "f5ea3bc",
+      "tree_hash": "fd64730d80334290e9a24d083a063f9f628ad877",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "file_hashes": {
-        "RECIPES.md": "sha256:c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
-        "SKILL.md": "sha256:7090eec6c3fa52c1675a39fc8234d516dc14afac5ae907c2e7b30aa340917d5d"
-      }
+        "RECIPES.md": "sha256:3861749efeb2ae2e88d40acfec7b8fac71c6089421c4d702d67b7aa6d619843c",
+        "SKILL.md": "sha256:a6aa24d7cfa40a08582fc4cbb8273754175c5a7ac6e36b2e4ccac80c4574369b"
+      },
+      "layout": "directory"
     },
     "code-review": {
       "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/code-review",
@@ -351,20 +352,35 @@
         "agents/openai.yaml": "sha256:f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
       }
     },
+    "embedded-captions": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/embedded-captions",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.13682+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/embedded-captions",
+      "version": "a0f3a35",
+      "tree_hash": "c74a1dd817a01a4771b8dee17d262436b244191f",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:665432660e0b5c929179765bab68eae826f84b1626c45b41aeb0c12fbc7163e7"
+      },
+      "layout": "directory"
+    },
     "emil-design-eng": {
       "source": "https://github.com/emilkowalski/skills/skills/emil-design-eng",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:55.71573+08:00",
+      "installed_at": "2027-01-02T22:53:30.144142+08:00",
       "repo_url": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills/emil-design-eng",
-      "version": "3ee2f06",
-      "tree_hash": "47682fd05b9e27c56b19a6093bb25cefcb01b4b6",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "version": "f5ea3bc",
+      "tree_hash": "870fa82ab11d6ba8bd44b3acbc9fa45edcfccbe0",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "file_hashes": {
-        "RECIPES.md": "sha256:5bcb5e9d0ff4d5a59c5bb7af202ca243c6db2db7f232abb72d1923991353ef03",
-        "SKILL.md": "sha256:b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
+        "RECIPES.md": "sha256:37ee948da10a35fb894b3984c1b388644efe19472791a953fad6278769e68eb1",
+        "SKILL.md": "sha256:68c7945ff641c9ba7a173e71bc166d7ed59d30d3e2a3745d4adb89ee66e74769",
         "TECHNIQUES.md": "sha256:e2b27bcf2587b269004d37d7e1dae3751046ec7c67d530abf1add30b1c4dbdd5"
-      }
+      },
+      "layout": "directory"
     },
     "feature-radar": {
       "source": "github.com/runkids/feature-radar/skills/feature-radar",
@@ -410,16 +426,17 @@
     "fix-layout-shift": {
       "source": "https://github.com/emilkowalski/skills/skills/fix-layout-shift",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:58.132748+08:00",
+      "installed_at": "2027-01-02T22:53:30.203279+08:00",
       "repo_url": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills/fix-layout-shift",
-      "version": "3ee2f06",
-      "tree_hash": "3f8f0b360a4050f52d6c51c079eb919ded95552c",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "version": "f5ea3bc",
+      "tree_hash": "7d5d39339f546a4e6fe7978bdd3d9a4b62c0bd05",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "file_hashes": {
         "CATALOG.md": "sha256:7e676942d22d80ad57035b56b9c243e553d577497a9b5a2960f44b8055180075",
-        "SKILL.md": "sha256:4267e39d004200e33ab2dca11faa5ee5c467ed1588d29fcc57db812ad1319e79"
-      }
+        "SKILL.md": "sha256:a158b4a10ef721f646b755c0e6255d278751c87b706a8c988e273898a21aa635"
+      },
+      "layout": "directory"
     },
     "frontend/improve-react": {
       "source": "https://github.com/millionco/react-doctor/tree/main/skills/improve-react",
@@ -636,6 +653,20 @@
         "source/tools/shard-compile-probe.ts": "sha256:dd58d5f5e3687d8c5d7ef876587b61b85adbe77de4aafe8373298f7f0ade446e"
       }
     },
+    "general-video": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/general-video",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.17385+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/general-video",
+      "version": "a0f3a35",
+      "tree_hash": "93a7ba1a457d4912a8574440ed34860bf743487c",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:a7af7e08215bd9971058295af3a5d5d68736ff2e2d9bd2a58d8c1a05e92286ac"
+      },
+      "layout": "directory"
+    },
     "gestures": {
       "source": "https://github.com/emilkowalski/skills/skills/gestures",
       "type": "github-subdir",
@@ -679,12 +710,12 @@
     "hyperframes": {
       "source": "github.com/heygen-com/hyperframes/skills/hyperframes",
       "type": "github-subdir",
-      "installed_at": "2027-01-01T20:30:17.631958+08:00",
+      "installed_at": "2027-01-02T22:53:34.30823+08:00",
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "subdir": "skills/hyperframes",
-      "version": "ef0547f",
-      "tree_hash": "55748bfb37a7f7119d1e27d5843f62d4e14111f4",
-      "commit": "ef0547fe2781e0638bcbc7d31df343ffc00ed5cf",
+      "version": "a0f3a35",
+      "tree_hash": "d66bb2ee0245444884fbc866d05ff52f579d3e90",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
       "file_hashes": {
         "SKILL.md": "sha256:aefc547fc49c1965b85109880b7d0f4a9447ee8cf160f3b5e007add32db3c1dc",
         "assets/frame-presets/biennale-yellow/FRAME.md": "sha256:2ce8978501afdc830ea2197395f627988641b9625fb316a40fab630b295f73b3",
@@ -736,9 +767,9 @@
         "assets/frame-presets/editorial-forest/caption-skin.html": "sha256:50427bf7fcec9c8ac22f195a0e7fc442ad85e733198837ee0b9b8050296a0fa5",
         "assets/frame-presets/editorial-forest/frame-showcase.html": "sha256:bb87b88b91184f4fee7f02eea63ed35d9d378fa89fad8988326e31e82a43dbb1",
         "references/captions.md": "sha256:69150030e4e2bc175befe098a9789347a75b7ebd2fad15a5aad52866d62384ca",
-        "references/film.md": "sha256:f0a0244cc7fd67ebcf33eb72a7fdcca2889a0e6ad899bdd5134e5a0737fb5488",
+        "references/film.md": "sha256:12b383969f58c8a7a885f394867c02a34b5d0211a5db3600952a8d8f87d7146c",
         "references/format.md": "sha256:2aed5de89cd00c3417cdc6d0cee478f064b2cc0c2451c69f7179b8871d1e2524",
-        "references/look.md": "sha256:5128a54cdb75bca2f627170e4a3a9667f4f11cf1579301fc16c53862c29c3ad3",
+        "references/look.md": "sha256:5202238d7f18490f3b59b3d7111b4c84eebfad6e5521501d62d703095835908b",
         "references/motion.md": "sha256:1f2d61a2796c5689ed73fbe64b44371261d7836a95e5d06a48b47c99bc177423",
         "references/overlays.md": "sha256:1688fb7d000748aaff7214a2cde2fa8ea437f7881d49972c5edb3193defd1ed9",
         "references/path-tracing.md": "sha256:c45284156bfb77b5151cf6e5b34d47cad8e7da871147e842b4ebe358b187c6b7",
@@ -776,15 +807,29 @@
       },
       "layout": "directory"
     },
+    "hyperframes-animation": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/hyperframes-animation",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.190217+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/hyperframes-animation",
+      "version": "a0f3a35",
+      "tree_hash": "a528cd538d5851a06356f7ab7eb0a38d1ff42b46",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:4e2ae86dcff16e52e299ba7686bb242bbd47b35af73b0579666067803d96db91"
+      },
+      "layout": "directory"
+    },
     "hyperframes-cli": {
       "source": "github.com/heygen-com/hyperframes/skills/hyperframes-cli",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T15:42:28.447537+08:00",
+      "installed_at": "2027-01-02T22:53:34.475024+08:00",
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "subdir": "skills/hyperframes-cli",
-      "version": "a509e1c",
-      "tree_hash": "101f9579e27fbbc2ab59e08b54538408c19b8263",
-      "commit": "a509e1c6c47487188515291a5e1fdf5b6f8a2d16",
+      "version": "a0f3a35",
+      "tree_hash": "424f034b926e1eb1a8a7db6f77071af530b01046",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
       "file_hashes": {
         "SKILL.md": "sha256:881e678d8678609365544211b71a34f9d8d79d530d1a21583b4200dd41f513b7",
         "references/beats.md": "sha256:795f67b5c3fa680968a43e6482685fd55a0adb555d179643bfcb7989d251e69a",
@@ -794,13 +839,14 @@
         "references/conventions.md": "sha256:478c20ce2bc6eabaf737b31ae36f04928a7e21360cc916bf7403edfa67ec6971",
         "references/doctor-browser.md": "sha256:b7fe93401b1230b3c5a44a7b9decfa9db3b89bf8a40ee443b301ae61539a8f61",
         "references/feedback.md": "sha256:961c383a59240e516466123e18e9f1c6e788ed3dbfb964e5ffae13a02f277979",
-        "references/init-and-scaffold.md": "sha256:048510d3db967334210aa49eac79b19bbc9c6d96ec7ef98ad20b06d7cedc51f8",
+        "references/init-and-scaffold.md": "sha256:f19cd3938820309ba2d608eb489c13e271990afd605e21348651af63226ef5a3",
         "references/lambda.md": "sha256:39afd65cdc7a8e50badbf55d2b5ab091b30c24846d1e1c99b2bee598dc7e440b",
         "references/lint-validate-inspect.md": "sha256:9ac316253c55fda7f237ec9544019246d3aeb118391362882e1bbc783e841e77",
         "references/preview-render.md": "sha256:63e98241fe75efdc137fbee8c0c24a788d6e15debddcea6aa37b785a8b5dbbe8",
         "references/unattended.md": "sha256:37d0fdda467582a3a8d8cd9d173d1f0012d6b7ce7c9d4f4ed1ea635587870217",
         "references/upgrade-info-misc.md": "sha256:e59b7ebe54e094f58b426246c5cf575fec4a93ccb1585395e4c2e27af2d7ac07"
-      }
+      },
+      "layout": "directory"
     },
     "hyperframes-docs": {
       "source": "https://github.com/heygen-com/hyperframes.git/docs/.mintlify/skills/hyperframes-docs",
@@ -857,23 +903,24 @@
     "improve-animations": {
       "source": "https://github.com/emilkowalski/skills/skills/improve-animations",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:58.246167+08:00",
+      "installed_at": "2027-01-02T22:53:30.285288+08:00",
       "repo_url": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills/improve-animations",
-      "version": "3ee2f06",
-      "tree_hash": "7194fb9f4b180ea4231a28cceb0c3fc1cad0c786",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "version": "f5ea3bc",
+      "tree_hash": "188a3fcb0d13ea9ae2544df9335131288282d59f",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "file_hashes": {
-        "AUDIT.md": "sha256:d4b1b69be3be35c38bb38429645b154785aee0d05a65ea137d8622cbf6fb461f",
-        "FIND.md": "sha256:224616a74792957d817370bb76ecd8f8e7e14c8da8de0bec7737fced71e8b79c",
+        "AUDIT.md": "sha256:608e547d0691ce964ad4dd602e58dae04dc07d279a4032b7660885dac8b4936d",
+        "FIND.md": "sha256:263d6cdba3f3433c13c11e113d62e71fb165635417ee8978910cbfe512fb132e",
         "INTERRUPT.md": "sha256:45e5a87c397594c6374fc44bf1a967163bf5eebf51707411c3e08cd510488ba7",
         "PERFORMANCE.md": "sha256:8c1bedef778e7d2c91fbf817e23d6111b189f18f2a7516228e90c96302830ea8",
-        "PLAN-TEMPLATE.md": "sha256:fadbace9ac9492b69e9ea159d2c20634dc86c1578e5a8ccd1c5aa5926774f9b8",
+        "PLAN-TEMPLATE.md": "sha256:9e0add76ac0048e24f7d9febb0da4da55fe1a07f158ee2b19725c25eeaee6756",
         "REMOVE.md": "sha256:ac52192d470ac124c05e877661361c5d34213f8f553e576c4d8a6c3f5c4966ce",
-        "REVIEW.md": "sha256:d339f532132039e097885ade6fde8812c10b0e51fd55323cc8432fcc7c6ce99b",
-        "RULES.md": "sha256:3552cf8e99ce4ac6783a656647a17189876d22375355666535de5a4dda265a13",
-        "SKILL.md": "sha256:1c309fd599718e051e81649e497fbea8101bdb0b3cbdd76db8ad637d9005d73c"
-      }
+        "REVIEW.md": "sha256:845fdc8ca446cbbab26e3c706aa4f9fb18edf950689b482cfb35dceb26a29f7e",
+        "RULES.md": "sha256:e58ac9f9391ee7a66299c3f93889f3ea0071929eff0ad3e1e20c7cff7f213f95",
+        "SKILL.md": "sha256:dc49512e9f200846b0581ec79e0f8c42676fcd36a2611d6ce90851e836775a8b"
+      },
+      "layout": "directory"
     },
     "improve-codebase-architecture": {
       "source": "https://github.com/AIGeniusInstitute/mattpocock-skills/skills/engineering/improve-codebase-architecture",
@@ -922,12 +969,12 @@
     "media-use": {
       "source": "github.com/heygen-com/hyperframes/skills/media-use",
       "type": "github-subdir",
-      "installed_at": "2027-01-01T20:30:18.731776+08:00",
+      "installed_at": "2027-01-02T22:53:35.598372+08:00",
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "subdir": "skills/media-use",
-      "version": "ef0547f",
-      "tree_hash": "ae74bc2f38240364fecdb18eaff1a25dddb6ea01",
-      "commit": "ef0547fe2781e0638bcbc7d31df343ffc00ed5cf",
+      "version": "a0f3a35",
+      "tree_hash": "cab6fcaa8d5b4914023263d201ede6a264fd1590",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
       "file_hashes": {
         ".gitignore": "sha256:a299ec0fcdb6bc6670cf9fb22eefe3fcc37730e2e554b7f54e25de88be1ede02",
         "SKILL.md": "sha256:da37a56a785cf3bcbea95406a78a2d0e6c0232463fa8febd45558c56db2568e2",
@@ -961,11 +1008,11 @@
         "audio/references/sfx.md": "sha256:aa0b676b453bd0faf3b2dd033cf31d931b132a09e02af7b43ee0981b721730a7",
         "audio/references/transcribe.md": "sha256:5525a555f5356766a5e3333a945b5f90af51f63b2b98210d23e3a605a5de8703",
         "audio/references/tts-to-captions.md": "sha256:15453b0400d145da7467c951b23c21ca01bfaa9339017516b731fed36cd663dd",
-        "audio/references/tts.md": "sha256:5f98d50c756f60dd834509772fc0fc6de1223acf860a07bb1316f2c3e12eb277",
+        "audio/references/tts.md": "sha256:a2f70a8c6ae3c902f4779a6c013456aca5df27f8df6fc60e1d250b4081f94d6c",
         "audio/scripts/audio.mjs": "sha256:fa7451dc1eba42c8af8b6d9365ed8343bee8449df8456c6538133a5613762f14",
         "audio/scripts/audio.test.mjs": "sha256:3692677003f22e9159be5f244277dbf285000b1c4c6799e9c85a9ba12aa7537e",
-        "audio/scripts/carve.mjs": "sha256:52390097b30b0fb00377669cb1f76ab0fbfd912721b5f0a5fba4f080f856b700",
-        "audio/scripts/carve.test.mjs": "sha256:0230708d062a6ab336c9dfde28968c7f04f9ff97f0f7d9599b1b196b1edcaeb6",
+        "audio/scripts/carve.mjs": "sha256:6287f9362f17c7e2fbacfff47c082f69ca9147b2c1f058740ee3b5df5a1d3358",
+        "audio/scripts/carve.test.mjs": "sha256:66456cad7d0ce6d3a8eaacbbc45189655731da6687c647898ce542c2c6542fa5",
         "audio/scripts/extract-audio-data.py": "sha256:04e35ac64774addee4854db92e4a3bc331b056d76f73788a6f4f10e118887c7e",
         "audio/scripts/extract-audio-data.test.mjs": "sha256:666f19603fb89233851fe54ae3a0f1dab463be481bb503190c2a5dc0688a7662",
         "audio/scripts/gemini-pipeline.test.mjs": "sha256:994d02861e3822ee9ec389778351eb681f21a662b920cb6e787e035df6fbff09",
@@ -973,7 +1020,7 @@
         "audio/scripts/heygen-tts.test.mjs": "sha256:eb9996a90b4d86423dcaa32fb55405d7575051808f83cbe1cc230819b311c4ec",
         "audio/scripts/heygen-voice.mjs": "sha256:1ab6d29860c106b49ca0c3dec408d99a8d3297a5bbc953d21f1148c3d8568064",
         "audio/scripts/heygen-voice.test.mjs": "sha256:d0920895246ee7679a424ffa36ed13d3f1bb7c03b8641c8bbb4a4efd4ede320b",
-        "audio/scripts/lib/audio-carve.mjs": "sha256:67b944e3bae70c7bc2ed146ab113a99e160cff71ad981e1313ab293ba2b676a2",
+        "audio/scripts/lib/audio-carve.mjs": "sha256:364eff1aa594cdad1ac2c3ac1e3dc476e32d3cda8d9ae43e15100b9a31fc42be",
         "audio/scripts/lib/audio-meta.mjs": "sha256:94e1b4cf242362eeb52bb8a5665b5b50fe4ffdc7854f4366b82e290c33d03890",
         "audio/scripts/lib/audio-meta.test.mjs": "sha256:e6627824e12aec0c19c7d6f28cd8445ed6a341c846b873f467337e1af96e0e7a",
         "audio/scripts/lib/bgm-volume.mjs": "sha256:bb9debebdbd09724f6d07cd10b3982a076639664420ff8caf5f5a36ae7429a8c",
@@ -1003,9 +1050,9 @@
         "audio/scripts/lib/sfx.mjs": "sha256:793ef6adc626ecd3f73cd2b703c9115e0f0f8114089b3b8e67074efcca256784",
         "audio/scripts/lib/sfx.test.mjs": "sha256:84fe8e9e64999cd1047afdeff857dc2e7b6313510947addea6c6316f2a274062",
         "audio/scripts/lib/tts.cleanup.test.mjs": "sha256:b15dc98e3c4e95738895c37d7b043ac958358c8ac2e327e629010ff3b30b7fdf",
-        "audio/scripts/lib/tts.mjs": "sha256:108cc1e00981f4e7721ffc61f5bb45336b1fd8caa7ff6e03f56e7f4c2c663235",
+        "audio/scripts/lib/tts.mjs": "sha256:77f4ea99f0865dbef6a56761ca770bfe1072d5378e0de0118408e301ee4865aa",
         "audio/scripts/lib/tts.spawn.test.mjs": "sha256:40299540bdc679bae3c616418a156c64664fbf737d3e3e2198071e56c3cd1a57",
-        "audio/scripts/lib/tts.test.mjs": "sha256:91713e4eea55f1cb595039bae29a483614f88f9a87d266ea278c590a76188525",
+        "audio/scripts/lib/tts.test.mjs": "sha256:6d51d40008d0a92f5a3bfb1a23d881871dcd5bd5f29e0ad463527a2fa048401c",
         "audio/scripts/lib/voice-credit.mjs": "sha256:16a45db14f36ba557654f8104df09481e9d34234aebcb4cdc1ff5213bed3d4e5",
         "audio/scripts/lib/voice-credit.test.mjs": "sha256:c7f3fccb3767b702ee3e99643fe8a44fa255c5a95999aef1535be6455cd2bd5a",
         "audio/scripts/lyria-recipe.py": "sha256:66ce8a424e20836539429a44ee470218a2b5f1d9e104e96da7cca3b9426d3dd0",
@@ -1027,7 +1074,7 @@
         "references/memory.md": "sha256:55477edafb7f9c8294cafd3f1633b7a1820d538695c0868f9c3ddb6b418dadbc",
         "references/meta.md": "sha256:df1ba2c7b930eac0ff0ab91e9fde7a02510eedbc0ae05f267029e815cb0f02f5",
         "references/mixing.md": "sha256:fc2a104b99fbb41e5c071e7a52e9265eacd265a7118feb120cee9077005e3dd4",
-        "references/operations.md": "sha256:529caf244f76e8e018527871e39aa763ed338eb843e2d46d80329e1343e11a5c",
+        "references/operations.md": "sha256:beda8f3afa0b83b4471ad84cd91189aa5b8255064d79f9160cedee4faaceaba7",
         "references/resolve.md": "sha256:fe92df686b7a52a23c1928fbca3748c78cbdf11c6b90ce4de13e2c08fa451ae4",
         "references/setup-providers.md": "sha256:c322f7f6ade7e5e5ef1f6d31c0e9a47781b6f82648fdc83e145bb9100a5c3273",
         "references/telemetry-dashboard.md": "sha256:937522bd63ed652251f097d3031c1320b2fa7d95499ff35139ab50026699ef99",
@@ -1078,15 +1125,16 @@
     "mobile-native": {
       "source": "https://github.com/emilkowalski/skills/skills/mobile-native",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:55.975168+08:00",
+      "installed_at": "2027-01-02T22:53:30.334801+08:00",
       "repo_url": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills/mobile-native",
-      "version": "3ee2f06",
-      "tree_hash": "33c100044f1d8e06012516af3261117cbe87d9d4",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "version": "f5ea3bc",
+      "tree_hash": "f5ed7ccb4f71db5580fbfa8f489e2791d48790f8",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "file_hashes": {
-        "SKILL.md": "sha256:eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e"
-      }
+        "SKILL.md": "sha256:1401eb2f33f3d983a3dda4496fc4af2083d9c21f9a02f9433b49ec99bc8e2171"
+      },
+      "layout": "directory"
     },
     "modern-web-guidance": {
       "source": "github.com/GoogleChrome/modern-web-guidance/skills/modern-web-guidance",
@@ -1318,6 +1366,34 @@
         "guides/webmcp/webmcp.md": "sha256:ed20a7cb5bb400b186e234ec0f4ffa0d923ded078447777ff42499cce902afa9"
       }
     },
+    "motion-graphics": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/motion-graphics",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.206572+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/motion-graphics",
+      "version": "a0f3a35",
+      "tree_hash": "d9fc10f7789a64f6b28a3f69f7cfd3c7690c1767",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:1d56b33f4004790d4d519bb0069200506c3d1ea630541572b0bf882ef0e74d68"
+      },
+      "layout": "directory"
+    },
+    "music-to-video": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/music-to-video",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.223459+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/music-to-video",
+      "version": "a0f3a35",
+      "tree_hash": "c89712c5d63542f30de0faf051abc88137ac9c13",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:7131f4322691724f68c975447df674a2210dcd83bc84efbd3699cf61cc3b4e70"
+      },
+      "layout": "directory"
+    },
     "orbit-card": {
       "source": "github.com/heygen-com/hyperframes/registry/blocks/orbit-card",
       "type": "github-subdir",
@@ -1356,19 +1432,48 @@
         "SKILL.md": "sha256:6a563113a951c2b06a2c67065070abab88e5ddc75ee1b44b75dec525c31308fc"
       }
     },
+    "pr-to-video": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/pr-to-video",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.239108+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/pr-to-video",
+      "version": "a0f3a35",
+      "tree_hash": "eec65aaba82cbe80cda4e642413431af4dde3636",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:1b40110a462b07412963702b61a1078f8922f8b8155d7dcb365dbbe7a02af079"
+      },
+      "layout": "directory"
+    },
+    "product-launch-video": {
+      "source": "https://github.com/heygen-com/hyperframes.git/skills/handover/product-launch-video",
+      "type": "github-subdir",
+      "installed_at": "2027-01-02T22:53:50.256382+08:00",
+      "repo_url": "https://github.com/heygen-com/hyperframes.git",
+      "subdir": "skills/handover/product-launch-video",
+      "version": "a0f3a35",
+      "tree_hash": "84728f150ee03a4d1272cf76c297e447fc4f6ffc",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
+      "file_hashes": {
+        "SKILL.md": "sha256:e61abcfd8907a86094e6d13377dc3d20ba5d4f8fe1778dc035d85182ff12097c"
+      },
+      "layout": "directory"
+    },
     "prototype": {
       "source": "https://github.com/emilkowalski/skills/skills/prototype",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:56.082721+08:00",
+      "installed_at": "2027-01-02T22:53:30.36138+08:00",
       "repo_url": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills/prototype",
-      "version": "3ee2f06",
-      "tree_hash": "b166e3123cbd84fcb8a4efe170cce5c19f7d7a1a",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "version": "f5ea3bc",
+      "tree_hash": "d599db27e135ca8181b77f7cea609f6027c00a28",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "file_hashes": {
-        "PICKER.md": "sha256:6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+        "PICKER.md": "sha256:554b7930dcd168507a7bbc0dc7a7b1b5ffbd4e2d6db95594fc89613c5cf763c3",
         "SKILL.md": "sha256:5f9e58d3eec79fb73af8b276ce7f33560b8583d8bbe7fd29273b67d54b773d14"
-      }
+      },
+      "layout": "directory"
     },
     "registry-pinned-command": {
       "source": "github.com/heygen-com/hyperframes/scripts/fixtures/registry-pinned-command",
@@ -1503,19 +1608,20 @@
     "reverse-any-video": {
       "source": "github.com/heygen-com/hyperframes/skills/reverse-any-video",
       "type": "github-subdir",
-      "installed_at": "2026-12-23T00:51:09.457533+08:00",
+      "installed_at": "2027-01-02T22:53:35.664915+08:00",
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "subdir": "skills/reverse-any-video",
-      "version": "8739e07",
-      "tree_hash": "9d98b08e15344707d7022ba51c35a32afa22f203",
-      "commit": "8739e07f82412314ba4fc0292300d9dd8cc8bea6",
+      "version": "a0f3a35",
+      "tree_hash": "b8887d6b1828e7c4c823b1f3a91eb2e485c1a113",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
       "file_hashes": {
         "SKILL.md": "sha256:3f9d4c20b762d3b710ebcaeab8748a6db17c4d25ce9d83a6e77896598960194a",
         "references/animated.md": "sha256:98fac6e20f30a0c8b0f5ab22475e7305808e64839876273142f8d1d860f296f2",
         "references/match.md": "sha256:be8b2100b0a50c0f4a770d58b43b7e46538d472f9e87e0847b2d2f1f6700e5df",
         "references/people.md": "sha256:8a6468815e339dca6a9a24b72d95e2ac478f4598ceb226080dbae5e9e7c57870",
-        "references/start.md": "sha256:b48436c858edfa22e1301660507da4714b8fa8e58aec602c762b0794327bca8d"
-      }
+        "references/start.md": "sha256:70eb4fca0bd82e7228e843ef349a64e2183798375ce057e01d3222b5e99646e6"
+      },
+      "layout": "directory"
     },
     "rex": {
       "source": "command:rex skill setup --agent claude --autostart=false#skill=rex",
@@ -1627,30 +1733,30 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2027-01-01T20:30:34.185156+08:00",
+      "installed_at": "2027-01-02T22:53:38.534821+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "60cadcb",
-      "tree_hash": "e1485d6a99591f1123e2f5ac9a9c666afba2b0e3",
-      "commit": "60cadcb3a9938e5bb9d581fb1584f301c5de934d",
+      "version": "435b9b3",
+      "tree_hash": "ba53db4b62fa78521d26610dbf1db44ee5dcf435",
+      "commit": "435b9b39ab0c5f7f2c9463bfbad281353693a582",
       "file_hashes": {
-        "SKILL.md": "sha256:2516f6d924ee718115fd4f3daf681f0c42e15ccbe984c862cec8d02f4156af40",
-        "references/TROUBLESHOOTING.md": "sha256:4204ada3b5824b1b77330cc9fdac2b3fc73eb27b0fa583d6fc67633a8fcf817d",
+        "SKILL.md": "sha256:270895098d70400a09545883690c89fe9a596b30301c4b9cbc883a1964ae2634",
+        "references/TROUBLESHOOTING.md": "sha256:b939f4693d725b4f8f44a2f404d851f215e4973340327460500a54cd43944bf6",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:05c235cf335ba653e2bf446e5ce4277e68fe8bdd56ef8916ff41a2bb96c2effb",
-        "references/backup.md": "sha256:78ac9ec7014e7d11f6ff5924f654eefa8a2a5be5d7cb4616af5d320fac17c340",
-        "references/extras.md": "sha256:66abbed3b2fced3d099a9baf56b637037de5bd843f55397056836dfc37e79df3",
+        "references/audit.md": "sha256:309e72d4fad2213d59d5d2119674c4a2de04a8e48b6be238b6d5e7920cea37b8",
+        "references/backup.md": "sha256:4aa4251d2c0ea914b28b9675f062c4efb496300dc5aa8a3043e13fa3c06a367d",
+        "references/extras.md": "sha256:717b149cfdbc0fd51f9fa6318786ce2e2877210e8f74203687da461d276d359e",
         "references/hooks.md": "sha256:abc6df6a042054c8e77e77100728953b33a2c8dbfc5c9694dc7d07eab1496711",
         "references/init.md": "sha256:4ba89677fee264a7eb4f7c8bc7f83c0aee2cff81954ac01100c36cedc45d5a3c",
-        "references/install.md": "sha256:e8b3ebd6ae6dc6a9dbb19759caf36b485e68a85aa0e9d8cbb4fafbc3592efc3c",
+        "references/install.md": "sha256:02c3aa0a387e05e720164543674fcf74f343d9638d1ad7d6e7855c77769d6558",
         "references/log.md": "sha256:f90bf312c3e49c96d4fd9990011cbf033d4c2fc673bffa92872cfa522f195c5c",
-        "references/mcp.md": "sha256:47af20778c174b565c72fbf2eeb4f780c968cd46b977ddab59b970c661314720",
-        "references/memory-review.md": "sha256:de4192b768d28eb3110f0411c1555575ffe5c5e3aef17a42a9af2895208752e8",
-        "references/memory.md": "sha256:c2d9164f06cfada06f9f1f684d8aa235da04d57bc2b6d705a7a436a56c6878ce",
+        "references/mcp.md": "sha256:9f06d3463c2d0cc80ce85228853d393bf04f4e19805b2613fe51e71ff1b3b69b",
+        "references/memory-review.md": "sha256:16b49ea6094da8aa65f7d28752c5d60cfeb981f1e8c4bc64ad32e46a13982be0",
+        "references/memory.md": "sha256:514447fefd9bfb9e23067872e2b1cdba55222c69d741607db1ed0dbaea428d32",
         "references/native-agents.md": "sha256:1a4478721464743b43ca36e2560a89365e3d4019fff15dd49f2962988198178c",
-        "references/plugins.md": "sha256:813589cfcca15042a6d0d40f69c47a0ed1ca0df649566f2e90736d822caea6e4",
+        "references/plugins.md": "sha256:dcad3bcccbd1471a21eff882eb9b6a25779ae499e63475d8a6d2873ff725603b",
         "references/status.md": "sha256:81dc7b1f4a45633183120bd81c250fcc9f5eed76ea920665390a5566841b5af7",
-        "references/sync.md": "sha256:0aff10945654a4117742544495c9403bec798118e8f2171bfdedcd9a1a7cacd4",
+        "references/sync.md": "sha256:0d3c6e7498743f22f342ae3b4ac7698e708fca567718ddc6a325b6b434c3698c",
         "references/targets.md": "sha256:6d793a06e90702311913b2d3d90a2e0a680a7e0fd209158270ad32048f2a4835",
         "references/trash.md": "sha256:18ba6c2e0931f46f0460dc97a62ece48646d27e8826ceb17fdbbbac1dec6e423",
         "scripts/run.sh": "sha256:a30e2856d217424e79bdd03d51868cff037e0da3d2bd80829baded02805fc874"
@@ -1674,16 +1780,17 @@
     "style-sampling": {
       "source": "github.com/heygen-com/hyperframes/skills/style-sampling",
       "type": "github-subdir",
-      "installed_at": "2026-12-28T01:43:50.076523+08:00",
+      "installed_at": "2027-01-02T22:53:35.698169+08:00",
       "repo_url": "https://github.com/heygen-com/hyperframes.git",
       "subdir": "skills/style-sampling",
-      "version": "afa289a",
-      "tree_hash": "1a9209ede29127a8c6215de8aa8ed6596ebde570",
-      "commit": "afa289a529646452fb9b69e71abe132c6bcf5f24",
+      "version": "a0f3a35",
+      "tree_hash": "c9f5d20e0118a266c7026d75163c96c3359a2167",
+      "commit": "a0f3a35663de7afc531ef02bd33b7fb641a4cf95",
       "file_hashes": {
         "SKILL.md": "sha256:c3176cb65a138c5efd0c126024d6d357c88a90e0b598bf016bc5584261255e31",
-        "references/remix.md": "sha256:31b51ea82c900f0a9b383fc11930cbd16f28d481d555b86d6dafd2222d866280"
-      }
+        "references/remix.md": "sha256:f1ee7ae3446359afc727f307469c7a8a12d144a15e4e35aa5d6d89cd8b97286a"
+      },
+      "layout": "directory"
     },
     "ui-research": {
       "source": "https://github.com/emilkowalski/skills/skills/ui-research",
@@ -1715,19 +1822,6 @@
         "assets/fonts/Geist-SemiBold.ttf": "sha256:4c11a19d17e7a608f797e6a7e1f266778cc75510861f61063acaa2c0dec7c906",
         "registry-item.json": "sha256:f6a71eb1e8255b452730b4986ecf6a825fd4556004c8c080b38bad6746606f55",
         "wireframe-portal-title.html": "sha256:75a830c267bf298c5bb8a6695c462e45238f58e774ea33e797b4c7bd43c86866"
-      }
-    },
-    "write-swift": {
-      "source": "https://github.com/emilkowalski/skills/skills/write-swift",
-      "type": "github-subdir",
-      "installed_at": "2026-12-28T01:46:56.220498+08:00",
-      "repo_url": "https://github.com/emilkowalski/skills.git",
-      "subdir": "skills/write-swift",
-      "version": "3ee2f06",
-      "tree_hash": "b982960b85a97e324ad4ed905c687f4d21a933a8",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
-      "file_hashes": {
-        "SKILL.md": "sha256:92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf"
       }
     },
     "writing-great-skills": {
@@ -1859,6 +1953,13 @@
         "scripts/fixtures/registry-pinned-command",
         "skills/community/agent-wrapped",
         "skills/figma",
+        "skills/handover/embedded-captions",
+        "skills/handover/general-video",
+        "skills/handover/hyperframes-animation",
+        "skills/handover/motion-graphics",
+        "skills/handover/music-to-video",
+        "skills/handover/pr-to-video",
+        "skills/handover/product-launch-video",
         "skills/hyperframes",
         "skills/hyperframes-cli",
         "skills/hyperframes-registry",

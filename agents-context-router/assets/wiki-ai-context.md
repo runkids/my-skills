@@ -88,6 +88,8 @@ If two topics start in different sections of one page, both can inherit “Servi
 
 Run `python3 scripts/ai-context.py audit` for the same validation and exit status as `check`, plus advisory output. A pre-existing topic named `audit` still loads normally. Review these items before changing routes.
 
+- A topic with only Markdown hash headings may be missing instructions. Review all its sources together. Empty source lists and selections with no body after the selected heading still fail validation.
+- If a topic uses the configured kernel, check what the client already loads at startup. `--pack ... --explain` flags the same overlap alongside the source cost. The router keeps the requested text and charges its bytes in full.
 - On partially selected pages, the report counts top-level Markdown hash headings inside any selected range. A parent covers its descendants. A whole page covers all headings. A heading outside those ranges can be intentional. Review the page before adding it.
 - Inspect the paths under every `unrouted` pattern, including rules with zero matches. A file matching two rules appears under both. Compare reports across revisions to spot new exemptions.
 - Check whether a regular, non-symlink `AGENTS.override.md` beside a routed `AGENTS.md` changes the instructions a client loads. An intentional override can be listed in `unrouted`. The router never substitutes the sibling.

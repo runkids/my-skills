@@ -70,17 +70,20 @@ The dashboard's **Settings › Backup** has the same in three tabs: **Target fol
 Restore prepares a copy beside the target before moving the original aside. If replacement fails, it tries to put the original back and reports its location if that also fails.
 
 ```bash
-skillshare restore claude                            # Latest backup
-skillshare restore claude --from 2026-01-14_21-22   # Specific backup
-skillshare restore claude --force --yes             # Also when the backup was made from another folder
+skillshare restore claude --force                          # Latest backup
+skillshare restore claude --from 2026-01-14_21-22 --force  # Specific backup
+skillshare restore claude --force --yes                    # Also when the backup was made from another folder
 ```
+
+A target folder that is not empty needs `--force`, which replaces the whole folder:
+files added after the backup are removed. Preview with `--dry-run` and get approval first.
 
 For native agents, use `restore agents <target>` (and `-p` for project agents).
 `restore --all <target> -g` restores global skills + agents, skipping the one without a
 backup (it fails when neither has one); with `-p` it restores project agents only.
 Backups record what they hold and the folder they were made from. When the target now
 points to another folder, restore names both and asks. `--force` does not answer that and
-a run without a terminal fails, so preview with `--force --dry-run`, show the user both folders,
+a run without a terminal fails, so preview with `--dry-run`, show the user both folders,
 and add `--yes` only after they agree. Backups are never used for the other kind; an older
 backup that could be either is refused, and the error names the folder to copy from.
 MCP recovery is separate: `mcp restore <backup-id>` restores managed native entries

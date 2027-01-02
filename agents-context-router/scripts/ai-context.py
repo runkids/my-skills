@@ -18,7 +18,7 @@ import sys
 import unicodedata
 from urllib.parse import unquote
 
-VERSION = '1.2.0'  # x-release-please-version
+VERSION = '1.3.0'  # x-release-please-version
 RESERVED = ('check', 'list', '--version')
 
 
@@ -589,9 +589,25 @@ def suggest(cfg, args, explain=False):
 Request = namedtuple('Request', 'number topic section part')
 
 
-def packing_notes(packed, read):
+def kernel_matcher(cfg):
+    # Packing explicit topics does not require a readable kernel.
+    name = cfg.get('rootInstructions', 'AGENTS.md')
+    try:
+        kernel = resolve(name).stat() if isinstance(name, str) else None
+    except (OSError, ValueError, RuntimeError):
+        kernel = None
+
+    @functools.lru_cache(maxsize=None)
+    def matches_kernel(path):
+        return kernel is not None and os.path.samestat(kernel, path.stat())
+
+    return matches_kernel
+
+
+def packing_notes(packed, read, cfg):
+    is_kernel = kernel_matcher(cfg)
     sections = []
-    for _, _, _, group in packed:
+    for path, _, _, group in packed:
         owner = group[0]
         sections.append(owner.section)
         for request in group:
@@ -601,6 +617,8 @@ def packing_notes(packed, read):
             cost = (f'{len(owner.part.encode())} B' if request is owner else
                     f'0 B (covered by {owner.topic} #{owner.number})')
             yield f'#{request.number} {request.topic}  {source_label(src)}  lines {span}  {cost}'
+        if is_kernel(path):
+            yield f'#{owner.number} {owner.topic}: source is the configured kernel. Check for startup overlap.'
     yield f'Separators and final newline: {2*len(packed)-1} B'
     yield from boundary_notes(sections, read)
 
@@ -669,7 +687,7 @@ def pack(cfg, args, explain=False):
                 packed.append((path, start, end, [request]))
             cursor, offset = i, start
     if explain:
-        explain_lines(packing_notes(packed, read))
+        explain_lines(packing_notes(packed, read, cfg))
     output = ('\n\n'.join(group[0].part for _, _, _, group in packed) + '\n').encode('utf-8')
     size = len(output)
     if budget is not None and size > budget:
@@ -1079,6 +1097,7 @@ def page_notes(lines, stripped, today):
 
 def audit_notes(cfg, topics, exceptions, read, disk_path):
     pages, descriptions = {}, {}
+    is_kernel = kernel_matcher(cfg)
     for name, sections in topics.items():
         topic = cfg['topics'][name]
         label = description_for(topic, read).strip().casefold()
@@ -1086,8 +1105,15 @@ def audit_notes(cfg, topics, exceptions, read, disk_path):
             descriptions.setdefault(label, []).append(name)
         for note in boundary_notes(sections, read):
             yield f'{name}: {note}'
+        if not any(line.strip() and not HEAD.fullmatch(line.lstrip('\ufeff'))
+                   for _, _, lines, _ in sections for line in lines):
+            yield f'{name}: only headings. Check for missing instructions.'
         for section in sections:
-            pages.setdefault(disk_path(section[0]['path']), []).append(section)
+            src = section[0]
+            path = disk_path(src['path'])
+            if is_kernel(path):
+                yield f'{name}: {source_label(src)} uses the configured kernel. Check for startup overlap.'
+            pages.setdefault(path, []).append(section)
 
     allowed = {key: relative_pattern(key) for key in exceptions}
     today = date.today()
